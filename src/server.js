@@ -209,77 +209,48 @@ app.post("/api/orders", async (req, res) => {
     );
     const orderId = created.rows[0].id;
     const transactionId = `rei_patinetes_${orderId}`;
-    const cashinHeaders = { Authorization: `Bearer ${process.env.CASHINPAY_API_KEY}`, "Content-Type": "application/json" };
+    const cashinHeaders = {
+      Authorization: `Bearer ${process.env.CASHINPAY_API_KEY}`,
+      "Content-Type": "application/json"
+    };
+    // Integração direta conforme o formato oficial da CashinPay.
     const transactionBody = {
       amount: total,
       transaction_id: transactionId,
-      description: `Pedido Rei dos Patinetes #${orderId}`,
       customer: { name, email, phone, ...(document ? { document } : {}) }
     };
+
     let gatewayResponse;
     let gateway = {};
-    // A CashinPay recomenda retentativas com backoff para falhas transitórias.
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
-          method: "POST",
-          headers: cashinHeaders,
-          body: JSON.stringify(transactionBody),
-          signal: AbortSignal.timeout(30000)
-        });
-        gateway = await gatewayResponse.json().catch(() => ({}));
-      } catch (requestError) {
-        // A resposta pode ter se perdido depois de a CashinPay criar a cobrança.
-        // Consulta o mesmo transaction_id antes de tentar criar novamente.
-        try {
-          const recovery = await fetch(`https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`, {
-            headers: { Authorization: cashinHeaders.Authorization },
-            signal: AbortSignal.timeout(15000)
-          });
-          if (recovery.ok) {
-            const recovered = await recovery.json().catch(() => ({}));
-            if (recovered?.data?.pix?.qrcode && recovered?.data?.pix?.copy_paste) {
-              gatewayResponse = recovery;
-              gateway = recovered;
-              break;
-            }
-          }
-        } catch {}
-        if (attempt === 2) throw requestError;
-        await new Promise(resolve => setTimeout(resolve, 700 * (2 ** attempt)));
-        continue;
-      }
-      if (gatewayResponse.ok || ![429, 500, 502, 503, 504].includes(gatewayResponse.status)) break;
-      // Em 502, verifica se a cobrança foi criada apesar do erro de gateway.
-      if (gatewayResponse.status === 502) {
-        try {
-          const recovery = await fetch(`https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`, {
-            headers: { Authorization: cashinHeaders.Authorization },
-            signal: AbortSignal.timeout(15000)
-          });
-          if (recovery.ok) {
-            const recovered = await recovery.json().catch(() => ({}));
-            if (recovered?.data?.pix?.qrcode && recovered?.data?.pix?.copy_paste) {
-              gatewayResponse = recovery;
-              gateway = recovered;
-              break;
-            }
-          }
-        } catch {}
-      }
-      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 700 * (2 ** attempt)));
-    }
-    // Se a primeira tentativa tiver sido processada apesar de uma resposta perdida,
-    // recupera a cobrança pelo mesmo transaction_id em vez de criar outra.
-    if (gatewayResponse?.status === 409) {
-      const lookupResponse = await fetch(`https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`, {
-        headers: { Authorization: cashinHeaders.Authorization },
-        signal: AbortSignal.timeout(15000)
+    try {
+      gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
+        method: "POST",
+        headers: cashinHeaders,
+        body: JSON.stringify(transactionBody),
+        signal: AbortSignal.timeout(30000)
       });
-      if (lookupResponse.ok) {
-        gatewayResponse = lookupResponse;
-        gateway = await lookupResponse.json().catch(() => ({}));
+      gateway = await gatewayResponse.json().catch(() => ({}));
+
+      if (gatewayResponse.status === 409) {
+        const lookupResponse = await fetch(
+          `https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`,
+          {
+            headers: { Authorization: cashinHeaders.Authorization },
+            signal: AbortSignal.timeout(15000)
+          }
+        );
+        if (lookupResponse.ok) {
+          gatewayResponse = lookupResponse;
+          gateway = await lookupResponse.json().catch(() => ({}));
+        }
       }
+    } catch (requestError) {
+      await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);
+      console.error("CashinPay network failure:", JSON.stringify({
+        name: requestError?.name || "RequestError",
+        message: String(requestError?.message || "Falha de comunicação").slice(0, 240)
+      }));
+      return res.status(502).json({ error: "Falha de comunicação com a CashinPay. Tente novamente." });
     }
     const pix = gateway?.data?.pix;
     if (!gatewayResponse.ok || !pix?.qrcode || !pix?.copy_paste) {

@@ -358,11 +358,11 @@ nav{border-color:#12384b}nav a{color:#a9c9d8}nav a:hover{color:#43d5ff}
 .brand-mark svg{width:43px!important;height:43px!important}
 .mascot-scene{min-height:330px!important;padding:10px 16px 17px!important;border:1px solid #168fc1!important;border-radius:18px!important;background:radial-gradient(ellipse at 50% 52%,#124d6b 0%,#071b2a 65%,#06111b 100%)!important;box-shadow:0 0 35px #0bbcff30,inset 0 0 40px #0bbcff12!important;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .mascot-label{font-size:10px;font-weight:900;letter-spacing:3px;color:#55ddff;text-align:center;margin:5px 0 0;text-shadow:0 0 12px #00bfff}
-.mascot-scene svg{width:100%;max-width:480px;height:auto;max-height:280px;overflow:visible}
+.mascot-image{display:block;width:100%;max-width:480px;height:auto;max-height:280px;object-fit:contain}
 .mascot-caption{text-align:center;display:flex;flex-direction:column;gap:5px}
 .mascot-caption b{font-size:16px;letter-spacing:2px;color:#e9faff;text-shadow:0 0 12px #19bfff}
 .mascot-caption span{font-size:11px;color:#9bcfe0}
-@media(max-width:760px){.mascot-scene{min-height:260px!important}.mascot-scene svg{max-height:210px}.brand-mark svg{width:37px!important;height:37px!important}}
+@media(max-width:760px){.mascot-scene{min-height:260px!important}.mascot-image{max-height:210px}.brand-mark svg{width:37px!important;height:37px!important}}
 
 </style>
 </head>
@@ -383,29 +383,8 @@ nav{border-color:#12384b}nav a{color:#a9c9d8}nav a:hover{color:#43d5ff}
    <div class="hero-actions"><a class="primary" href="#produtos">EXPLORAR PATINETES</a><a class="secondary-link" href="#como-comprar">COMO COMPRAR</a></div>
    <div class="hero-proof"><span>✓ Modelos com fotos e detalhes</span><span>✓ Atendimento direto</span><span>✓ Entrega combinada</span></div>
   </div>
-  <div class="hero-aside mascot-scene" role="img" aria-label="Papai Noel de coroa pilotando um patinete elétrico">
-   <div class="mascot-label">O REI CHEGOU À CIDADE</div>
-   <svg viewBox="0 0 520 360" aria-hidden="true">
-    <defs><linearGradient id="scootBlue" x2="1" y2="1"><stop stop-color="#73efff"/><stop offset="1" stop-color="#087dbb"/></linearGradient><linearGradient id="santaRed" x2="1" y2="1"><stop stop-color="#ff555b"/><stop offset="1" stop-color="#9e101e"/></linearGradient><filter id="neon"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <ellipse cx="265" cy="322" rx="195" ry="17" fill="#04bfff" opacity=".18"/>
-    <g fill="none" stroke="url(#scootBlue)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)"><path d="M92 286h270l-32-102h38l49 102"/><circle cx="132" cy="286" r="28"/><circle cx="406" cy="286" r="28"/><path d="M337 184l-30-20"/></g>
-    <g transform="translate(105 20)">
-     <path d="M115 142q-45 16-55 77l-22 55q62 34 146 2l-12-99q-8-33-57-35" fill="url(#santaRed)" stroke="#ff9b9e" stroke-width="5"/>
-     <path d="M65 205q-36 22-56 57l28 17q39-24 56-51" fill="url(#santaRed)" stroke="#f7f7f7" stroke-width="12" stroke-linecap="round"/>
-     <path d="M169 203q39 7 65 42l-15 18q-39-14-66-33" fill="url(#santaRed)" stroke="#f7f7f7" stroke-width="12" stroke-linecap="round"/>
-     <circle cx="123" cy="100" r="56" fill="#f0bd9c"/>
-     <path d="M72 91q8-62 70-56 35 5 43 48-50-18-113 8" fill="#f7f7f7"/>
-     <path d="M75 112q6 72 51 78 49-5 57-78-30 28-108 0" fill="#fff" stroke="#d9e8ef" stroke-width="3"/>
-     <path d="M84 100q17-17 36 0m11 0q18-17 35 0" stroke="#222" stroke-width="9" stroke-linecap="round"/>
-     <path d="M112 124q12 8 25 0" stroke="#a34b3e" stroke-width="4" stroke-linecap="round"/>
-     <path d="M80 52l-9-34 30 13 20-25 18 25 31-10-11 37" fill="#f6c94d" stroke="#fff0a5" stroke-width="5"/>
-     <path d="M94 58q28 18 60 0" stroke="#f7f7f7" stroke-width="13" stroke-linecap="round"/>
-     <path d="M95 245l-15 38 38 8 18-39m18-3 16 39 38-7-20-43" fill="#101a28" stroke="#d7eaff" stroke-width="7"/>
-     <path d="M96 163l64 0" stroke="#ffd85e" stroke-width="8" stroke-linecap="round"/>
-    </g>
-    <path d="M390 62l12-24 12 24 25 12-25 12-12 24-12-24-25-12z" fill="#39d7ff" opacity=".9"/>
-    <circle cx="75" cy="90" r="5" fill="#46dfff"/><circle cx="455" cy="145" r="4" fill="#46dfff"/>
-   </svg>
+  <div class="hero-aside mascot-scene" role="img" aria-label="Mascote Rei dos Patinetes">
+   <img src="/rei-mascote.svg" alt="Papai Noel com coroa pilotando patinete elétrico" class="mascot-image">
    <div class="mascot-caption"><b>REI DOS PATINETES</b><span>O espírito da mobilidade elétrica.</span></div>
   </div>
  </div>

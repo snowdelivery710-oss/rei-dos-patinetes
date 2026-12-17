@@ -220,12 +220,58 @@ footer{background:linear-gradient(180deg,#0c1a12,#070807);border-color:#31513a}
 @keyframes snowDrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 190px,0 270px,0 220px,0 310px}}
 @media(max-width:760px){.hero-panel{min-height:0;padding:34px 6%;gap:22px}.hero-copy h1{font-size:clamp(38px,10vw,52px)}.hero-aside{padding:19px}.topline{font-size:9px;letter-spacing:1px}.brand-mark{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.topline:after,.brand-mark,.hero-panel:before{animation:none!important}}
+
+/* Identidade futurista elétrica */
+:root{--gold:#00c8ff;--gold2:#8ceaff;--red:#ff3155;--line:#123b55}
+body{background:radial-gradient(ellipse at 50% -10%,#09243b 0%,#050b14 48%,#030508 100%);color:#f5fbff}
+.topline{background:linear-gradient(90deg,#061c35,#075b86,#061c35);color:#e8faff;border-bottom:1px solid #00bfff;letter-spacing:1.3px}
+header{background:#03070df2;border-bottom:1px solid #087eb4;box-shadow:0 8px 30px #0009}
+.brand{gap:12px}
+.brand-mark{width:58px;height:42px;border:0;border-radius:0;color:#00c8ff;filter:drop-shadow(0 0 9px #00bfff88)}
+.brand-mark svg{width:100%;height:100%}
+.brand-name{font:italic 900 19px/1.05 system-ui,sans-serif;letter-spacing:.4px;color:#f4fbff;text-shadow:0 0 15px #00bfff55}
+.brand-name small{color:#00c8ff;letter-spacing:2px;font-weight:800}
+.search input{background:#071522;border:1px solid #12618a;border-radius:9px}
+.search input:focus{border-color:#00c8ff;box-shadow:0 0 15px #00bfff44}
+.cart,.primary,.buy{background:linear-gradient(110deg,#00c8ff,#0878d1);border:1px solid #42dfff;color:#00101a;box-shadow:0 0 18px #00bfff55}
+nav{border-color:#102b40}nav a{color:#c9e9f6}nav a:hover{color:#00c8ff}
+.hero-panel{border:1px solid #087db1;border-radius:18px;background:radial-gradient(ellipse at 78% 48%,#075181 0%,#09263e 38%,#050b14 82%);box-shadow:0 0 35px #007eb533,0 22px 48px #0008}
+.hero-panel:after{border:1px solid #00c8ff18}
+.eyebrow,.category{color:#28d7ff}
+.hero h1,.section-head h2,.hero-aside h2,.how-card h3{color:#eafaff;text-shadow:0 0 22px #00bfff44}
+.hero-copy h1{font-family:system-ui,sans-serif;font-weight:950;font-style:italic;letter-spacing:-1.5px}
+.hero-copy p,.product-desc{color:#c2d8e5}
+.hero-aside{background:linear-gradient(145deg,#071c2cdd,#050b13dd);border-color:#12658c}
+.hero-aside-kicker,.hero-feature-icon{color:#00c8ff}.hero-feature-icon{border-color:#087eb4}
+.benefit,.how-card,.info-panel,.faq-list details{background:linear-gradient(145deg,#0b2030,#070d15);border-color:#16445e}
+.benefit b{color:#75e5ff}.benefit span{color:#bdd0dc}
+.section-head h2{font-family:system-ui,sans-serif;font-weight:900;font-style:italic}
+.filter{border-color:#176187;color:#c9e9f6}.filter.active,.filter:hover{background:#00bfff;border-color:#00bfff;color:#00101a}
+.product{background:linear-gradient(180deg,#0d1c29,#060c13);border-color:#164d6c;box-shadow:0 14px 30px #0007}
+.product:hover{border-color:#00c8ff;box-shadow:0 0 24px #00bfff35,0 20px 36px #0008}
+.product-media{background:radial-gradient(ellipse at 50% 70%,#b5c9d4 0%,#526d7d 38%,#182b39 100%);border-color:#12618a}
+.product-media img{mix-blend-mode:normal;filter:drop-shadow(0 8px 8px #0008)}
+.product-media .tag{background:#b51f3d;color:#fff}
+.quick-spec{background:#071522;border-color:#16445e}.quick-spec small{color:#72cfe9}.quick-spec b{color:#e3f8ff}
+.price,.detail-price{color:#58dcff}
+.details{border-color:#147ca7;color:#bdefff}.buy{color:#00101a}
+.how-card>span{color:#36d9ff}.service-strip{background:linear-gradient(110deg,#082e49,#07111c);border-color:#087eb4}
+.service-strip b{color:#8ceaff}.service-strip a{background:#00bfff;color:#00101a}
+.info-panel{border-color:#16445e}.faq-list summary{color:#dff7ff}.faq-list summary:after{color:#00c8ff}
+footer{background:#03070d;border-color:#125174}footer strong{font-family:system-ui,sans-serif;color:#69e3ff}
+#modalContent{background:linear-gradient(145deg,#0c1c29,#050a11);border-color:#087eb4}
+.field{background:#071522;border-color:#176187}
+.notice{background:#08263a;border-color:#00c8ff;color:#d8f6ff}
+.detail-image-stage{background:radial-gradient(ellipse at 50% 70%,#dceaf0,#8da9b8);border-color:#176187}
+@media(max-width:760px){.brand-name{font-size:16px}.brand-mark{width:48px;height:36px}}
+@media(prefers-reduced-motion:no-preference){.topline{background-size:200% 100%;animation:neonSweep 8s linear infinite}@keyframes neonSweep{to{background-position:200% 0}}}
+
 </style>
 </head>
 <body>
 <div class="topline">🎄 ESPECIAL DE NATAL • OFERTAS PARA ACELERAR SEU FIM DE ANO • 🎁</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark" aria-hidden="true">♛</div><div class="brand-name">REI DOS PATINETES<small>⚡ MOBILIDADE ELÉTRICA</small></div></div>
+ <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 48" role="img"><path d="M9 34h42M16 34l8-20h9l9 20M28 14h18l5 5M11 34a6 6 0 1 0 12 0M43 34a6 6 0 1 0 12 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 8h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div><div class="brand-name">REI DOS PATINETES<small>⚡ MOBILIDADE ELÉTRICA</small></div></div>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>

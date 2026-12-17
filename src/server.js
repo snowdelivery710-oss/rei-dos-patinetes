@@ -257,7 +257,6 @@ app.post("/api/orders", async (req, res) => {
       Authorization: `Bearer ${process.env.CASHINPAY_API_KEY}`,
       "Content-Type": "application/json"
     };
-    // Integração direta conforme o formato oficial da CashinPay.
     const transactionBody = {
       amount: total,
       transaction_id: transactionId,
@@ -267,36 +266,62 @@ app.post("/api/orders", async (req, res) => {
 
     let gatewayResponse;
     let gateway = {};
-    try {
-      gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
-        method: "POST",
-        headers: cashinHeaders,
-        body: JSON.stringify(transactionBody),
-        signal: AbortSignal.timeout(30000)
-      });
-      gateway = await gatewayResponse.json().catch(() => ({}));
-
-      if (gatewayResponse.status === 409) {
-        const lookupResponse = await fetch(
-          `https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`,
-          {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
+          method: "POST",
+          headers: cashinHeaders,
+          body: JSON.stringify(transactionBody),
+          signal: AbortSignal.timeout(30000)
+        });
+        gateway = await gatewayResponse.json().catch(() => ({}));
+      } catch (requestError) {
+        if (attempt === 2) {
+          await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);
+          console.error("CashinPay network failure:", JSON.stringify({
+            name: requestError?.name || "RequestError",
+            message: String(requestError?.message || "Falha de comunicação").slice(0, 240)
+          }));
+          return res.status(502).json({ error: "Falha de comunicação com a CashinPay. Tente novamente." });
+        }
+        await new Promise(resolve => setTimeout(resolve, 700 * (2 ** attempt)));
+        continue;
+      }
+      if (gatewayResponse.ok || ![429, 500, 502, 503, 504].includes(gatewayResponse.status)) break;
+      if (gatewayResponse.status === 502) {
+        try {
+          const recovery = await fetch(`https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`, {
             headers: { Authorization: cashinHeaders.Authorization },
             signal: AbortSignal.timeout(15000)
+          });
+          if (recovery.ok) {
+            const recovered = await recovery.json().catch(() => ({}));
+            if (recovered?.data?.pix?.qrcode && recovered?.data?.pix?.copy_paste) {
+              gatewayResponse = recovery;
+              gateway = recovered;
+              break;
+            }
           }
-        );
-        if (lookupResponse.ok) {
-          gatewayResponse = lookupResponse;
-          gateway = await lookupResponse.json().catch(() => ({}));
-        }
+        } catch {}
       }
-    } catch (requestError) {
-      await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);
-      console.error("CashinPay network failure:", JSON.stringify({
-        name: requestError?.name || "RequestError",
-        message: String(requestError?.message || "Falha de comunicação").slice(0, 240)
-      }));
-      return res.status(502).json({ error: "Falha de comunicação com a CashinPay. Tente novamente." });
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 700 * (2 ** attempt)));
     }
+    if (gatewayResponse?.status === 409) {
+      try {
+        const lookupResponse = await fetch(`https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`, {
+          headers: { Authorization: cashinHeaders.Authorization },
+          signal: AbortSignal.timeout(15000)
+        });
+        if (lookupResponse.ok) {
+          const recovered = await lookupResponse.json().catch(() => ({}));
+          if (recovered?.data?.pix?.qrcode && recovered?.data?.pix?.copy_paste) {
+            gatewayResponse = lookupResponse;
+            gateway = recovered;
+          }
+        }
+      } catch {}
+    }
+
     const pix = gateway?.data?.pix;
     if (!gatewayResponse.ok || !pix?.qrcode || !pix?.copy_paste) {
       await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);

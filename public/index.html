@@ -21,6 +21,122 @@ nav{border-top:1px solid #1c1c1c;padding:11px 0}nav .wrap{display:flex;gap:28px}
 .detail-image-stage{height:205px;width:100%;display:grid;place-items:center;margin:12px 0 18px;padding:8px;border-radius:12px;background:linear-gradient(145deg,#f7f2e8 0%,#e9deca 100%);border:1px solid #d8c9ac;overflow:hidden}#modalOverlay{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:14px}#modalContent{background:#111;border:1px solid #806334;color:#f5eee0;border-radius:6px;padding:22px;max-width:550px;width:100%;max-height:90vh;overflow:auto}.modal-close{float:right;border:1px solid #444;background:#222;color:#ddd;padding:8px;border-radius:3px;cursor:pointer}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:12px 0;align-items:center;font-size:12px}.cart-row button{padding:5px 10px;background:#222;color:#fff;border:1px solid #555}.field{display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #494236;border-radius:3px;background:#191919;color:#fff}.notice{background:#292216;border-left:3px solid var(--gold);padding:12px;font-size:12px;line-height:1.6;color:#e4d6b8}
 @media(max-width:760px){.head{flex-wrap:wrap;gap:12px}.brand{min-width:55%}.search{order:3;flex-basis:100%;max-width:none}.hero-panel{grid-template-columns:1fr;padding:30px 7%;text-align:center}.hero p{margin:0 auto 20px}.hero-art{width:min(100%,205px);height:190px}.hero-art img{max-width:180px;max-height:165px}.benefits{grid-template-columns:repeat(2,1fr);margin-bottom:35px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product-media{height:185px}.product-media svg{height:130px}.product-info{padding:15px}.product h3{font-size:16px}.price{font-size:21px}.product-actions{flex-direction:column}nav .wrap{gap:16px;justify-content:center}}
 @media(max-width:390px){.products{grid-template-columns:1fr}.product-media{height:190px}.product-media svg{height:160px}.brand-name{font-size:16px}}
+
+/* Loja premium: hierarquia visual, galeria de produtos e layout responsivo */
+body{background:radial-gradient(ellipse at 50% -12%,#302417 0%,#11100e 45%,#090909 100%);color:#f7f4ed}
+.topline{background:linear-gradient(90deg,#681d1c,#a62e29,#681d1c);letter-spacing:1.6px}
+header{background:#080808eF;backdrop-filter:blur(12px);border-bottom:1px solid #3b3021}
+.hero{padding:28px 0 12px}
+.hero-panel{min-height:330px;grid-template-columns:1.15fr .85fr;gap:48px;padding:48px 5.5%;border:1px solid #674e2c;border-radius:18px;background:radial-gradient(ellipse at 85% 45%,#52391f 0%,#2b2117 35%,#12110f 82%);box-shadow:0 22px 48px #0006}
+.hero-copy h1{max-width:660px;font-size:clamp(36px,5.2vw,62px);letter-spacing:-1.2px}
+.hero-copy p{font-size:15px;max-width:560px}
+.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.secondary-link{color:#e8d4ac;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.8px;border-bottom:1px solid #9d7a42;padding:0 0 5px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:25px;color:#c7b99d;font-size:11px}
+.hero-aside{padding:25px 26px;border:1px solid #604a2c;border-radius:14px;background:linear-gradient(145deg,#17130fdd,#0d0c0bdd);box-shadow:0 12px 28px #0004}
+.hero-aside-kicker{font-size:9px;letter-spacing:2.5px;color:#ddb96d;font-weight:900}
+.hero-aside h2{font:26px Georgia,serif;color:#f0dfba;margin:12px 0 20px}
+.hero-feature{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid #ffffff12}
+.hero-feature-icon{width:35px;height:35px;flex:0 0 35px;border:1px solid #9d793f;border-radius:50%;display:grid;place-items:center;color:#e5c47f;font:12px Georgia,serif}
+.hero-feature b{display:block;font-size:12px;color:#f2e6cf;margin-bottom:4px}
+.hero-feature small{font-size:11px;color:#a9a194}
+.benefits{gap:13px;margin:23px 0 42px}
+.benefit{background:linear-gradient(145deg,#211b13,#12110f);border:1px solid #423522;border-radius:12px;padding:19px 18px;box-shadow:0 8px 22px #0003}
+.benefit b{color:#e8cf98;font-size:11px;letter-spacing:.7px}
+.benefit span{font-size:11px;line-height:1.6;color:#bcb4a6}
+.section-head{margin:52px 0 22px}
+.section-head h2{font-size:36px;letter-spacing:-.6px}
+.section-head p{font-size:13px;line-height:1.6}
+.filters{gap:9px;margin-bottom:20px}
+.filter{border:1px solid #56452d;border-radius:99px;padding:10px 18px}
+.products{gap:22px;align-items:stretch}
+.product{background:linear-gradient(180deg,#191816,#11100f);border:1px solid #4a3b27;border-radius:15px;box-shadow:0 14px 30px #0004;display:flex;flex-direction:column}
+.product:hover{border-color:#d0a650;box-shadow:0 20px 36px #0007}
+.product-media{height:235px;background:linear-gradient(145deg,#f4f0e7 0%,#e8e0d1 55%,#d8cfbd 100%);border-bottom:1px solid #bfae8b;padding:16px;position:relative}
+.product-media img{width:88%;height:88%;max-width:280px;max-height:190px;object-fit:contain;mix-blend-mode:darken;filter:none;padding:4px}
+.product-media .tag{background:#8e2825;border-radius:99px;letter-spacing:.8px}
+.photo-count{position:absolute;right:12px;bottom:11px;color:#4d463a;background:#fffD;border:1px solid #c8bca7;border-radius:99px;padding:5px 9px;font-size:9px;font-weight:800}
+.product-info{padding:18px;display:flex;flex-direction:column;flex:1}
+.category{font-size:9px;letter-spacing:1.6px}
+.product h3{font-size:21px;min-height:44px;margin:9px 0}
+.product-desc{font-size:12px;line-height:1.65;color:#c4bdae;min-height:58px}
+.quick-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 2px}
+.quick-spec{padding:9px 7px;border-radius:8px;background:#242018;border:1px solid #393021;min-width:0}
+.quick-spec small{display:block;color:#a99b7e;font-size:8px;line-height:1.3;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.quick-spec b{display:block;color:#f0dbad;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.price{font-size:29px;margin:17px 0 15px}
+.product-actions{margin-top:auto;gap:9px}
+.product-actions button{padding:13px 8px;border-radius:6px;font-size:9px;letter-spacing:.7px}
+.details{border-color:#7e643a;color:#ead7b1}
+.buy{background:linear-gradient(110deg,#edcf86,#b78d43);border-color:#cba35d}
+.how-section{margin:50px 0 36px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.how-card{padding:22px;border-radius:12px;background:linear-gradient(145deg,#201a12,#12110f);border:1px solid #443725}
+.how-card>span{color:#e0bd71;font:22px Georgia,serif}
+.how-card h3{font:20px Georgia,serif;color:#f0dfbb;margin:12px 0 8px}
+.how-card p{font-size:12px;line-height:1.7;color:#b7b0a3;margin:0}
+.service-strip{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:35px 0 55px;padding:24px 27px;border-radius:12px;background:linear-gradient(110deg,#3a2a19,#19130e);border:1px solid #785a31}
+.service-strip b{display:block;color:#f2dbab;font:22px Georgia,serif;margin-bottom:6px}
+.service-strip span{font-size:12px;color:#c8bca7}
+.service-strip a{display:inline-block;padding:13px 18px;border-radius:5px;background:#d6ad55;color:#111;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:.7px}
+.info-panel{padding:23px 25px;border:1px solid #3b3021;border-top:1px solid #765a32;background:linear-gradient(135deg,#191610,#0e0d0c);border-radius:12px}
+.info-panel p{font-size:13px;line-height:1.85}
+footer{border-color:#413320}
+#modalContent{max-width:850px;border-radius:14px;padding:26px;background:linear-gradient(145deg,#171511,#0d0d0c);border-color:#6d542f}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;clear:both;padding-top:12px}
+.detail-image-stage{height:315px;margin:0;padding:13px;border:1px solid #cbb994;border-radius:12px;background:linear-gradient(145deg,#f6f2e9,#e4dac8)}
+.detail-image-stage img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:darken}
+.gallery-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gallery-thumb{width:62px;height:58px;display:grid;place-items:center;padding:4px;background:#f0ebdf;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
+.gallery-thumb.active{border-color:#d6ad55}
+.gallery-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.gallery-caption{font-size:10px;color:#a99e88;margin:8px 0 0}
+.detail-copy h2{font:30px Georgia,serif;color:#f0dcae;margin:10px 0 13px}
+.detail-description{font-size:13px;line-height:1.75;color:#c9c0b1}
+.detail-highlights{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}
+.detail-chip{font-size:10px;color:#e1cfaa;border:1px solid #59462c;background:#211b13;border-radius:99px;padding:7px 9px}
+.detail-price{font:31px Georgia,serif;color:#f0d58b;margin:17px 0}
+.detail-buy{width:100%;border-radius:6px}
+.detail-delivery{color:#a9a092;font-size:11px;line-height:1.5}
+.spec-section{margin-top:22px;padding-top:19px;border-top:1px solid #51402b}
+.spec-section h3{font:23px Georgia,serif;color:#f0dcae;margin:0 0 13px}
+.spec-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.spec-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #352d22;border-radius:7px;background:#171511;font-size:11px}
+.spec-row span{color:#aaa092}
+.spec-row b{color:#efe0c3;text-align:right}
+.spec-note,.spec-disclaimer{font-size:11px;line-height:1.65;color:#b8a98e;margin:13px 0 0}
+.spec-note{padding:11px 13px;background:#302314;border-left:3px solid #d6ad55;border-radius:4px;color:#e6d3aa}
+.no-results{color:#c5b9a4}
+@media(max-width:760px){
+ .hero-panel{grid-template-columns:1fr;gap:25px;padding:30px 7%}
+ .hero-copy h1{font-size:38px}
+ .hero-aside{padding:20px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .product-media{height:190px;padding:10px}
+ .product-media img{width:90%;height:88%;max-height:155px}
+ .product-info{padding:13px}
+ .product h3{font-size:16px;min-height:41px}
+ .product-desc{font-size:11px;min-height:72px}
+ .quick-specs{grid-template-columns:1fr;gap:5px}
+ .quick-spec{padding:7px 8px}
+ .quick-spec small{display:inline;margin-right:5px}
+ .quick-spec b{display:inline;font-size:9px}
+ .price{font-size:22px;margin:13px 0}
+ .product-actions{flex-direction:column}
+ .how-grid{grid-template-columns:1fr}
+ .detail-layout{grid-template-columns:1fr;gap:16px}
+ .detail-image-stage{height:235px}
+ .spec-table{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+ .products{grid-template-columns:1fr}
+ .product-media{height:220px}
+ .quick-specs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .quick-spec small{display:block;margin:0 0 4px}
+ .quick-spec b{display:block}
+ .product-desc{min-height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -31,31 +147,137 @@ nav{border-top:1px solid #1c1c1c;padding:11px 0}nav .wrap{display:flex;gap:28px}
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
 <main class="wrap">
-<section class="hero"><div class="hero-panel"><div><div class="eyebrow">EXCLUSIVIDADE • OFERTAS ESPECIAIS</div><h1>Liberdade para ir mais longe.</h1><p>Descubra uma nova forma de se movimentar. Escolha seu modelo e fale com nossa equipe para combinar a entrega.</p><a class="primary" href="#produtos">CONHECER MODELOS</a></div><div class="hero-art" id="heroArt"></div></div></section>
+<section class="hero">
+ <div class="hero-panel">
+  <div class="hero-copy">
+   <div class="eyebrow">REI DOS PATINETES • MOBILIDADE ELÉTRICA</div>
+   <h1>Mais liberdade para chegar onde você quiser.</h1>
+   <p>Escolha seu modelo, compare os detalhes e tire suas dúvidas com atendimento direto pelo WhatsApp.</p>
+   <div class="hero-actions"><a class="primary" href="#produtos">ESCOLHER MEU PATINETE</a><a class="secondary-link" href="#como-comprar">COMO FUNCIONA A COMPRA</a></div>
+   <div class="hero-proof"><span>✓ Modelos com fotos e detalhes</span><span>✓ Atendimento direto</span><span>✓ Entrega combinada</span></div>
+  </div>
+  <div class="hero-aside">
+   <div class="hero-aside-kicker">ENCONTRE O SEU</div>
+   <h2>Um modelo para cada estilo de passeio.</h2>
+   <div class="hero-feature"><span class="hero-feature-icon">01</span><div><b>Mobilidade urbana</b><small>Patinetes dobráveis para o dia a dia.</small></div></div>
+   <div class="hero-feature"><span class="hero-feature-icon">02</span><div><b>Mais conforto</b><small>Opções com rodas maiores ou assento.</small></div></div>
+   <div class="hero-feature"><span class="hero-feature-icon">03</span><div><b>Diversão e drift</b><small>Conheça também o triciclo elétrico.</small></div></div>
+  </div>
+ </div>
+</section>
 <section class="benefits">
- <div class="benefit"><b>ATENDIMENTO DIRETO</b><span>Converse com nossa equipe pelo WhatsApp.</span></div>
- <div class="benefit"><b>ENTREGA COMBINADA</b><span>Consulte as opções disponíveis para sua região.</span></div>
- <div class="benefit"><b>ESCOLHA SEU MODELO</b><span>Opções para diferentes estilos de mobilidade.</span></div>
- <div class="benefit"><b>COMPRA COM ATENÇÃO</b><span>Suporte para tirar suas dúvidas antes de comprar.</span></div>
+ <div class="benefit"><b>ESCOLHA COM CALMA</b><span>Veja os destaques de cada modelo antes de chamar nossa equipe.</span></div>
+ <div class="benefit"><b>FOTOS DO PRODUTO</b><span>Galeria com imagens disponíveis para conhecer melhor cada opção.</span></div>
+ <div class="benefit"><b>ATENDIMENTO HUMANO</b><span>Tire dúvidas e confirme os detalhes do pedido pelo WhatsApp.</span></div>
+ <div class="benefit"><b>ENTREGA COMBINADA</b><span>Consulte a disponibilidade e o valor para sua região.</span></div>
 </section>
 <section id="produtos"><div class="section-head"><div class="eyebrow">NOSSA SELEÇÃO</div><h2>Modelos em destaque</h2><p>Confira os modelos disponíveis na loja.</p></div>
 <div class="filters"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="patinete">Patinetes</button><button class="filter" data-filter="triciclo">Triciclo</button></div><div class="products" id="productGrid"></div></section>
+<section id="como-comprar" class="how-section">
+ <div class="section-head"><div class="eyebrow">SIMPLES E DIRETO</div><h2>Como comprar</h2><p>Você escolhe o modelo e confirma os detalhes com nossa equipe.</p></div>
+ <div class="how-grid">
+  <article class="how-card"><span>01</span><h3>Escolha o modelo</h3><p>Compare as fotos, os destaques e as informações disponíveis de cada patinete.</p></article>
+  <article class="how-card"><span>02</span><h3>Fale com a equipe</h3><p>Use o botão de compra para enviar seu pedido e confirmar a disponibilidade.</p></article>
+  <article class="how-card"><span>03</span><h3>Combine a entrega</h3><p>Confirmamos a forma de envio, o prazo e os detalhes antes de concluir.</p></article>
+ </div>
+</section>
+<section class="service-strip">
+ <div><b>Ficou com dúvida?</b><span>Converse diretamente com a Rei dos Patinetes.</span></div>
+ <a href="https://wa.me/5511989968540" target="_blank" rel="noopener">FALAR NO WHATSAPP</a>
+</section>
 <section id="sobre" class="info-panel"><div class="section-head"><div class="eyebrow">QUEM SOMOS</div><h2>Rei dos Patinetes</h2></div><p>Uma loja independente de mobilidade elétrica, com atendimento próximo para ajudar você a escolher seu modelo. Entre em contato para esclarecer dúvidas e combinar os detalhes do pedido.</p></section>
 <section id="entrega" class="info-panel"><div class="section-head"><div class="eyebrow">LOGÍSTICA</div><h2>Entrega a combinar</h2></div><p>Em São Paulo, podemos verificar a disponibilidade de entrega por motoboy. Para outras localidades, a forma de envio será combinada diretamente com nossa equipe. O cliente paga até R$ 50,00 de frete; se o custo ultrapassar esse valor, a loja cobre a diferença. A disponibilidade e o valor final precisam ser confirmados antes do fechamento do pedido.</p></section>
 </main>
 <footer><strong>REI DOS PATINETES</strong><p>Mobilidade elétrica com atendimento direto.<br>WhatsApp: (11) 98996-8540</p></footer>
 <div id="modalOverlay"><div id="modalContent"></div></div>
 <script>
-const products=[
-{id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M1 Lite.',kind:'scooter',image:'https://http2.mlstatic.com/D_Q_NP_947528-MLA92354055862_092025-O.webp'},
-{id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M2 Pro.',kind:'scooter',image:'https://img.gkbcdn.com/s3/p/2025-01-13/HONEYWHALE-M2-Pro-Electric-Scooter-500W-36V-10-4Ah-527402-3.jpg'},
-{id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete elétrico',desc:'Modelo FOSTON S09 Pro.',kind:'scooter',image:'https://down-br.img.susercontent.com/file/br-11134207-81ztc-mj7jlcn7b2f758'},
-{id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete elétrico',desc:'Modelo POLARES Z20 Pro.',kind:'scooter',image:'https://baixoubonito.com.br/cdn/2026-03/TUxCNTE3NTcyMDk%3D.webp'},
-{id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',desc:'Modelo M2 MAX-B com assento.',kind:'seat',image:'https://www.oolactive.com/cdn/shop/files/honeywhale-m2max-b-electric-scooter-oolactive_1.jpg?v=1741747068&width=1214'},
-{id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',desc:'Triciclo drift de três rodas.',kind:'trike',image:'https://img.tcheloco.com.py/81468-large_default/triciclo-eletrico-foston-gt4400-grafiti.jpg'},
-{id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete elétrico',desc:'Modelo FOSTON X4 Pro.',kind:'scooter',image:'https://http2.mlstatic.com/D_NQ_NP_616166-MLA99901890273_112025-F-patinete-foston-x4-pro-com-amortecedor-cor-cinza-escuro.webp'}
+const products = [
+ {id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete urbano',kind:'scooter',
+  image:'https://http2.mlstatic.com/D_Q_NP_947528-MLA92354055862_092025-O.webp',
+  desc:'Compacto, dobrável e prático para deslocamentos urbanos e passeios curtos.',
+  fullDesc:'O HONEYWHALE M1 Lite combina estrutura dobrável, conexão Bluetooth e iluminação LED em um formato pensado para facilitar a rotina. É uma opção compacta para quem busca praticidade para guardar e transportar.',
+  quickSpecs:[['Motor','500 W'],['Velocidade','Até 25 km/h'],['Autonomia','Até 16 km']],
+  highlights:['Estrutura dobrável','Conexão Bluetooth','Farol LED','Rodas de 8,5 polegadas'],
+  specs:[['Motor','500 W'],['Velocidade máxima anunciada','25 km/h'],['Autonomia anunciada','Até 16 km'],['Bateria','36 V / 5,2 Ah'],['Carga máxima','120 kg'],['Rodas','8,5 polegadas'],['Freio','Eletrônico'],['Conectividade','Bluetooth']],
+  gallery:[{src:'https://http2.mlstatic.com/D_Q_NP_947528-MLA92354055862_092025-O.webp',caption:'Vista do HONEYWHALE M1 Lite'}]
+ },
+ {id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete urbano',kind:'scooter',
+  image:'https://img.gkbcdn.com/s3/p/2025-01-13/HONEYWHALE-M2-Pro-Electric-Scooter-500W-36V-10-4Ah-527402-3.jpg',
+  desc:'Modelo dobrável com motor de pico de 500 W, painel digital e Bluetooth.',
+  fullDesc:'O HONEYWHALE M2 Pro foi pensado para deslocamentos urbanos com estrutura dobrável, iluminação LED, painel digital e conexão com aplicativo. A bateria de 36 V e 7,8 Ah tem autonomia anunciada de até 22 km, que pode variar conforme o peso, o percurso e a forma de uso.',
+  quickSpecs:[['Motor','350 W / 500 W'],['Velocidade','Até 32 km/h'],['Autonomia','Até 22 km']],
+  highlights:['Estrutura dobrável','Painel digital','Aplicativo Bluetooth','Freio a disco + eletrônico'],
+  specs:[['Motor','350 W nominal / 500 W de pico'],['Velocidade máxima anunciada','Até 32 km/h'],['Autonomia anunciada','Até 22 km'],['Bateria','36 V / 7,8 Ah'],['Carga máxima','120 kg'],['Rodas','8,5 polegadas'],['Recarga estimada','Aproximadamente 6 horas'],['Freios','Disco mecânico + eletrônico'],['Peso informado','11,1 kg'],['Conectividade','Bluetooth']],
+  gallery:[
+   {src:'https://img.gkbcdn.com/s3/p/2025-01-13/HONEYWHALE-M2-Pro-Electric-Scooter-500W-36V-10-4Ah-527402-3.jpg',caption:'Vista do HONEYWHALE M2 Pro'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_Q_NP_874667-MLA84791262182_052025-F-1024x1024.webp',caption:'Estrutura dobrável'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_Q_NP_748796-MLA85090902801_052025-F-1024x1024.webp',caption:'Painel digital e aplicativo'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_Q_NP_813681-MLA84791508576_052025-F-1024x1024.webp',caption:'Bateria e recursos do modelo'}
+  ]
+ },
+ {id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete urbano',kind:'scooter',
+  image:'https://down-br.img.susercontent.com/file/br-11134207-81ztc-mj7jlcn7b2f758',
+  desc:'Patinete dobrável com Bluetooth, iluminação LED e freio a disco traseiro.',
+  fullDesc:'O FOSTON S09 Pro reúne painel digital, conexão com aplicativo, iluminação LED e estrutura dobrável. As fichas publicadas por vendedores apresentam pequenas diferenças entre versões e lotes; confirme com nossa equipe a configuração exata da unidade disponível antes de fechar o pedido.',
+  quickSpecs:[['Estrutura','Dobrável'],['Conexão','Bluetooth / app'],['Freio','Disco traseiro']],
+  highlights:['Estrutura dobrável','Painel digital e aplicativo','Farol LED','Pneu de 8,5 polegadas'],
+  specs:[['Estrutura','Dobrável'],['Bateria divulgada em anúncios','Lítio 36 V / 10,4 Ah'],['Velocidade divulgada','Até 25 km/h'],['Autonomia divulgada','Aproximadamente 32–35 km'],['Carga máxima divulgada','Até 120 kg'],['Rodas','8,5 polegadas'],['Freio','Disco traseiro'],['Conectividade','Bluetooth / aplicativo']],
+  note:'As especificações do S09 Pro variam entre anúncios e versões. Confirme a ficha da unidade com o atendimento.',
+  gallery:[
+   {src:'https://down-br.img.susercontent.com/file/br-11134207-81ztc-mj7jlcn7b2f758',caption:'Vista do FOSTON S09 Pro'},
+   {src:'https://down-br.img.susercontent.com/file/br-11134207-81z1k-mi4ito7t260z3f',caption:'Imagem de apresentação do S09 Pro'}
+  ]
+ },
+ {id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete urbano',kind:'scooter',
+  image:'https://baixoubonito.com.br/cdn/2026-03/TUxCNTE3NTcyMDk%3D.webp',
+  desc:'Modelo dobrável com rodas sólidas, painel digital e conexão Bluetooth.',
+  fullDesc:'O POLARES Z20 Pro foi anunciado com motor de até 500 W, modos de condução, rodas sólidas de 8,5 polegadas e freio duplo. Conta ainda com painel digital, Bluetooth e guidão ajustável. A autonomia divulgada é de até 30 km, variando conforme as condições de uso.',
+  quickSpecs:[['Motor','350 W / 500 W'],['Velocidade','Até 32 km/h'],['Autonomia','Até 30 km']],
+  highlights:['Estrutura dobrável em alumínio','Rodas sólidas de 8,5 polegadas','Freio duplo','Bluetooth e painel digital'],
+  specs:[['Motor','350 W nominal / até 500 W'],['Velocidade máxima anunciada','Até 32 km/h'],['Autonomia anunciada','Até 30 km'],['Bateria','10.500 mAh'],['Carga máxima','120 kg'],['Rodas','8,5 polegadas sólidas'],['Freios','Eletrônico dianteiro + disco traseiro'],['Peso informado','12,5 kg'],['Conectividade','Bluetooth / aplicativo']],
+  gallery:[
+   {src:'https://baixoubonito.com.br/cdn/2026-03/TUxCNTE3NTcyMDk%3D.webp',caption:'Vista do POLARES Z20 Pro'},
+   {src:'https://melhores.com/resources/patinete-eletrico/polares-z20-pro/patinete-eletrico-polares-z20-pro.webp?w=400',caption:'Vista lateral do Z20 Pro'}
+  ]
+ },
+ {id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',kind:'seat',
+  image:'https://http2.mlstatic.com/D_Q_NP_867388-MLA99458573142_112025-O.webp',
+  desc:'Patinete dobrável com assento removível, rodas de 10 polegadas e suspensão dupla.',
+  fullDesc:'O HONEYWHALE M2 MAX-B se destaca pelo assento removível, pela suspensão dianteira e traseira e pelas rodas de 10 polegadas. O conjunto dobrável oferece a possibilidade de alternar entre condução em pé e sentado. A autonomia anunciada chega a 32 km.',
+  quickSpecs:[['Motor','350 W / 500 W'],['Velocidade','Até 32 km/h'],['Autonomia','Até 32 km']],
+  highlights:['Assento removível','Suspensão dianteira e traseira','Rodas de 10 polegadas','Bluetooth e iluminação LED'],
+  specs:[['Motor','350 W nominal / 500 W de pico'],['Velocidade máxima anunciada','Até 32 km/h'],['Autonomia anunciada','Até 32 km'],['Bateria','36 V / 10 Ah'],['Carga máxima','120 kg'],['Rodas','10 polegadas'],['Freios','Disco + eletrônico'],['Estrutura','Dobrável, com assento removível'],['Conectividade','Bluetooth']],
+  gallery:[
+   {src:'https://http2.mlstatic.com/D_Q_NP_867388-MLA99458573142_112025-O.webp',caption:'M2 MAX-B com assento e acessórios'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/M2-MAX-B-A-1-1024x420.jpg',caption:'M2 MAX-B em uso'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/M2-MAX-B-A-2-1024x420.jpg',caption:'Recursos do M2 MAX-B'},
+   {src:'https://a.allegroimg.com/original/11c91d/22bd06034feba69756cbe79d4c5e/Pojazd-Elektryczny-Skladany-HONEYWHALE-M2MAX-B-350W-36V10Ah-32km-h-torba',caption:'Detalhes e acessórios do modelo'}
+  ]
+ },
+ {id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',kind:'trike',
+  image:'https://img.tcheloco.com.py/81468-large_default/triciclo-eletrico-foston-gt4400-grafiti.jpg',
+  desc:'Triciclo elétrico drift de três rodas com três velocidades, Bluetooth e LEDs.',
+  fullDesc:'O FOSTON Drift GT4400 tem proposta diferente dos patinetes convencionais: três rodas, assento, apoio para os pés e condução estilo drift. Anúncios do modelo destacam três velocidades, Bluetooth, iluminação LED e amortecedor sob o assento. A configuração pode variar conforme a versão.',
+  quickSpecs:[['Formato','3 rodas / drift'],['Condução','3 velocidades'],['Carga máxima divulgada','Até 100 kg']],
+  highlights:['Três rodas','Três velocidades','Bluetooth','Iluminação LED','Amortecedor sob o assento'],
+  specs:[['Formato','Triciclo elétrico drift'],['Velocidade divulgada','Até 15 km/h'],['Carga máxima divulgada','Até 100 kg'],['Condução','Acelerador no guidão com 3 velocidades'],['Recursos','Bluetooth e iluminação LED'],['Conforto','Amortecedor sob o assento e quadro ajustável']],
+  note:'A ficha técnica do GT4400 apresenta variações de bateria e motor entre vendedores. Confirme a versão disponível com nossa equipe.',
+  gallery:[{src:'https://img.tcheloco.com.py/81468-large_default/triciclo-eletrico-foston-gt4400-grafiti.jpg',caption:'FOSTON Drift GT4400 – grafite'}]
+ },
+ {id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete com amortecedor',kind:'scooter',
+  image:'https://http2.mlstatic.com/D_NQ_NP_616166-MLA99901890273_112025-F-patinete-foston-x4-pro-com-amortecedor-cor-cinza-escuro.webp',
+  desc:'Patinete dobrável com motor de 600 W, rodas de 10 polegadas e amortecedor dianteiro.',
+  fullDesc:'O FOSTON X4 Pro combina motor de 600 W, rodas de 10 polegadas e amortecedor dianteiro para ajudar a suavizar irregularidades do piso. Tem estrutura dobrável, Bluetooth, iluminação LED e autonomia anunciada de até 40 km.',
+  quickSpecs:[['Motor','600 W'],['Velocidade','Até 25 km/h'],['Autonomia','Até 40 km']],
+  highlights:['Amortecedor dianteiro','Rodas de 10 polegadas','Estrutura dobrável','Bluetooth e iluminação LED'],
+  specs:[['Motor','600 W'],['Velocidade máxima anunciada','Até 25 km/h'],['Autonomia anunciada','Até 40 km'],['Bateria','36 V / 10,4 Ah'],['Carga máxima','120 kg'],['Rodas','10 polegadas'],['Freio','Disco'],['Peso informado','18 kg'],['Recarga informada','Aproximadamente 4 horas'],['Conectividade','Bluetooth']],
+  gallery:[
+   {src:'https://http2.mlstatic.com/D_NQ_NP_616166-MLA99901890273_112025-F-patinete-foston-x4-pro-com-amortecedor-cor-cinza-escuro.webp',caption:'Vista do FOSTON X4 Pro'},
+   {src:'https://cdn.awsli.com.br/2416/2416377/produto/272120435/foston-x4-2-qqrn1ggq9t.png',caption:'Detalhe do amortecedor e roda dianteira'}
+  ]
+ }
 ];
-let cart=[],activeFilter='todos';
+let cart=[],activeFilter=let cart=[],activeFilter='todos';
 function money(v){return (v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function vehicleArt(kind='scooter'){
  const wheel=(x,y,r=13)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#090909" stroke="#b98d3e" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#d8b66d"/>';
@@ -64,26 +286,42 @@ function vehicleArt(kind='scooter'){
  else{body=wheel(90,151)+wheel(225,151)+'<path d="M90 145 L119 140 L183 140 L225 145" stroke="#d6ad55" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M119 140 L145 76 L157 76 L183 140" stroke="#d6ad55" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M145 76 L145 52 L178 52" stroke="#eee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M178 52 L184 42" stroke="#d6ad55" stroke-width="5"/>'+(kind==='seat'?'<path d="M128 88 L174 88 L180 98 L126 98 Z" fill="#d6ad55"/><path d="M150 98 L150 126" stroke="#d6ad55" stroke-width="5"/>':'')}
  return '<svg viewBox="0 0 320 190" role="img" aria-label="Ilustração do veículo" xmlns="http://www.w3.org/2000/svg"><ellipse cx="160" cy="166" rx="115" ry="9" fill="#000" opacity=".5"/>'+body+'</svg>';
 }
-document.getElementById('heroArt').innerHTML='<img src="https://img.gkbcdn.com/s3/p/2025-01-13/HONEYWHALE-M2-Pro-Electric-Scooter-500W-36V-10-4Ah-527402-3.jpg" alt="Patinete elétrico HONEYWHALE M2 Pro"  onerror="this.alt=\'Foto indisponível\';this.style.display=\'none\'">';
 function renderProducts(term=''){
  const grid=document.getElementById('productGrid');
  grid.innerHTML='';
- const list=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(term.toLowerCase())&&(activeFilter==='todos'||(activeFilter==='triciclo'?p.kind==='trike':p.kind!=='trike')));
+ const list=products.filter(p=>(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(term.toLowerCase())&&(activeFilter==='todos'||(activeFilter==='triciclo'?p.kind==='trike':p.kind!=='trike')));
  list.forEach(p=>{
   const el=document.createElement('article');
   el.className='product';
-  el.innerHTML=`<div class="product-media"><span class="tag">OFERTA</span><img src="${p.image}" alt="Foto do ${p.name}" loading="lazy" style="width:78%;height:78%;max-width:225px;max-height:135px;object-fit:contain;mix-blend-mode:darken;filter:none;padding:7px" onerror="this.style.display='none'"></div><div class="product-info"><div class="category">${p.category}</div><h3>${p.name}</h3><p class="product-desc">${p.desc}</p><div class="price">${money(p.price)}</div><div class="product-actions"><button class="details" data-details="${p.id}">DETALHES</button><button class="buy" data-buy="${p.id}">COMPRAR</button></div></div>`;
+  const quick=p.quickSpecs.map(([k,v])=>'<div class="quick-spec"><small>'+k+'</small><b>'+v+'</b></div>').join('');
+  const photoCount=p.gallery.length;
+  el.innerHTML='<div class="product-media"><span class="tag">'+(p.kind==='trike'?'DRIFT':p.kind==='seat'?'COM ASSENTO':'EM DESTAQUE')+'</span><img src="'+p.image+'" alt="Foto do '+p.name+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="photo-count">▧ '+photoCount+' '+(photoCount===1?'foto':'fotos')+'</span></div><div class="product-info"><div class="category">'+p.category+'</div><h3>'+p.name+'</h3><p class="product-desc">'+p.desc+'</p><div class="quick-specs">'+quick+'</div><div class="price">'+money(p.price)+'</div><div class="product-actions"><button class="details" data-details="'+p.id+'">FOTOS E DETALHES</button><button class="buy" data-buy="'+p.id+'">COMPRAR</button></div></div>';
   grid.appendChild(el);
  });
- if(!list.length)grid.innerHTML='<p>Nenhum produto encontrado.</p>';
+ if(!list.length)grid.innerHTML='<p class="no-results">Nenhum produto encontrado. Tente outro nome ou modelo.</p>';
  grid.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>details(btn.dataset.details)));
  grid.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>addCart(btn.dataset.buy)));
 }
+
 function details(id){
  const p=products.find(x=>x.id===id);
- showModal(`<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>${p.name}</h2><div class="detail-image-stage"><img src="${p.image}" alt="Foto do ${p.name}" style="width:100%;max-width:245px;max-height:185px;object-fit:contain;mix-blend-mode:darken;filter:none" onerror="this.style.display='none'"></div><p>${p.desc}</p><h2 style="color:#e8cc87">${money(p.price)}</h2><p>Entrega a combinar com nossa equipe.</p><button class="primary" id="addDetail">ADICIONAR AO CARRINHO</button>`);
+ const first=p.gallery[0];
+ const thumbs=p.gallery.map((g,i)=>'<button class="gallery-thumb '+(i===0?'active':'')+'" type="button" onclick="selectGallery(\''+p.id+'\','+i+')" aria-label="Ver foto '+(i+1)+'"><img src="'+g.src+'" alt=""></button>').join('');
+ const specs=p.specs.map(([k,v])=>'<div class="spec-row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ const highlights=p.highlights.map(h=>'<span class="detail-chip">✓ '+h+'</span>').join('');
+ showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><div class="detail-layout"><div class="detail-gallery"><div class="detail-image-stage"><img id="detailMainImage" src="'+first.src+'" alt="'+p.name+'"></div><div class="gallery-thumbs">'+thumbs+'</div><p class="gallery-caption" id="galleryCaption">'+first.caption+'</p></div><div class="detail-copy"><div class="category">'+p.category+'</div><h2>'+p.name+'</h2><p class="detail-description">'+p.fullDesc+'</p><div class="detail-highlights">'+highlights+'</div><div class="detail-price">'+money(p.price)+'</div><button class="primary detail-buy" id="addDetail">ADICIONAR AO CARRINHO</button><p class="detail-delivery">Entrega e disponibilidade a confirmar com nossa equipe.</p></div></div><section class="spec-section"><h3>Informações do modelo</h3><div class="spec-table">'+specs+'</div>'+(p.note?'<p class="spec-note">'+p.note+'</p>':'')+'<p class="spec-disclaimer">Autonomia e velocidade são valores anunciados e podem variar conforme peso transportado, percurso, inclinação, carga da bateria e condições de uso. Confirme a ficha da unidade antes de comprar.</p></section>');
  document.getElementById('addDetail').addEventListener('click',()=>{addCart(id);closeModal()});
 }
+
+function selectGallery(id,index){
+ const p=products.find(x=>x.id===id);
+ if(!p||!p.gallery[index])return;
+ document.getElementById('detailMainImage').src=p.gallery[index].src;
+ document.getElementById('detailMainImage').alt=p.name+' – '+p.gallery[index].caption;
+ document.getElementById('galleryCaption').textContent=p.gallery[index].caption;
+ document.querySelectorAll('.gallery-thumb').forEach((b,i)=>b.classList.toggle('active',i===index));
+}
+
 function addCart(id){const f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id,qty:1});updateCart();showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Produto adicionado</h2><p>'+products.find(x=>x.id===id).name+' foi adicionado ao carrinho.</p><button class="primary" onclick="openCart()">VER CARRINHO</button>')}
 function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
 function openCart(){let total=0;const rows=cart.map(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return '<div class="cart-row"><div><b>'+p.name+'</b><br>'+money(p.price)+' cada</div><div><button onclick="changeQty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="changeQty(\''+p.id+'\',1)">+</button></div></div>'}).join('');showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Seu carrinho</h2>'+(rows||'<p>Seu carrinho está vazio.</p>')+'<h3>Total: '+money(total)+'</h3><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>CONTINUAR</button>')}

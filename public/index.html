@@ -182,12 +182,50 @@ header{background:#100f0de8;backdrop-filter:blur(16px)}
 .product{animation:softRise .65s ease both}
 .product:nth-child(2){animation-delay:.06s}.product:nth-child(3){animation-delay:.12s}.product:nth-child(4){animation-delay:.18s}.product:nth-child(5){animation-delay:.24s}.product:nth-child(6){animation-delay:.30s}
 @media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:before,.brand-mark:after,.brand-name,.product{animation:none!important}}
+
+/* Campanha especial de Natal: identidade festiva, forte e responsiva */
+:root{--xmas-red:#c52e36;--xmas-green:#164d38;--xmas-gold:#f4cf78}
+body{background:radial-gradient(ellipse at 50% -10%,#263b2d 0%,#11130f 42%,#080908 100%)}
+.topline{position:relative;overflow:hidden;background:linear-gradient(90deg,#8d1723,#c52e36 45%,#8d1723);font-size:11px;letter-spacing:1.7px;padding:12px 10px;box-shadow:0 3px 18px #c52e3640}
+.topline:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff35 48%,transparent 65%);transform:translateX(-100%);animation:holidaySweep 5s ease-in-out infinite}
+.brand{gap:12px}
+.brand-mark{width:48px;height:48px;border:0;border-radius:14px;background:linear-gradient(145deg,#e7bd62,#a8792d);color:#173c2b;font-size:29px;box-shadow:0 5px 18px #d6ad5540;transform:rotate(-5deg);animation:crownBob 3s ease-in-out infinite}
+.brand-mark:before,.brand-mark:after{display:none}
+.brand-name{color:#f3d68d;background:none;-webkit-text-fill-color:#f3d68d;letter-spacing:1.1px;text-shadow:0 2px 15px #e2b95b55;animation:none}
+.brand-name small{color:#d5c8ad;-webkit-text-fill-color:#d5c8ad;letter-spacing:2px}
+.hero{padding-top:25px}
+.hero-panel{min-height:430px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #c39b4b;border-radius:25px;background:radial-gradient(ellipse at 78% 40%,#315c42 0%,#173b2b 34%,#101a14 76%);box-shadow:0 24px 70px #0009,0 0 40px #b58b4530}
+.hero-panel:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.45;background-image:radial-gradient(circle at 8% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 16%,#f4cf78 0 1.5px,transparent 3px),radial-gradient(circle at 91% 76%,#fff 0 1px,transparent 2px),radial-gradient(circle at 56% 84%,#fff 0 1px,transparent 2px);background-size:95px 95px,137px 137px,111px 111px,155px 155px;animation:snowDrift 18s linear infinite}
+.hero-panel:after{content:"✦  ❄  ✦";inset:auto 22px 12px auto;border:0;color:#f2d68d88;font-size:27px;letter-spacing:13px;pointer-events:none}
+.hero-copy h1{max-width:680px;font-size:clamp(42px,6vw,70px);line-height:1.02;color:#fff0cf;text-shadow:0 4px 28px #0009}
+.hero-copy p{color:#e1e6d9;font-size:15px}
+.eyebrow,.hero-aside-kicker{color:#f4cf78}
+.primary{background:linear-gradient(110deg,#f5d98e,#d1a449);box-shadow:0 7px 25px #d6ad5550}
+.hero-aside{border-color:#c49b50;background:linear-gradient(145deg,#102d20ed,#0b1711ed);box-shadow:0 16px 40px #0008}
+.hero-aside h2{color:#ffe8b5;font-size:30px}
+.hero-feature{border-color:#ffffff20}
+.hero-feature-icon{border-color:#d4ae62;color:#f5d98e}
+.benefit{border-color:#35543d;background:linear-gradient(145deg,#1b3527,#101b14)}
+.benefit b{color:#f1d18a}
+.section-head h2{color:#f4d994}
+.product{border-color:#3d553f}
+.product:hover{border-color:#d4ad60}
+.tag{background:#a9232d}
+.buy{background:linear-gradient(110deg,#f2d48b,#c79b48);border-color:#d2ac61}
+.service-strip{background:linear-gradient(110deg,#17442f,#8e2029);border-color:#b88e49}
+.service-strip a{background:#f3d68e}
+footer{background:linear-gradient(180deg,#0c1a12,#070807);border-color:#31513a}
+@keyframes holidaySweep{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes crownBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes snowDrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 190px,0 270px,0 220px,0 310px}}
+@media(max-width:760px){.hero-panel{min-height:0;padding:34px 6%;gap:22px}.hero-copy h1{font-size:clamp(38px,10vw,52px)}.hero-aside{padding:19px}.topline{font-size:9px;letter-spacing:1px}.brand-mark{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.topline:after,.brand-mark,.hero-panel:before{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="topline">NATAL DE OFERTAS — A LOJA TODA EM PROMOÇÃO!</div>
+<div class="topline">🎄 ESPECIAL DE NATAL • OFERTAS PARA ACELERAR SEU FIM DE ANO • 🎁</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark">R</div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
+ <div class="brand"><div class="brand-mark" aria-hidden="true">♛</div><div class="brand-name">REI DOS PATINETES<small>⚡ MOBILIDADE ELÉTRICA</small></div></div>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
@@ -195,15 +233,15 @@ header{background:#100f0de8;backdrop-filter:blur(16px)}
 <section class="hero">
  <div class="hero-panel">
   <div class="hero-copy">
-   <div class="eyebrow">REI DOS PATINETES • MOBILIDADE ELÉTRICA</div>
-   <h1>Mais liberdade para chegar onde você quiser.</h1>
-   <p>Escolha seu modelo, compare os detalhes e tire suas dúvidas com atendimento direto pelo WhatsApp.</p>
-   <div class="hero-actions"><a class="primary" href="#produtos">ESCOLHER MEU PATINETE</a><a class="secondary-link" href="#como-comprar">COMO FUNCIONA A COMPRA</a></div>
+   <div class="eyebrow">✦ NATAL DE OFERTAS • REI DOS PATINETES ✦</div>
+   <h1>O presente que leva você mais longe.</h1>
+   <p>Entre no clima de Natal com mobilidade, liberdade e diversão. Escolha seu patinete elétrico e fale com nossa equipe para consultar disponibilidade e entrega.</p>
+   <div class="hero-actions"><a class="primary" href="#produtos">🎁 VER OFERTAS DE NATAL</a><a class="secondary-link" href="#como-comprar">COMO COMPRAR</a></div>
    <div class="hero-proof"><span>✓ Modelos com fotos e detalhes</span><span>✓ Atendimento direto</span><span>✓ Entrega combinada</span></div>
   </div>
   <div class="hero-aside">
-   <div class="hero-aside-kicker">ENCONTRE O SEU</div>
-   <h2>Um modelo para cada estilo de passeio.</h2>
+   <div class="hero-aside-kicker">✦ PRESENTES QUE SURPREENDEM ✦</div>
+   <h2>Seu próximo passeio começa aqui.</h2>
    <div class="hero-feature"><span class="hero-feature-icon">01</span><div><b>Mobilidade urbana</b><small>Patinetes dobráveis para o dia a dia.</small></div></div>
    <div class="hero-feature"><span class="hero-feature-icon">02</span><div><b>Mais conforto</b><small>Opções com rodas maiores ou assento.</small></div></div>
    <div class="hero-feature"><span class="hero-feature-icon">03</span><div><b>Diversão e drift</b><small>Conheça também o triciclo elétrico.</small></div></div>

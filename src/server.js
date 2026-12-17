@@ -38,104 +38,76 @@ app.get("/api/config", (_req, res) => {
   res.json({ storeName: "Rei dos Patinetes", pixEnabled: false });
 });
 
+async function geocodeCep(cep) {
+  const url = new URL("https://nominatim.openstreetmap.org/search");
+  url.search = new URLSearchParams({
+    postalcode: cep,
+    country: "Brazil",
+    format: "jsonv2",
+    limit: "1"
+  }).toString();
+  const response = await fetch(url, {
+    headers: { "User-Agent": "ReiDosPatinetes/1.0 (snowdelivery710@gmail.com)", "Accept": "application/json" }
+  });
+  if (!response.ok) throw new Error("Não foi possível localizar a região desse CEP.");
+  const results = await response.json();
+  if (!Array.isArray(results) || !results.length) throw new Error("Não encontramos a região desse CEP para estimar a entrega.");
+  return { lat: Number(results[0].lat), lon: Number(results[0].lon) };
+}
+
+async function estimateRoadDistanceKm(from, to) {
+  const url = `https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${to.lon},${to.lat}?overview=false`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Não foi possível calcular a distância da entrega agora.");
+  const data = await response.json();
+  const meters = data?.routes?.[0]?.distance;
+  if (!Number.isFinite(meters)) throw new Error("Não encontramos uma rota para esse CEP.");
+  return meters / 1000;
+}
+
 app.post("/api/shipping/quote", async (req, res) => {
-  const cep = String(req.body?.cep || "").replace(/\D/g, "");
+  const cep = String(req.body?.cep || "").replace(/\\D/g, "");
   const items = req.body?.items;
-  if (!/^\d{8}$/.test(cep)) {
+  if (!/^\\d{8}$/.test(cep)) {
     return res.status(400).json({ error: "Informe um CEP válido com 8 números." });
   }
   if (!Array.isArray(items) || items.length < 1 || items.length > 10) {
     return res.status(400).json({ error: "Carrinho inválido para cotação." });
   }
-
-  const products = [];
   for (const item of items) {
-    const product = SHIPPING_PRODUCTS[item?.id];
     const quantity = Number(item?.quantity);
-    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    if (!SHIPPING_PRODUCTS[item?.id] || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
       return res.status(400).json({ error: "Produto ou quantidade inválida no carrinho." });
     }
-    products.push({
-      id: item.id,
-      width: product.width,
-      height: product.height,
-      length: product.length,
-      weight: product.weight,
-      insurance_value: product.price,
-      quantity
-    });
-  }
-
-  const token = process.env.SUPERFRETE_TOKEN;
-  const contactEmail = process.env.SUPERFRETE_USER_AGENT_EMAIL;
-  if (!token || !contactEmail) {
-    return res.status(503).json({
-      error: "A integração da SuperFrete ainda precisa ser conectada no servidor (token de produção e e-mail técnico)."
-    });
   }
 
   try {
-    const [quoteResponse, addressResponse] = await Promise.all([
-      fetch("https://api.superfrete.com/api/v0/calculator", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${token.replace(/^Bearer\\s+/i, "")}`,
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-          "User-Agent": `Rei dos Patinetes/1.0 (${contactEmail})`
-        },
-        body: JSON.stringify({
-          from: { postal_code: SHIPPING_ORIGIN_CEP },
-          to: { postal_code: cep },
-          services: "1,2,3,17,31,33",
-          options: { own_hand: false, receipt: false, insurance_value: 0, use_insurance_value: false },
-          products: products.map(product => ({
-            width: product.width,
-            height: product.height,
-            length: product.length,
-            weight: product.weight,
-            quantity: product.quantity
-          }))
-        })
-      }),
-      fetch(`https://viacep.com.br/ws/${cep}/json/`)
+    const [addressResponse, origin, destination] = await Promise.all([
+      fetch(`https://viacep.com.br/ws/${cep}/json/`),
+      geocodeCep(SHIPPING_ORIGIN_CEP),
+      geocodeCep(cep)
     ]);
-
     const address = addressResponse.ok ? await addressResponse.json() : null;
     if (address?.erro) {
       return res.status(400).json({ error: "CEP não encontrado. Confira os números e tente novamente." });
     }
-
-    const payload = await quoteResponse.json().catch(() => ({}));
-    if (!quoteResponse.ok) {
-      const detail = payload?.errors ? Object.values(payload.errors).flat().join(" ") : "";
-      const message = quoteResponse.status === 401
-        ? "O token de produção da SuperFrete está inválido. Confira se foi gerado no painel de produção."
-        : (detail || payload?.error || payload?.message || "A SuperFrete não conseguiu calcular esse frete.");
-      return res.status(quoteResponse.status === 401 ? 502 : 422).json({ error: message });
-    }
-
-    const rawQuotes = Array.isArray(payload) ? payload : (payload?.data || payload?.quotes || []);
-    const quotes = rawQuotes
-      .filter(q => !q?.error && q?.has_error !== true && Number.isFinite(Number(q?.price)))
-      .map(q => ({
-        company: String(q?.company?.name || "Transportadora"),
-        service: String(q?.name || "Entrega"),
-        price: Number(q.price),
-        deliveryTime: q?.delivery_time ?? q?.delivery_range?.max ?? null
-      }))
-      .filter(q => q.price >= 0)
-      .sort((a, b) => a.price - b.price);
-
-    res.json({
-      quotes,
+    const distanceKm = await estimateRoadDistanceKm(origin, destination);
+    const price = Math.round((25 + distanceKm * 3) * 100) / 100;
+    return res.json({
+      quotes: [{
+        company: "Entrega por distância",
+        service: "Valor estimado",
+        price,
+        deliveryTime: null
+      }],
+      distanceKm: Math.round(distanceKm * 10) / 10,
       motoboyAvailable: address?.uf === "SP",
-      estimatedPackaging: items.some(item => SHIPPING_PRODUCTS[item.id]?.estimated),
-      address: address ? { city: address.localidade, state: address.uf } : null
+      address: address ? { city: address.localidade, state: address.uf } : null,
+      estimate: true
     });
   } catch (error) {
-    console.error("Shipping quote error:", error);
-    res.status(502).json({ error: "Não foi possível acessar a SuperFrete agora. Tente novamente." });
+    console.error("Distance shipping estimate error:", error);
+    return res.status(502).json({ error: error.message || "Não foi possível estimar o frete agora. Tente novamente." });
   }
 });
 

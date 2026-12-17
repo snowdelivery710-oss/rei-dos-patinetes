@@ -94,9 +94,21 @@ async function geocodeRegion(address) {
     const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (response.ok) {
       const data = await response.json();
+      const stateNames = {
+        AC:"Acre", AL:"Alagoas", AP:"Amapá", AM:"Amazonas", BA:"Bahia",
+        CE:"Ceará", DF:"Distrito Federal", ES:"Espírito Santo", GO:"Goiás",
+        MA:"Maranhão", MT:"Mato Grosso", MS:"Mato Grosso do Sul", MG:"Minas Gerais",
+        PA:"Pará", PB:"Paraíba", PR:"Paraná", PE:"Pernambuco", PI:"Piauí",
+        RJ:"Rio de Janeiro", RN:"Rio Grande do Norte", RS:"Rio Grande do Sul",
+        RO:"Rondônia", RR:"Roraima", SC:"Santa Catarina", SP:"São Paulo",
+        SE:"Sergipe", TO:"Tocantins"
+      };
+      const expectedState = stateNames[state.toUpperCase()] || state;
+      const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
       const match = (data.results || []).find(item =>
         String(item.country_code || "").toUpperCase() === "BR" &&
-        String(item.admin1 || "").toUpperCase() === state
+        normalize(item.admin1) === normalize(expectedState) &&
+        normalize(item.name) === normalize(city)
       );
       if (match && Number.isFinite(Number(match.latitude)) && Number.isFinite(Number(match.longitude))) {
         return { lat: Number(match.latitude), lon: Number(match.longitude) };

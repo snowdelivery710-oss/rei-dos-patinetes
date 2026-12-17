@@ -38,21 +38,35 @@ app.get("/api/config", (_req, res) => {
   res.json({ storeName: "Rei dos Patinetes", pixEnabled: false });
 });
 
-async function geocodeCep(cep) {
-  const url = new URL("https://nominatim.openstreetmap.org/search");
-  url.search = new URLSearchParams({
-    postalcode: cep,
-    country: "Brazil",
-    format: "jsonv2",
-    limit: "1"
-  }).toString();
-  const response = await fetch(url, {
-    headers: { "User-Agent": "ReiDosPatinetes/1.0 (snowdelivery710@gmail.com)", "Accept": "application/json" }
-  });
-  if (!response.ok) throw new Error("Não foi possível localizar a região desse CEP.");
-  const results = await response.json();
-  if (!Array.isArray(results) || !results.length) throw new Error("Não encontramos a região desse CEP para estimar a entrega.");
-  return { lat: Number(results[0].lat), lon: Number(results[0].lon) };
+async function lookupCep(cep) {
+  const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+  if (!response.ok) throw new Error("Não foi possível consultar esse CEP agora.");
+  const address = await response.json();
+  if (address?.erro || !address?.localidade || !address?.uf) {
+    throw new Error("CEP não encontrado. Confira os números e tente novamente.");
+  }
+  return address;
+}
+
+async function geocodeRegion(address) {
+  const candidates = [
+    [address.logradouro, address.bairro, address.localidade, address.uf, "Brasil"].filter(Boolean).join(", "),
+    [address.bairro, address.localidade, address.uf, "Brasil"].filter(Boolean).join(", "),
+    [address.localidade, address.uf, "Brasil"].filter(Boolean).join(", ")
+  ];
+  for (const query of [...new Set(candidates)]) {
+    const url = new URL("https://nominatim.openstreetmap.org/search");
+    url.search = new URLSearchParams({ q: query, format: "jsonv2", limit: "1" }).toString();
+    const response = await fetch(url, {
+      headers: { "User-Agent": "ReiDosPatinetes/1.0 (snowdelivery710@gmail.com)", "Accept": "application/json" }
+    });
+    if (!response.ok) continue;
+    const results = await response.json();
+    if (Array.isArray(results) && results.length) {
+      return { lat: Number(results[0].lat), lon: Number(results[0].lon) };
+    }
+  }
+  throw new Error("Não conseguimos localizar a cidade desse CEP para estimar a entrega.");
 }
 
 async function estimateRoadDistanceKm(from, to) {
@@ -82,15 +96,14 @@ app.post("/api/shipping/quote", async (req, res) => {
   }
 
   try {
-    const [addressResponse, origin, destination] = await Promise.all([
-      fetch(`https://viacep.com.br/ws/${cep}/json/`),
-      geocodeCep(SHIPPING_ORIGIN_CEP),
-      geocodeCep(cep)
+    const [address, originAddress] = await Promise.all([
+      lookupCep(cep),
+      lookupCep(SHIPPING_ORIGIN_CEP)
     ]);
-    const address = addressResponse.ok ? await addressResponse.json() : null;
-    if (address?.erro) {
-      return res.status(400).json({ error: "CEP não encontrado. Confira os números e tente novamente." });
-    }
+    const [origin, destination] = await Promise.all([
+      geocodeRegion(originAddress),
+      geocodeRegion(address)
+    ]);
     const distanceKm = await estimateRoadDistanceKm(origin, destination);
     const price = Math.round((25 + distanceKm * 3) * 100) / 100;
     return res.json({

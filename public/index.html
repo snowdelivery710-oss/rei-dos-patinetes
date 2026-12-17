@@ -47,13 +47,13 @@ nav{border-top:1px solid #1c1c1c;padding:11px 0}nav .wrap{display:flex;gap:28px}
 <div id="modalOverlay"><div id="modalContent"></div></div>
 <script>
 const products=[
-{id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M1 Lite.',kind:'scooter'},
-{id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M2 Pro.',kind:'scooter'},
-{id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete elétrico',desc:'Modelo FOSTON S09 Pro.',kind:'scooter'},
-{id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete elétrico',desc:'Modelo POLARES Z20 Pro.',kind:'scooter'},
-{id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',desc:'Modelo M2 MAX-B com assento.',kind:'seat'},
-{id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',desc:'Triciclo drift de três rodas.',kind:'trike'},
-{id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete elétrico',desc:'Modelo FOSTON X4 Pro.',kind:'scooter'}
+{id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M1 Lite.',kind:'scooter',image:'https://www.cyberpuerta.mx/img/product/XL/CP-HONEYWHALE-SHWM1LITENE-f42fdf.jpg'},
+{id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M2 Pro.',kind:'scooter',image:'https://img.gkbcdn.com/s3/p/2025-01-13/HONEYWHALE-M2-Pro-Electric-Scooter-500W-36V-10-4Ah-527402-3.jpg'},
+{id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete elétrico',desc:'Modelo FOSTON S09 Pro.',kind:'scooter',image:'https://down-br.img.susercontent.com/file/br-11134207-81ztc-mj7jlcn7b2f758'},
+{id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete elétrico',desc:'Modelo POLARES Z20 Pro.',kind:'scooter',image:'https://baixoubonito.com.br/cdn/2026-03/TUxCNTE3NTcyMDk%3D.webp'},
+{id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',desc:'Modelo M2 MAX-B com assento.',kind:'seat',image:'https://www.oolactive.com/cdn/shop/files/honeywhale-m2max-b-electric-scooter-oolactive_1.jpg?v=1741747068&width=1214'},
+{id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',desc:'Triciclo drift de três rodas.',kind:'trike',image:'https://img.tcheloco.com.py/81468-large_default/triciclo-eletrico-foston-gt4400-grafiti.jpg'},
+{id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete elétrico',desc:'Modelo FOSTON X4 Pro.',kind:'scooter',image:'https://http2.mlstatic.com/D_NQ_NP_616166-MLA99901890273_112025-F-patinete-foston-x4-pro-com-amortecedor-cor-cinza-escuro.webp'}
 ];
 let cart=[],activeFilter='todos';
 function money(v){return (v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
@@ -71,7 +71,7 @@ function renderProducts(term=''){
  list.forEach(p=>{const el=document.createElement('article');el.className='product';el.innerHTML='<div class="product-media"><span class="tag">OFERTA</span>'+vehicleArt(p.kind)+'</div><div class="product-info"><div class="category">'+p.category+'</div><h3>'+p.name+'</h3><p class="product-desc">'+p.desc+'</p><div class="price">'+money(p.price)+'</div><div class="product-actions"><button class="details" onclick="details(\''+p.id+'\')">DETALHES</button><button class="buy" onclick="addCart(\''+p.id+'\')">COMPRAR</button></div></div>';grid.appendChild(el)});
  if(!list.length)grid.innerHTML='<p>Nenhum produto encontrado.</p>';
 }
-function details(id){const p=products.find(x=>x.id===id);showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>'+p.name+'</h2>'+vehicleArt(p.kind)+'<p>'+p.desc+'</p><h2 style="color:#e8cc87">'+money(p.price)+'</h2><p>Entrega a combinar com nossa equipe.</p><button class="primary" onclick="addCart(\''+p.id+'\');closeModal()">ADICIONAR AO CARRINHO</button>')}
+function details(id){const p=products.find(x=>x.id===id);showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>'+p.name+'</h2>'<img src="'+p.image+'" alt="Foto do '+p.name+'" style="width:100%;max-height:230px;object-fit:contain" onerror="this.style.display=\'none\'"><p>'+p.desc+'</p><h2 style="color:#e8cc87">'+money(p.price)+'</h2><p>Entrega a combinar com nossa equipe.</p><button class="primary" onclick="addCart(\''+p.id+'\');closeModal()">ADICIONAR AO CARRINHO</button>')}
 function addCart(id){const f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id,qty:1});updateCart();showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Produto adicionado</h2><p>'+products.find(x=>x.id===id).name+' foi adicionado ao carrinho.</p><button class="primary" onclick="openCart()">VER CARRINHO</button>')}
 function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
 function openCart(){let total=0;const rows=cart.map(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return '<div class="cart-row"><div><b>'+p.name+'</b><br>'+money(p.price)+' cada</div><div><button onclick="changeQty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="changeQty(\''+p.id+'\',1)">+</button></div></div>'}).join('');showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Seu carrinho</h2>'+(rows||'<p>Seu carrinho está vazio.</p>')+'<h3>Total: '+money(total)+'</h3><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>CONTINUAR</button>')}

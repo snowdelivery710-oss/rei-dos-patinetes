@@ -33,6 +33,64 @@ footer{background:var(--ink);color:white;padding:38px 4%;margin-top:65px}footer 
 @media(max-width:850px){.product-media{height:260px}}
 @media(max-width:620px){.product-media{height:205px;padding:8px}.product-media img{padding:5px}}
 @media(max-width:370px){.product-media{height:245px}}
+
+/* PADRONIZACAO DEFINITIVA DAS FOTOS DOS ANUNCIOS */
+#productGrid .product .product-media{
+  height:300px !important;
+  min-height:300px !important;
+  width:100% !important;
+  padding:18px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  background:#f0eee8 !important;
+}
+#productGrid .product .product-media > img{
+  display:block !important;
+  position:static !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  transform:none !important;
+  mix-blend-mode:normal !important;
+  padding:0 !important;
+}
+#modalContent .detail-image-stage{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  padding:14px !important;
+}
+#modalContent .detail-image-stage img{
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+#modalContent .gallery-thumb img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
+@media(max-width:850px){
+  #productGrid .product .product-media{height:250px !important;min-height:250px !important;padding:12px !important}
+}
+@media(max-width:620px){
+  #productGrid .product .product-media{height:210px !important;min-height:210px !important;padding:9px !important}
+}
+@media(max-width:370px){
+  #productGrid .product .product-media{height:235px !important;min-height:235px !important}
+}
 </style></head><body><div class="topline">ATITUDE ELÉTRICA • ESCOLHA SEU PRÓXIMO CAMINHO • ATENDIMENTO PELO WHATSAPP</div>
 <header><div class="wrap head"><a class="brand" href="#" aria-label="Rei dos Patinetes - início"><span class="brand-mark">R.</span><span class="brand-name">REI DOS PATINETES<small>ELÉTRICOS • URBANOS • LIVRES</small></span></a><form class="search" id="searchForm"><input id="searchInput" placeholder="Qual modelo você procura?" aria-label="Buscar modelo"></form><button class="cart" onclick="openCart()">SUA SACOLA · <span id="cartCount">0</span></button></div><nav><div class="wrap"><a href="#produtos">Explorar modelos</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">A marca</a><a href="#entrega">Entrega</a></div></nav></header>
 <main class="wrap">

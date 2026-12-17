@@ -25,7 +25,7 @@ const SHIPPING_PRODUCTS = {
   m2maxb: { name: "HONEYWHALE M2 MAX-B", width: 15.5, height: 55, length: 115.5, weight: 19, estimated: false, price: 699 },
   driftgt4400: { name: "FOSTON Drift GT4400", width: 54, height: 23, length: 68, weight: 15, estimated: false, price: 599 },
   x4pro: { name: "FOSTON X4 Pro", width: 25, height: 60, length: 125, weight: 20, estimated: true, price: 599 },
-  itemteste: { name: "ITEM DE TESTE — TEMPORÁRIO", width: 10, height: 10, length: 10, weight: 1, estimated: true, price: 1 }
+  itemteste: { name: "ITEM DE TESTE — TEMPORÁRIO", width: 10, height: 10, length: 10, weight: 1, estimated: true, price: 5 }
 };
 
 app.get("/api/health", async (_req, res) => {
@@ -105,6 +105,10 @@ app.post("/api/shipping/quote", async (req, res) => {
     }
   }
 
+  if (items.every(item => item?.id === "itemteste")) {
+    return res.json({ quotes: [{ company: "Frete grátis de teste", service: "Entrega grátis", price: 0, deliveryTime: null }], distanceKm: 0, motoboyAvailable: false, estimate: true });
+  }
+
   try {
     const { address, distanceKm, price } = await calculateShipping(cep);
     return res.json({
@@ -152,7 +156,9 @@ app.post("/api/orders", async (req, res) => {
     cleanItems.push({ id: item.id, name: product.name, quantity, unitPrice: product.price });
   }
   try {
-    const shipping = await calculateShipping(cep);
+    const shipping = items.every(item => item?.id === "itemteste")
+      ? { price: 0, distanceKm: 0 }
+      : await calculateShipping(cep);
     const total = Math.round((subtotal + shipping.price) * 100) / 100;
     if (total < 5 || total > 10000) return res.status(400).json({ error: "O total do pedido deve ficar entre R$ 5,00 e R$ 10.000,00 para pagamento Pix." });
     const created = await pool.query(

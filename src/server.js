@@ -1,6 +1,8 @@
 import express from "express";
 import pg from "pg";
 import path from "node:path";
+import crypto from "node:crypto";
+import QRCode from "qrcode";
 import { fileURLToPath } from "node:url";
 
 const app = express();
@@ -11,7 +13,7 @@ const pool = process.env.DATABASE_URL ? new pg.Pool({
   ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: false }
 }) : null;
 
-app.use(express.json());
+app.use(express.json({ limit: "1mb", verify: (req, _res, buf) => { req.rawBody = Buffer.from(buf); } }));
 app.use(express.static(path.join(__dirname, "../public")));
 
 const SHIPPING_ORIGIN_CEP = "04533010";
@@ -35,7 +37,7 @@ app.get("/api/health", async (_req, res) => {
 });
 
 app.get("/api/config", (_req, res) => {
-  res.json({ storeName: "Rei dos Patinetes", pixEnabled: false });
+  res.json({ storeName: "Rei dos Patinetes", pixEnabled: Boolean(process.env.CASHINPAY_API_KEY) });
 });
 
 async function lookupCep(cep) {
@@ -79,6 +81,13 @@ async function estimateRoadDistanceKm(from, to) {
   return meters / 1000;
 }
 
+async function calculateShipping(cep) {
+  const [address, originAddress] = await Promise.all([lookupCep(cep), lookupCep(SHIPPING_ORIGIN_CEP)]);
+  const [origin, destination] = await Promise.all([geocodeRegion(originAddress), geocodeRegion(address)]);
+  const distanceKm = await estimateRoadDistanceKm(origin, destination);
+  return { address, distanceKm, price: Math.round((25 + distanceKm * 3) * 100) / 100 };
+}
+
 app.post("/api/shipping/quote", async (req, res) => {
   const cep = String(req.body?.cep || "").replace(/\D/g, "");
   const items = req.body?.items;
@@ -96,16 +105,7 @@ app.post("/api/shipping/quote", async (req, res) => {
   }
 
   try {
-    const [address, originAddress] = await Promise.all([
-      lookupCep(cep),
-      lookupCep(SHIPPING_ORIGIN_CEP)
-    ]);
-    const [origin, destination] = await Promise.all([
-      geocodeRegion(originAddress),
-      geocodeRegion(address)
-    ]);
-    const distanceKm = await estimateRoadDistanceKm(origin, destination);
-    const price = Math.round((25 + distanceKm * 3) * 100) / 100;
+    const { address, distanceKm, price } = await calculateShipping(cep);
     return res.json({
       quotes: [{
         company: "Entrega por distância",
@@ -124,23 +124,136 @@ app.post("/api/shipping/quote", async (req, res) => {
   }
 });
 
-// CashinPay integration is not enabled; do not simulate payment.
+// Checkout Pix CashinPay. O pedido e o total são calculados no servidor.
 app.post("/api/orders", async (req, res) => {
-  const { customer, phone, cep, items } = req.body || {};
-  if (!customer || !phone || !cep || !Array.isArray(items) || !items.length) {
-    return res.status(400).json({ error: "Dados do pedido incompletos." });
-  }
   if (!pool) return res.status(503).json({ error: "Banco de dados ainda não configurado." });
+  if (!process.env.CASHINPAY_API_KEY) return res.status(503).json({ error: "Pagamento Pix ainda não configurado pela loja." });
+  const { customer = {}, cep: rawCep, items } = req.body || {};
+  const cep = String(rawCep || "").replace(/\\D/g, "");
+  const name = String(customer.name || "").trim();
+  const email = String(customer.email || "").trim();
+  const phone = String(customer.phone || "").replace(/\\D/g, "");
+  const document = String(customer.document || "").replace(/\\D/g, "");
+  if (name.length < 3 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || phone.length < 10 || !/^\\d{8}$/.test(cep)) {
+    return res.status(400).json({ error: "Confira nome, e-mail, telefone e CEP." });
+  }
+  if (document && document.length !== 11) return res.status(400).json({ error: "CPF inválido. Informe 11 números ou deixe em branco." });
+  if (!Array.isArray(items) || !items.length || items.length > 10) return res.status(400).json({ error: "Carrinho inválido." });
+  let subtotal = 0;
+  const cleanItems = [];
+  for (const item of items) {
+    const product = SHIPPING_PRODUCTS[item?.id];
+    const quantity = Number(item?.quantity);
+    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      return res.status(400).json({ error: "Produto ou quantidade inválida." });
+    }
+    subtotal += product.price * quantity;
+    cleanItems.push({ id: item.id, name: product.name, quantity, unitPrice: product.price });
+  }
   try {
-    const result = await pool.query(
-      `INSERT INTO orders (customer, phone, cep, items, status)
-       VALUES ($1,$2,$3,$4,'pending') RETURNING id`,
-      [customer, phone, cep, JSON.stringify(items)]
+    const shipping = await calculateShipping(cep);
+    const total = Math.round((subtotal + shipping.price) * 100) / 100;
+    if (total < 5 || total > 10000) return res.status(400).json({ error: "O total do pedido deve ficar entre R$ 5,00 e R$ 10.000,00 para pagamento Pix." });
+    const created = await pool.query(
+      `INSERT INTO orders (customer, phone, cep, items, subtotal, shipping_amount, total, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,'creating') RETURNING id`,
+      [name, phone, cep, JSON.stringify(cleanItems), subtotal, shipping.price, total]
     );
-    res.status(201).json({ orderId: result.rows[0].id, status: "pending", payment: "Pix ainda não ativado" });
-  } catch {
-    res.status(500).json({ error: "Não foi possível registrar o pedido." });
+    const orderId = created.rows[0].id;
+    const transactionId = `rei_patinetes_${orderId}`;
+    const gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.CASHINPAY_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        amount: total,
+        transaction_id: transactionId,
+        description: `Pedido Rei dos Patinetes #${orderId}`,
+        customer: { name, email, phone, ...(document ? { document } : {}) }
+      }),
+      signal: AbortSignal.timeout(30000)
+    });
+    const gateway = await gatewayResponse.json().catch(() => ({}));
+    const pix = gateway?.data?.pix;
+    if (!gatewayResponse.ok || !pix?.qrcode || !pix?.copy_paste) {
+      await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);
+      console.error("CashinPay create transaction failed:", gateway?.error?.message || gatewayResponse.status);
+      return res.status(502).json({ error: gateway?.error?.message || "Não foi possível gerar o Pix. Tente novamente." });
+    }
+    const qrImage = await QRCode.toDataURL(pix.qrcode, { errorCorrectionLevel: "M", margin: 2, width: 280 });
+    await pool.query(
+      "UPDATE orders SET status='pending', gateway_transaction_id=$1, pix_payload=$2 WHERE id=$3",
+      [transactionId, pix.copy_paste, orderId]
+    );
+    return res.status(201).json({ orderId, status: "pending", subtotal, shipping: shipping.price, distanceKm: Math.round(shipping.distanceKm * 10) / 10, total, qrImage, copyPaste: pix.copy_paste });
+  } catch (error) {
+    console.error("Order/Pix error:", error);
+    return res.status(502).json({ error: error.message || "Não foi possível criar o pedido agora." });
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => console.log(`Rei dos Patinetes listening on ${PORT}`));
+app.get("/api/orders/:id", async (req, res) => {
+  if (!pool) return res.status(503).json({ error: "Banco de dados indisponível." });
+  if (!/^\\d+$/.test(req.params.id)) return res.status(400).json({ error: "Pedido inválido." });
+  try {
+    const result = await pool.query("SELECT id,status,total,created_at,paid_at FROM orders WHERE id=$1", [req.params.id]);
+    if (!result.rowCount) return res.status(404).json({ error: "Pedido não encontrado." });
+    res.json(result.rows[0]);
+  } catch {
+    res.status(500).json({ error: "Não foi possível consultar o pedido." });
+  }
+});
+
+app.post("/api/cashinpay/webhook", async (req, res) => {
+  const secret = process.env.CASHINPAY_WEBHOOK_SECRET;
+  const signature = req.get("X-CashinPay-Signature") || "";
+  if (!secret || !req.rawBody || !/^[a-f0-9]{64}$/i.test(signature)) return res.status(401).json({ error: "Assinatura inválida." });
+  const expected = crypto.createHmac("sha256", secret).update(req.rawBody).digest();
+  const received = Buffer.from(signature, "hex");
+  if (received.length !== expected.length || !crypto.timingSafeEqual(expected, received)) return res.status(401).json({ error: "Assinatura inválida." });
+  let event;
+  try { event = JSON.parse(req.rawBody.toString("utf8")); } catch { return res.status(400).json({ error: "Payload inválido." }); }
+  try {
+    if (event.event === "transaction.paid" && event.data?.id && Number.isFinite(Number(event.data?.amount?.value))) {
+      await pool.query(
+        `UPDATE orders SET status='paid', paid_at=COALESCE($1::timestamptz,NOW())
+         WHERE gateway_transaction_id=$2 AND ABS(total-$3)<0.01 AND status <> 'paid'`,
+        [event.data.paid_at || null, String(event.data.id), Number(event.data.amount.value)]
+      );
+    } else if (event.event === "transaction.expired" && event.data?.id) {
+      await pool.query("UPDATE orders SET status='expired' WHERE gateway_transaction_id=$1 AND status='pending'", [String(event.data.id)]);
+    }
+    return res.json({ received: true });
+  } catch (error) {
+    console.error("CashinPay webhook error:", error);
+    return res.status(500).json({ error: "Falha ao processar webhook." });
+  }
+});
+
+async function initializeDatabase() {
+  if (!pool) return;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS orders (
+      id BIGSERIAL PRIMARY KEY,
+      customer TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      cep VARCHAR(8) NOT NULL,
+      items JSONB NOT NULL,
+      subtotal NUMERIC(12,2) NOT NULL DEFAULT 0,
+      shipping_amount NUMERIC(12,2) NOT NULL DEFAULT 0,
+      total NUMERIC(12,2) NOT NULL DEFAULT 0,
+      status VARCHAR(20) NOT NULL DEFAULT 'pending',
+      gateway_transaction_id TEXT UNIQUE,
+      pix_payload TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      paid_at TIMESTAMPTZ
+    )
+  `);
+  await pool.query("CREATE INDEX IF NOT EXISTS orders_status_created_idx ON orders(status, created_at DESC)");
+}
+
+initializeDatabase().then(() => {
+  app.listen(PORT, "0.0.0.0", () => console.log(`Rei dos Patinetes listening on ${PORT}`));
+}).catch(error => {
+  console.error("Database initialization failed:", error);
+  process.exit(1);
+});

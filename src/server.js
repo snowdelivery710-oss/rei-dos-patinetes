@@ -261,6 +261,7 @@ app.post("/api/orders", async (req, res) => {
     const transactionBody = {
       amount: total,
       transaction_id: transactionId,
+      description: `Pedido Rei dos Patinetes #${orderId}`,
       customer: { name, email, phone, ...(document ? { document } : {}) }
     };
 

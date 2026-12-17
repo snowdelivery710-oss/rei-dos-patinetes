@@ -66,12 +66,24 @@ function vehicleArt(kind='scooter'){
 }
 document.getElementById('heroArt').innerHTML=vehicleArt('scooter');
 function renderProducts(term=''){
- const grid=document.getElementById('productGrid');grid.innerHTML='';
+ const grid=document.getElementById('productGrid');
+ grid.innerHTML='';
  const list=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(term.toLowerCase())&&(activeFilter==='todos'||(activeFilter==='triciclo'?p.kind==='trike':p.kind!=='trike')));
- list.forEach(p=>{const el=document.createElement('article');el.className='product';el.innerHTML='<div class="product-media"><span class="tag">OFERTA</span><img src="'+p.image+'" alt="Foto do '+p.name+'" loading="lazy" style="width:92%;height:185px;object-fit:contain" onerror="this.style.display=\\'none\\'"></div><div class="product-info"><div class="category">'+p.category+'</div><h3>'+p.name+'</h3><p class="product-desc">'+p.desc+'</p><div class="price">'+money(p.price)+'</div><div class="product-actions"><button class="details" onclick="details(\\''+p.id+'\\')">DETALHES</button><button class="buy" onclick="addCart(\\''+p.id+'\\')">COMPRAR</button></div></div>';grid.appendChild(el)});
+ list.forEach(p=>{
+  const el=document.createElement('article');
+  el.className='product';
+  el.innerHTML=`<div class="product-media"><span class="tag">OFERTA</span><img src="${p.image}" alt="Foto do ${p.name}" loading="lazy" style="width:92%;height:185px;object-fit:contain" onerror="this.style.display='none'"></div><div class="product-info"><div class="category">${p.category}</div><h3>${p.name}</h3><p class="product-desc">${p.desc}</p><div class="price">${money(p.price)}</div><div class="product-actions"><button class="details" data-details="${p.id}">DETALHES</button><button class="buy" data-buy="${p.id}">COMPRAR</button></div></div>`;
+  grid.appendChild(el);
+ });
  if(!list.length)grid.innerHTML='<p>Nenhum produto encontrado.</p>';
+ grid.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>details(btn.dataset.details)));
+ grid.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>addCart(btn.dataset.buy)));
 }
-function details(id){const p=products.find(x=>x.id===id);showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>'+p.name+'</h2><img src="'+p.image+'" alt="Foto do '+p.name+'" style="width:100%;max-height:230px;object-fit:contain" onerror="this.style.display=\\'none\\'"><p>'+p.desc+'</p><h2 style="color:#e8cc87">'+money(p.price)+'</h2><p>Entrega a combinar com nossa equipe.</p><button class="primary" onclick="addCart(\\''+p.id+'\\');closeModal()">ADICIONAR AO CARRINHO</button>')}
+function details(id){
+ const p=products.find(x=>x.id===id);
+ showModal(`<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>${p.name}</h2><img src="${p.image}" alt="Foto do ${p.name}" style="width:100%;max-height:230px;object-fit:contain" onerror="this.style.display='none'"><p>${p.desc}</p><h2 style="color:#e8cc87">${money(p.price)}</h2><p>Entrega a combinar com nossa equipe.</p><button class="primary" id="addDetail">ADICIONAR AO CARRINHO</button>`);
+ document.getElementById('addDetail').addEventListener('click',()=>{addCart(id);closeModal()});
+}
 function addCart(id){const f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id,qty:1});updateCart();showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Produto adicionado</h2><p>'+products.find(x=>x.id===id).name+' foi adicionado ao carrinho.</p><button class="primary" onclick="openCart()">VER CARRINHO</button>')}
 function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
 function openCart(){let total=0;const rows=cart.map(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return '<div class="cart-row"><div><b>'+p.name+'</b><br>'+money(p.price)+' cada</div><div><button onclick="changeQty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="changeQty(\''+p.id+'\',1)">+</button></div></div>'}).join('');showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Seu carrinho</h2>'+(rows||'<p>Seu carrinho está vazio.</p>')+'<h3>Total: '+money(total)+'</h3><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>CONTINUAR</button>')}

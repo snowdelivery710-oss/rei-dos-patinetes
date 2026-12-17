@@ -161,6 +161,9 @@ footer{background:var(--ink);color:white;padding:38px 4%;margin-top:65px}footer 
 @media(max-width:620px){.christmas-page-decor:after{top:90px;font-size:13px;opacity:.45}.christmas-side{font-size:17px;width:22px;opacity:.45;top:135px}}
 @media(prefers-reduced-motion:no-preference){.christmas-page-decor:before{animation:christmasGlow 3s ease-in-out infinite alternate}}
 @keyframes christmasGlow{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
+
+/* Honeywhale E2: integrar o fundo branco da foto ao fundo padrao dos anuncios */
+#productGrid .product img[src*="honeywhale-e2.jpg"]{mix-blend-mode:multiply !important;background:#f0eee8 !important}
 </style></head><body><div class="topline">SEDEX GRÁTIS EM PEDIDOS ACIMA DE R$ 799,99 • MOTOBOY COM COBRANÇA NORMAL</div>
 <header><div class="wrap head"><a class="brand" href="#" aria-label="Rei dos Patinetes - início"><span class="brand-mark">R.</span><span class="brand-name">REI DOS PATINETES<small>ELÉTRICOS • URBANOS • LIVRES</small></span></a><form class="search" id="searchForm"><input id="searchInput" placeholder="Qual modelo você procura?" aria-label="Buscar modelo"></form><button class="cart" onclick="openCart()">SUA SACOLA · <span id="cartCount">0</span></button></div><nav><div class="wrap"><a href="#produtos">Explorar modelos</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">A marca</a><a href="#entrega">Entrega</a><a href="#sac">SAC</a></div></nav></header>
 <main class="wrap">
@@ -285,24 +288,24 @@ const products = [
   gallery:[{src:'https://m.magazineluiza.com.br/a-static/420x420/patinete-eletrico-infantil-led-3-rodas-130w-ate-59kg-preto-importway/mg777/bybw386/7b2a806bdb61e4181f4daf03aabbe0a4.jpeg',caption:'Importway BW386 – vista do produto'}]
  },
  {id:'scooter500120',name:'Scooter Elétrica 500W – 120 kg',price:99999,category:'Patinete urbano',kind:'scooter',
-  image:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',
+  image:'https://midia.voabike.com/catalogo/mercadolivre/MLB5653780761/imagens/832719-MLB123056406761_122026.jpg',
   desc:'Scooter elétrica anunciada com motor de 500 W e capacidade de até 120 kg.',
   fullDesc:'Modelo anunciado como scooter elétrica de 500 W, com capacidade máxima informada de até 120 kg. A página de origem não pôde ser consultada para validar os demais dados; por isso, a loja apresenta somente as informações confirmadas no título do anúncio.',
   quickSpecs:[['Motor','500 W'],['Carga máxima','Até 120 kg'],['Modelo','Scooter elétrica']],
   highlights:['Motor anunciado de 500 W','Capacidade anunciada de 120 kg'],
   specs:[['Motor anunciado','500 W'],['Capacidade máxima anunciada','Até 120 kg']],
   note:'Foto e ficha técnica complementar aguardam confirmação do fornecedor.',
-  gallery:[{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',caption:'Imagem do produto aguardando confirmação do fornecedor'}]
+  gallery:[{src:'https://midia.voabike.com/catalogo/mercadolivre/MLB5653780761/imagens/832719-MLB123056406761_122026.jpg',caption:'Imagem do produto aguardando confirmação do fornecedor'}]
  },
  {id:'scooter1000w',name:'Patinete Elétrico 1000W',price:99999,category:'Patinete urbano',kind:'scooter',
-  image:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',
+  image:'https://cf.shopee.com.br/file/br-11134207-820ln-mt6erbz0cv0n89',
   desc:'Patinete elétrico anunciado com motor de 1000 W.',
   fullDesc:'Produto recebido por link de anúncio da Shopee. A página não forneceu conteúdo verificável suficiente para confirmar bateria, autonomia, velocidade, capacidade de carga ou freios. O anúncio da loja será mantido apenas com a potência indicada até a confirmação do fornecedor.',
   quickSpecs:[['Motor','1000 W'],['Tipo','Patinete elétrico'],['Ficha','Em confirmação']],
   highlights:['Motor anunciado de 1000 W'],
   specs:[['Motor anunciado','1000 W']],
   note:'Fotos originais e especificações complementares aguardam confirmação do vendedor. Nenhum vídeo ou manual será exibido até termos arquivos que possam ser hospedados na própria loja.',
-  gallery:[{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',caption:'Imagem aguardando arquivo original do fornecedor'}]
+  gallery:[{src:'https://cf.shopee.com.br/file/br-11134207-820ln-mt6erbz0cv0n89',caption:'Imagem aguardando arquivo original do fornecedor'}]
  },
  {id:'driftbrabinha',name:'Triciclo Drift 350W Brabinha',price:79999,category:'Triciclo elétrico drift',kind:'trike',
   image:'https://www.mfeletricos.com/media/e4952f70-f455-4312-83be-fb583b03d634?size=medium',

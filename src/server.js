@@ -39,9 +39,9 @@ app.get("/api/config", (_req, res) => {
 });
 
 app.post("/api/shipping/quote", async (req, res) => {
-  const cep = String(req.body?.cep || "").replace(/\\D/g, "");
+  const cep = String(req.body?.cep || "").replace(/\D/g, "");
   const items = req.body?.items;
-  if (!/^\\d{8}$/.test(cep)) {
+  if (!/^\d{8}$/.test(cep)) {
     return res.status(400).json({ error: "Informe um CEP válido com 8 números." });
   }
   if (!Array.isArray(items) || items.length < 1 || items.length > 10) {
@@ -79,7 +79,7 @@ app.post("/api/shipping/quote", async (req, res) => {
       fetch("https://melhorenvio.com.br/api/v2/me/shipment/calculate", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${token.replace(/^Bearer\\s+/i, "")}`,
+          "Authorization": `Bearer ${token.replace(/^Bearer\s+/i, "")}`,
           "Accept": "application/json",
           "Content-Type": "application/json",
           "User-Agent": `Rei dos Patinetes (${contactEmail})`

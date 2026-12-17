@@ -280,7 +280,7 @@ async function calculateShipping(){
   if(!response.ok)throw new Error(data.error||'Não foi possível calcular o frete.');
   if(Array.isArray(data.quotes)&&data.quotes.length){
    options.innerHTML=data.quotes.map(q=>'<div class="shipping-option"><div><strong>'+escapeShippingText(q.company)+' · '+escapeShippingText(q.service)+'</strong><small>'+(q.deliveryTime?escapeShippingText(q.deliveryTime)+' dia(s) úteis':'Prazo não informado')+'</small></div><b>'+money(Math.round(Number(q.price)*100))+'</b></div>').join('');
-   status.textContent='Opções de frete encontradas para o CEP '+cep.replace(/^(\\d{5})(\\d{3})$/,'$1-$2')+'.';
+   status.textContent='Opções de frete encontradas para o CEP '+cep.replace(/^(\\d{5})(\\d{3})$/,'$1-$2')+'.'+(data.estimatedPackaging?' Atenção: a embalagem de um dos modelos usa medidas estimadas. Confirme antes do envio.':'');
   }else{
    status.textContent='Não encontramos opções de Correios ou Jadlog para esse CEP e carrinho. Confira se essas transportadoras estão habilitadas na sua conta Melhor Envio.';
   }

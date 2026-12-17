@@ -224,8 +224,14 @@ app.post("/api/orders", async (req, res) => {
     const pix = gateway?.data?.pix;
     if (!gatewayResponse.ok || !pix?.qrcode || !pix?.copy_paste) {
       await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);
-      console.error("CashinPay create transaction failed:", gateway?.error?.message || gatewayResponse.status);
-      return res.status(502).json({ error: gateway?.error?.message || "Não foi possível gerar o Pix. Tente novamente." });
+      const gatewayError = gateway?.error?.message || (typeof gateway?.error === "string" ? gateway.error : null) || gateway?.message || null;
+      console.error("CashinPay create transaction failed:", JSON.stringify({
+        httpStatus: gatewayResponse.status,
+        error: gatewayError,
+        errorCode: gateway?.error?.code || gateway?.code || null,
+        responseKeys: Object.keys(gateway || {})
+      }));
+      return res.status(502).json({ error: gatewayError || "Não foi possível gerar o Pix. Tente novamente." });
     }
     const qrImage = await QRCode.toDataURL(pix.qrcode, { errorCorrectionLevel: "M", margin: 2, width: 280 });
     await pool.query(

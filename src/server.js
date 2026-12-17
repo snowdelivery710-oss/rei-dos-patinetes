@@ -111,15 +111,27 @@ app.post("/api/shipping/quote", async (req, res) => {
 
   try {
     const { address, distanceKm, price } = await calculateShipping(cep);
-    return res.json({
-      quotes: [{
-        company: "Entrega por distância",
-        service: "Valor estimado",
-        price,
+    const quotes = [{
+      method: "standard",
+      company: "Entrega padrão",
+      service: "Frete calculado pelo CEP",
+      price,
+      deliveryTime: null
+    }];
+    const motoboyAvailable = address?.uf === "SP";
+    if (motoboyAvailable) {
+      quotes.push({
+        method: "motoboy",
+        company: "Motoboy",
+        service: "R$ 40,00 fixos + R$ 2,00 por km",
+        price: Math.round((40 + distanceKm * 2) * 100) / 100,
         deliveryTime: null
-      }],
+      });
+    }
+    return res.json({
+      quotes,
       distanceKm: Math.round(distanceKm * 10) / 10,
-      motoboyAvailable: address?.uf === "SP",
+      motoboyAvailable,
       address: address ? { city: address.localidade, state: address.uf } : null,
       estimate: true
     });
@@ -134,6 +146,10 @@ app.post("/api/orders", async (req, res) => {
   if (!pool) return res.status(503).json({ error: "Banco de dados ainda não configurado." });
   if (!process.env.CASHINPAY_API_KEY) return res.status(503).json({ error: "Pagamento Pix ainda não configurado pela loja." });
   const { customer = {}, cep: rawCep, items } = req.body || {};
+  const shippingMethod = String(req.body?.shippingMethod || "standard");
+  if (!["standard", "motoboy"].includes(shippingMethod)) {
+    return res.status(400).json({ error: "Selecione uma modalidade de entrega válida." });
+  }
   const cep = String(rawCep || "").replace(/\D/g, "");
   const name = String(customer.name || "").trim();
   const email = String(customer.email || "").trim();
@@ -156,9 +172,24 @@ app.post("/api/orders", async (req, res) => {
     cleanItems.push({ id: item.id, name: product.name, quantity, unitPrice: product.price });
   }
   try {
-    const shipping = items.every(item => item?.id === "itemteste")
-      ? { price: 0, distanceKm: 0 }
-      : await calculateShipping(cep);
+    let shipping;
+    if (items.every(item => item?.id === "itemteste")) {
+      if (shippingMethod === "motoboy") return res.status(400).json({ error: "Motoboy não está disponível para o item de teste." });
+      shipping = { price: 0, distanceKm: 0 };
+    } else {
+      const calculated = await calculateShipping(cep);
+      if (shippingMethod === "motoboy") {
+        if (calculated.address?.uf !== "SP") {
+          return res.status(400).json({ error: "A entrega por motoboy está disponível somente no estado de São Paulo." });
+        }
+        shipping = {
+          ...calculated,
+          price: Math.round((40 + calculated.distanceKm * 2) * 100) / 100
+        };
+      } else {
+        shipping = calculated;
+      }
+    }
     const total = Math.round((subtotal + shipping.price) * 100) / 100;
     if (total < 5 || total > 10000) return res.status(400).json({ error: "O total do pedido deve ficar entre R$ 5,00 e R$ 10.000,00 para pagamento Pix." });
     const created = await pool.query(
@@ -191,7 +222,7 @@ app.post("/api/orders", async (req, res) => {
       "UPDATE orders SET status='pending', gateway_transaction_id=$1, pix_payload=$2 WHERE id=$3",
       [transactionId, pix.copy_paste, orderId]
     );
-    return res.status(201).json({ orderId, status: "pending", subtotal, shipping: shipping.price, distanceKm: Math.round(shipping.distanceKm * 10) / 10, total, qrImage, copyPaste: pix.copy_paste });
+    return res.status(201).json({ orderId, status: "pending", subtotal, shipping: shipping.price, shippingMethod, distanceKm: Math.round(shipping.distanceKm * 10) / 10, total, qrImage, copyPaste: pix.copy_paste });
   } catch (error) {
     console.error("Order/Pix error:", error);
     return res.status(502).json({ error: error.message || "Não foi possível criar o pedido agora." });

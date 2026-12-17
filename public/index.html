@@ -286,7 +286,7 @@ footer{background:#03070d;border-color:#125174}footer strong{font-family:system-
 <body>
 <div class="topline">🎄 ESPECIAL DE NATAL • OFERTAS PARA ACELERAR SEU FIM DE ANO • 🎁</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark" aria-label="Símbolo vetorial de patinete"><svg viewBox="0 0 120 72" role="img" aria-label="Patinete elétrico em traço técnico"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M18 53H103"/><circle cx="30" cy="53" r="8"/><circle cx="91" cy="53" r="8"/><path d="M38 49 53 18H68L82 49M60 18V8H91M53 18 45 10M49 31H70"/></g><path d="M16 17H34M11 25H27" stroke="currentColor" stroke-width="2" opacity=".7"/></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
+ <div class="brand"><div class="brand-mark brand-monogram" aria-label="Monograma RP">RP</div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
@@ -492,3 +492,22 @@ renderProducts();
 .brand-mark:before,.brand-mark:after{display:none!important;content:none!important}.brand-mark svg{width:100%;height:100%;display:block;overflow:visible}
 .brand-name{color:#e8f8ff!important;-webkit-text-fill-color:#e8f8ff!important;background:none!important;text-shadow:0 0 12px #00bfff35!important;animation:none!important;letter-spacing:1.2px}.brand-name small{color:#9bbbc9!important;-webkit-text-fill-color:#9bbbc9!important}
 @media(max-width:760px){.brand-mark{width:62px!important;height:42px!important;min-width:62px}}
+
+/* Correção definitiva do modal de fotos e detalhes */
+#modalOverlay{padding:12px!important;align-items:center!important;overflow-y:auto!important}
+#modalContent{box-sizing:border-box!important;width:min(100%,960px)!important;max-width:960px!important;max-height:calc(100dvh - 24px)!important;padding:clamp(14px,2.5vw,24px)!important;overflow-x:hidden!important;overscroll-behavior:contain}
+#modalContent *{box-sizing:border-box}
+#modalContent .detail-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(14px,2vw,24px)!important;align-items:start!important}
+#modalContent .detail-gallery,#modalContent .detail-copy{min-width:0!important;width:100%!important}
+#modalContent .detail-image-stage{height:clamp(190px,34vw,340px)!important;min-height:0!important;width:100%!important;margin:0!important;padding:10px!important}
+#modalContent .detail-image-stage img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+#modalContent .detail-copy h2{font-size:clamp(20px,2.5vw,30px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+#modalContent .detail-description{font-size:13px!important;line-height:1.6!important}
+#modalContent .detail-price{font-size:clamp(23px,3vw,31px)!important}
+#modalContent .gallery-thumbs{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+#modalContent .gallery-thumb{flex:0 0 58px!important;width:58px!important;height:54px!important}
+#modalContent .spec-table{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#modalContent .modal-close{float:right!important;position:relative!important;z-index:2}
+.brand-mark.brand-monogram{width:52px!important;height:46px!important;min-width:52px!important;display:grid!important;place-items:center!important;border:1px solid #00c8ff!important;border-radius:8px!important;background:linear-gradient(145deg,#09283c,#06111d)!important;color:#8ceaff!important;font:900 19px/1 system-ui,sans-serif!important;letter-spacing:-2px!important;text-shadow:0 0 12px #00bfff99!important;box-shadow:inset 0 0 12px #00bfff22,0 0 12px #00bfff33!important;filter:none!important;animation:none!important;transform:none!important}
+.brand-mark.brand-monogram:before,.brand-mark.brand-monogram:after{display:none!important;content:none!important}
+@media(max-width:680px){#modalOverlay{padding:8px!important;align-items:flex-start!important}#modalContent{width:100%!important;max-height:calc(100dvh - 16px)!important;padding:13px!important}#modalContent .detail-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}#modalContent .detail-image-stage{height:clamp(180px,55vw,260px)!important}#modalContent .spec-table{grid-template-columns:minmax(0,1fr)!important}#modalContent .spec-section h3{font-size:19px!important}.brand-mark.brand-monogram{width:44px!important;height:40px!important;min-width:44px!important;font-size:17px!important}}

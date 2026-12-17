@@ -1,20 +1,129 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rei dos Patinetes</title>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rei dos Patinetes</title>
 <style>
-:root{--g:#123d32;--r:#b51f2b;--gold:#f4cf78}*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#202522;font:16px Arial,sans-serif}header{background:linear-gradient(120deg,#0e342b,#195b43);color:white;padding:20px 5vw 34px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:1.35rem;font-weight:900}.brand span{color:var(--gold)}nav a{color:white;margin-left:14px;text-decoration:none}.hero{max-width:1100px;margin:38px auto 0;display:grid;grid-template-columns:1fr .8fr;gap:20px;align-items:center}.hero h1{font-size:clamp(2.2rem,5vw,4rem);margin:8px 0}.hero p{color:#e4eee8;line-height:1.6}.art{background:radial-gradient(circle,#367b59,#10372e);border-radius:24px;min-height:210px;display:grid;place-items:center;font-size:7rem}.kicker{color:var(--gold);letter-spacing:2px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:28px 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{background:white;border:1px solid #e2e8e2;border-radius:16px;overflow:hidden}.pic{height:145px;background:linear-gradient(140deg,#e8efe8,#f8ead2);display:grid;place-items:center;font-size:5rem}.info{padding:14px}.tag{color:var(--r);font-size:.75rem;font-weight:bold}.price{font-size:1.3rem;font-weight:900;color:var(--g);margin:10px 0}.btn{background:var(--g);color:white;border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}.btn.gold{background:var(--gold);color:#243329}.muted{color:#69756e;font-size:.9rem}.panel{padding:18px;margin-top:24px}input{width:100%;padding:11px;border:1px solid #ccd5ce;border-radius:8px;margin:6px 0 12px}footer{background:#102f28;color:white;text-align:center;padding:25px;margin-top:35px}@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:450px){.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="nav"><div class="brand">🎄 REI DOS <span>PATINETES</span></div><nav><a href="#produtos">Produtos</a><a href="#carrinho">Carrinho (<b id="count">0</b>)</a></nav></div>
-<div class="hero"><div><div class="kicker">✨ ESPECIAL DE NATAL</div><h1>Seu próximo passeio começa aqui!</h1><p>Patinetes elétricos adultos e infantis. Escolha seu modelo e consulte as condições de entrega.</p><a class="btn gold" href="#produtos" style="display:inline-block;text-decoration:none">Ver produtos</a></div><div class="art">🛴🎁</div></div></header>
-<main class="wrap"><h2 id="produtos">Vitrine de Natal</h2><p class="muted">Catálogo inicial ilustrativo. Confirme estoque, fotos e especificações com seus fornecedores antes de vender.</p><div class="grid" id="list"></div>
-<section id="carrinho" class="panel"><h2>Seu carrinho</h2><div id="items" class="muted">Seu carrinho está vazio.</div><h3 id="total">Total: R$ 0,00</h3><h3>Dados para entrega</h3><label>Nome completo</label><input id="name" placeholder="Seu nome"><label>WhatsApp</label><input id="phone" placeholder="Seu telefone"><label>CEP</label><input id="cep" placeholder="00000-000"><button class="btn" onclick="placeOrder()">Registrar pedido</button><p id="msg" class="muted">Pix CashinPay ainda não está ativado. Nenhuma cobrança será feita nesta versão.</p></section></main>
-<footer><b>REI DOS PATINETES</b><br>Ofertas especiais · Frete a combinar</footer>
-<script>
-const products=[
-["Patinete elétrico dobrável 450W","Adulto",960.45,"🛴"],["Patinete motorizado dobrável 120W","Adulto",719.41,"🛴"],["HONEYWHALE E2","Infantil",725,"🛴"],["Importway 24V com proteção","Infantil",751.33,"🛴"],["Rush KS203 200W","Adulto",869.51,"🛴"],["Scooter dobrável 150W","Infantil",889.99,"🛴"],["RMira PL05","Infantil",509.15,"🛴"],["Triciclo elétrico Drift 250W","Infantil",870,"🛺"],["VIGOMOT Triciclo Drift","Infantil",842.65,"🛺"],["ZAAMEE elétrico 500W","Adulto",999,"🛴"]];
-let cart=[];const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function draw(){document.querySelector("#list").innerHTML=products.map((p,i)=>`<article class="card"><div class="pic">${p[3]}</div><div class="info"><div class="tag">${p[1]} · NATAL</div><b>${p[0]}</b><div class="price">${brl(p[2])}</div><button class="btn" onclick="add(${i})">Adicionar ao carrinho</button></div></article>`).join("");cartDraw()}
-function add(i){cart.push(i);cartDraw()}function cartDraw(){document.querySelector("#count").textContent=cart.length;document.querySelector("#items").innerHTML=cart.length?cart.map((i,n)=>`<p>${products[i][0]} — ${brl(products[i][2])} <button onclick="removeItem(${n})">Remover</button></p>`).join(""):"Seu carrinho está vazio.";document.querySelector("#total").textContent="Total: "+brl(cart.reduce((s,i)=>s+products[i][2],0))}
-function removeItem(n){cart.splice(n,1);cartDraw()}
-async function placeOrder(){if(!cart.length)return alert("Adicione um produto.");const body={customer:document.querySelector("#name").value,phone:document.querySelector("#phone").value,cep:document.querySelector("#cep").value,items:cart.map(i=>({name:products[i][0],price:products[i][2]}))};try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();document.querySelector("#msg").textContent=d.orderId?"Pedido #"+d.orderId+" registrado. Pagamento Pix ainda depende da integração CashinPay.":d.error}catch{document.querySelector("#msg").textContent="Não foi possível registrar o pedido. Tente novamente."}}
-draw();
-</script></body></html>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#182235}
+header{background:#101d35;color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;font-size:30px}
+header p{color:#dce5f5}
+nav{background:#20385d;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+h2{text-align:center;color:#14294a}
+.intro{text-align:center;color:#596579}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:25px}
+.card{background:white;border-radius:14px;padding:18px;box-shadow:0 4px 15px #0001}
+.card h3{color:#18345d}
+.photo{height:150px;background:#e8edf5;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;color:#52647d}
+.card p{line-height:1.5;color:#48566b}
+.spec{font-size:14px;background:#f2f5fa;padding:10px;border-radius:8px}
+.btn{display:block;background:#173d70;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;margin-top:12px;font-weight:bold}
+.btn:hover{background:#245997}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px}
+.review{background:#f2f5fa;padding:12px;border-radius:8px;font-size:14px}
+footer{background:#101d35;color:white;text-align:center;padding:25px;margin-top:40px}
+.small{font-size:12px;color:#69778b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛴 REI DOS PATINETES</h1>
+<p>Encontre seu próximo patinete elétrico!</p>
+</header>
+
+<nav>
+<a href="#produtos">Produtos</a>
+<a href="#sobre">Sobre nós</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<main>
+<section id="produtos">
+<h2>Nossos Produtos</h2>
+<p class="intro">Confira os modelos disponíveis e conheça suas características.</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="photo">HONEYWHALE E2<br>Foto real na página do fabricante</div>
+<h3>HONEYWHALE E2</h3>
+<p>Patinete elétrico infantil com Bluetooth e iluminação LED.</p>
+<div class="spec">
+Motor: até 138 W<br>
+Velocidade: até 15 km/h<br>
+Autonomia anunciada: até 8 km<br>
+Carga máxima: 65 kg
+</div>
+<a class="btn" href="https://www.honeywhale.com.br/produto/e2-patinete-eletrico-infantil-dobravel/" target="_blank">Ver fotos e detalhes</a>
+<a class="btn" href="https://www.youtube.com/watch?v=xkKfOQOXMig" target="_blank">Assistir vídeo</a>
+<p class="small">Avaliações disponíveis na página do fabricante.</p>
+</div>
+
+<div class="card">
+<div class="photo">RUSH KS203<br>Foto real no anúncio</div>
+<h3>RUSH KS203</h3>
+<p>Modelo infantil com motor elétrico e iluminação LED.</p>
+<div class="spec">
+Motor: 200 W<br>
+Velocidade anunciada: até 12 km/h<br>
+Autonomia anunciada: até 12 km<br>
+Carga máxima: 60 kg
+</div>
+<a class="btn" href="https://www.mercadolivre.com.br/patinete-eletrico-rush-ks-203-azul-para-meninos-e-meninas-motor-de-200w-velocidade-maxima-de-12-kmh-bateria-de-25-ah/p/MLB79368468" target="_blank">Ver fotos e detalhes</a>
+<p class="small">Consulte fotos, vídeos e avaliações no anúncio.</p>
+</div>
+
+<div class="card">
+<div class="photo">RMIRA PL05<br>Foto real no anúncio</div>
+<h3>RMIRA PL05</h3>
+<p>Patinete infantil com guidão ajustável e luzes LED.</p>
+<div class="spec">
+Motor: 60 W<br>
+Velocidade anunciada: até 8 km/h<br>
+Autonomia anunciada: 8 a 10 km<br>
+Carga máxima: 60 kg
+</div>
+<a class="btn" href="https://www.mercadolivre.com.br/patinete-eletrico-infantil-rmira-pl05-com-luzes-led-e-guidao-ajustavel-para-criancas/p/MLB72899799" target="_blank">Ver fotos e detalhes</a>
+<p class="small">Consulte fotos, vídeos e avaliações no anúncio.</p>
+</div>
+
+<div class="card">
+<div class="photo">ZAAMEE 500W<br>Foto real no anúncio</div>
+<h3>ZAAMEE 500W</h3>
+<p>Modelo elétrico com três níveis de velocidade.</p>
+<div class="spec">
+Motor anunciado: 500 W<br>
+Velocidades anunciadas: 8, 15 e 20 km/h<br>
+Freios eletrônicos e freio de pé
+</div>
+<a class="btn" href="https://www.mercadolivre.com.br/patinete-eletrico-de-500w-com-3-velocidades-dobravel-em-3s-patinete-zaamee-com-freios-eletronicos-e-freio-a-pedal-velocidade-maxima-de-20-kmh-ipx4-e-leds-coloridos-para-criancas-e-adultos/p/MLB78859830" target="_blank">Ver fotos e detalhes</a>
+<p class="small">Consulte fotos, vídeos e avaliações no anúncio.</p>
+</div>
+
+</div>
+</section>
+
+<section id="sobre">
+<h2>Sobre a Rei dos Patinetes</h2>
+<p class="intro">Nossa loja reúne opções de patinetes elétricos adultos e infantis. Consulte disponibilidade, condições e entrega antes de comprar.</p>
+</section>
+
+<section id="contato">
+<h2>Atendimento</h2>
+<p class="intro">Entre em contato para consultar disponibilidade e condições de entrega.</p>
+</section>
+</main>
+
+<footer>
+<strong>REI DOS PATINETES</strong>
+<p>Seu próximo passeio começa aqui! 🛴</p>
+</footer>
+
+</body>
+</html>

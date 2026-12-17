@@ -1,8 +1,9 @@
+
 services:
   - type: web
     name: rei-dos-patinetes
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -13,6 +14,8 @@ services:
         fromDatabase:
           name: rei-dos-patinetes-db
           property: connectionString
+
 databases:
   - name: rei-dos-patinetes-db
-    plan: basic-256mb
+    plan: free
+    

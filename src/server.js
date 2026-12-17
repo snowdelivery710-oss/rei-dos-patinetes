@@ -66,29 +66,36 @@ app.post("/api/shipping/quote", async (req, res) => {
     });
   }
 
-  const token = process.env.MELHORENVIO_TOKEN;
-  const contactEmail = process.env.MELHORENVIO_USER_AGENT_EMAIL;
+  const token = process.env.SUPERFRETE_TOKEN;
+  const contactEmail = process.env.SUPERFRETE_USER_AGENT_EMAIL;
   if (!token || !contactEmail) {
     return res.status(503).json({
-      error: "A integração do Melhor Envio ainda precisa ser conectada no servidor (token e e-mail de contato técnico)."
+      error: "A integração da SuperFrete ainda precisa ser conectada no servidor (token de produção e e-mail técnico)."
     });
   }
 
   try {
     const [quoteResponse, addressResponse] = await Promise.all([
-      fetch("https://melhorenvio.com.br/api/v2/me/shipment/calculate", {
+      fetch("https://api.superfrete.com/api/v0/calculator", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${token.replace(/^Bearer\s+/i, "")}`,
+          "Authorization": `Bearer ${token.replace(/^Bearer\\s+/i, "")}`,
           "Accept": "application/json",
           "Content-Type": "application/json",
-          "User-Agent": `Rei dos Patinetes (${contactEmail})`
+          "User-Agent": `Rei dos Patinetes/1.0 (${contactEmail})`
         },
         body: JSON.stringify({
           from: { postal_code: SHIPPING_ORIGIN_CEP },
           to: { postal_code: cep },
-          products,
-          options: { receipt: false, own_hand: false }
+          services: "1,2,3,17,31,33",
+          options: { own_hand: false, receipt: false, insurance_value: 0, use_insurance_value: false },
+          products: products.map(product => ({
+            width: product.width,
+            height: product.height,
+            length: product.length,
+            weight: product.weight,
+            quantity: product.quantity
+          }))
         })
       }),
       fetch(`https://viacep.com.br/ws/${cep}/json/`)
@@ -101,30 +108,23 @@ app.post("/api/shipping/quote", async (req, res) => {
 
     const payload = await quoteResponse.json().catch(() => ({}));
     if (!quoteResponse.ok) {
-      const message = quoteResponse.status === 401 || quoteResponse.status === 403
-        ? "O token do Melhor Envio está inválido ou sem permissão de cotação. Confira a autorização shipping-calculate."
-        : (payload?.message || payload?.error || "O Melhor Envio não conseguiu calcular esse frete.");
-      return res.status(quoteResponse.status === 401 || quoteResponse.status === 403 ? 502 : 422).json({ error: message });
+      const detail = payload?.errors ? Object.values(payload.errors).flat().join(" ") : "";
+      const message = quoteResponse.status === 401
+        ? "O token de produção da SuperFrete está inválido. Confira se foi gerado no painel de produção."
+        : (payload?.message || payload?.error || detail || "A SuperFrete não conseguiu calcular esse frete.");
+      return res.status(quoteResponse.status === 401 ? 502 : 422).json({ error: message });
     }
 
     const rawQuotes = Array.isArray(payload) ? payload : (payload?.data || payload?.quotes || []);
     const quotes = rawQuotes
-      .filter(q => {
-        const companyName = String(q?.company?.name || q?.company || q?.company_name || "");
-        return /correios|jadlog/i.test(companyName) && !q?.error;
-      })
-      .map(q => {
-        const company = String(q?.company?.name || q?.company || q?.company_name || "Transportadora");
-        const price = Number(q?.custom_price ?? q?.price);
-        const deliveryTime = q?.custom_delivery_time ?? q?.delivery_time ?? null;
-        return {
-          company,
-          service: String(q?.name || q?.service || "Entrega"),
-          price,
-          deliveryTime: deliveryTime == null ? null : Number(deliveryTime)
-        };
-      })
-      .filter(q => Number.isFinite(q.price) && q.price >= 0)
+      .filter(q => !q?.error && q?.has_error !== true && Number.isFinite(Number(q?.price)))
+      .map(q => ({
+        company: String(q?.company?.name || "Transportadora"),
+        service: String(q?.name || "Entrega"),
+        price: Number(q.price),
+        deliveryTime: q?.delivery_time ?? q?.delivery_range?.max ?? null
+      }))
+      .filter(q => q.price >= 0)
       .sort((a, b) => a.price - b.price);
 
     res.json({
@@ -135,7 +135,7 @@ app.post("/api/shipping/quote", async (req, res) => {
     });
   } catch (error) {
     console.error("Shipping quote error:", error);
-    res.status(502).json({ error: "Não foi possível acessar o Melhor Envio agora. Tente novamente." });
+    res.status(502).json({ error: "Não foi possível acessar a SuperFrete agora. Tente novamente." });
   }
 });
 

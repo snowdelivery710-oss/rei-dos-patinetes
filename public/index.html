@@ -4,184 +4,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Rei dos Patinetes | Mobilidade elétrica</title>
+<meta name="theme-color" content="#111111">
+<title>Rei dos Patinetes</title>
 <style>
-:root{--navy:#101827;--blue:#2457d6;--cyan:#39c6d8;--ink:#172033;--muted:#687386;--line:#e8edf4;--bg:#f6f8fb;--white:#fff}
+:root {
+  --black:#111;
+  --gold:#d6ad45;
+  --white:#fff;
+  --bg:#f5f5f5;
+  --gray:#777;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-button,input{font:inherit;cursor:pointer}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1180px,calc(100% - 30px));margin:auto}
-.topline{background:#0b1220;color:#d9e2f0;text-align:center;padding:9px;font-size:12px}
-header{background:var(--navy);color:white;position:sticky;top:0;z-index:20}
-.head{min-height:75px;display:flex;align-items:center;gap:20px}
-.brand{font-weight:bold;font-size:19px;flex:1}
-.logo{background:linear-gradient(135deg,var(--cyan),var(--blue));padding:12px;border-radius:12px;margin-right:8px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1150px,94%);margin:auto}
+.topline{background:#000;color:#e4c36c;text-align:center;padding:10px;font-size:12px;font-weight:bold}
+header{background:#111;color:white;position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;gap:12px;padding:16px 0}
+.brand{font-weight:bold;font-size:19px;color:#e4c36c;flex:1}
+.search input{padding:11px;border-radius:8px;border:1px solid #555;background:#222;color:white;width:100%}
 .search{flex:1}
-.search input{width:100%;padding:13px;border:1px solid #34445e;background:#1a2940;color:white;border-radius:10px}
-.cart-pill{background:#263956;color:white;border:0;padding:12px;border-radius:10px}
-nav{background:#17243a;color:#dce5f5;padding:13px}
-nav .wrap{display:flex;gap:25px;font-size:13px}
-.hero{padding:30px 0}
-.hero-panel{border-radius:25px;background:radial-gradient(circle at 85% 20%,#3d7ee8,#14243d 60%,#101827);color:white;padding:45px;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:330px}
-.eyebrow{color:#8de4ec;font-size:12px;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:clamp(35px,5vw,56px);line-height:1.05;margin:15px 0}
-.hero p{color:#d0dced;line-height:1.7}
-.primary{display:inline-block;background:linear-gradient(110deg,#3c75f0,#2457d6);color:white;padding:14px 20px;border-radius:10px;font-weight:bold;border:0}
-.hero-art{text-align:center;font-size:160px;filter:drop-shadow(0 20px 15px #0006)}
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 38px}
-.benefit{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px}
-h2{font-size:28px}
+.cart{background:#d6ad45;color:#111;border:0;padding:12px;border-radius:8px;font-weight:bold}
+nav{background:#242424;color:white;padding:12px}
+nav .wrap{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+nav a{color:white;text-decoration:none}
+.hero{margin:25px 0}
+.hero-panel{background:linear-gradient(120deg,#080808,#29231a);color:white;border:1px solid #b58b2e;border-radius:18px;padding:35px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:15px}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:12px 0;color:#e4c36c}
+.hero p{line-height:1.6;color:#eee}
+.hero-art{text-align:center;font-size:130px}
+.eyebrow{color:#e4c36c;font-weight:bold;letter-spacing:2px;font-size:12px}
+.primary{background:linear-gradient(110deg,#f1d27b,#bd8c25);border:0;color:#111;padding:13px 18px;border-radius:8px;font-weight:bold}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 35px}
+.benefit{background:white;border:1px solid #e5e5e5;padding:16px;border-radius:10px;font-size:13px}
+h2{font-size:27px}
 .section-head{margin:35px 0 18px}
-.section-head p{color:var(--muted);font-size:14px}
+.section-head p{color:var(--gray)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filter{border:1px solid #dce3ed;background:white;border-radius:25px;padding:9px 15px;font-size:12px}
-.filter.active{background:var(--navy);color:white}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.product-media{height:180px;background:linear-gradient(145deg,#eef3f9,#e4ebf4);display:grid;place-items:center;font-size:75px;position:relative}
-.tag{position:absolute;top:12px;left:12px;background:#e5f8f8;color:#087e89;padding:6px;border-radius:6px;font-size:10px}
-.photo-note{position:absolute;bottom:8px;background:#ffffffdd;padding:5px;border-radius:6px;font-size:10px;color:#566276}
-.product-info{padding:15px}
-.category{font-size:10px;color:#8792a4;font-weight:bold}
-.product h3{font-size:16px}
-.rating{color:#d99a20;font-size:12px}
-.product-desc{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px}
-.price{font-size:21px;font-weight:bold;margin:13px 0}
-.product-actions{display:flex;gap:7px}
-.product-actions button{flex:1;padding:10px 5px;border-radius:8px;font-size:11px;font-weight:bold}
-.details{background:white;border:1px solid #dfe5ee}
-.buy{background:var(--blue);border:1px solid var(--blue);color:white}
+.filter{border:1px solid #ccc;background:white;padding:9px 15px;border-radius:20px}
+.filter.active{background:#111;color:#e4c36c;border-color:#111}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.product{background:white;border:1px solid #e5e5e5;border-radius:13px;overflow:hidden}
+.product-media{height:190px;background:linear-gradient(145deg,#eee,#ddd);display:grid;place-items:center;font-size:85px;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:#111;color:#e4c36c;padding:7px;border-radius:5px;font-size:10px}
+.product-info{padding:16px}
+.category{font-size:11px;color:#888;font-weight:bold}
+.product h3{font-size:17px;min-height:38px}
+.product-desc{font-size:12px;color:#666;line-height:1.5;min-height:36px}
+.price{font-size:23px;font-weight:bold;color:#171717;margin:15px 0}
+.product-actions{display:flex;gap:8px}
+.product-actions button{flex:1;padding:11px 5px;border-radius:7px;font-size:11px;font-weight:bold}
+.details{background:white;border:1px solid #222;color:#222}
+.buy{background:#111;color:#e4c36c;border:1px solid #111}
+footer{background:#090909;color:white;text-align:center;padding:30px;margin-top:45px}
+#modalOverlay{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:14px}
+#modalContent{background:white;border-radius:14px;padding:22px;max-width:550px;width:100%;max-height:90vh;overflow:auto}
+.modal-close{float:right;border:0;background:#eee;padding:8px;border-radius:6px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:12px 0;align-items:center}
+.cart-row button{padding:5px 10px}
+input.field{display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:7px}
+.notice{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+@media(max-width:750px){
+ .head{flex-wrap:wrap}
+ .brand{min-width:60%}
+ .search{order:3;flex-basis:100%}
+ .hero-panel{grid-template-columns:1fr;padding:25px}
+ .hero-art{font-size:85px}
+ .benefits{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,1fr);gap:10px}
+ .product-media{height:140px;font-size:65px}
+ .product-info{padding:11px}
+ .product h3{font-size:14px}
+ .price{font-size:18px}
+}
+@media(max-width:390px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="topline">REI DOS PATINETES · MOBILIDADE ELÉTRICA</div>
+<div class="topline">🎄 NATAL DE OFERTAS — A LOJA TODA EM PROMOÇÃO!</div>
 <header>
-<div class="wrap head">
-<a class="brand" href="#"><span class="logo">🛴</span>REI DOS PATINETES</a>
-<form class="search" id="searchForm">
-<input id="searchInput" placeholder="O que você está procurando?">
-</form>
-<button class="cart-pill" onclick="openCart()">🛒 Carrinho <span id="cartCount">0</span></button>
-</div>
-<nav><div class="wrap">
-<a href="#produtos">Todos os produtos</a>
-<a href="#produtos">Patinetes adultos</a>
-<a href="#produtos">Patinetes infantis</a>
-<a href="#avaliacoes">Avaliações</a>
-<a href="#sobre">Sobre a loja</a>
-</div></nav>
+ <div class="wrap head">
+  <div class="brand">👑 REI DOS PATINETES</div>
+  <form class="search" id="searchForm">
+   <input id="searchInput" placeholder="Buscar patinete...">
+  </form>
+  <button class="cart" onclick="openCart()">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+ </div>
+ <nav><div class="wrap">
+  <a href="#produtos">Todos os produtos</a>
+  <a href="#sobre">Sobre a loja</a>
+  <a href="#entrega">Entrega</a>
+ </div></nav>
 </header>
+
 <main class="wrap">
 <section class="hero">
-<div class="hero-panel">
-<div>
-<div class="eyebrow">SUA PRÓXIMA AVENTURA COMEÇA AQUI</div>
-<h1>Vá mais longe.<br>Vá de patinete.</h1>
-<p>Conheça nossa seleção de patinetes elétricos para adultos e crianças. Escolha seu modelo e compre diretamente conosco.</p>
-<a class="primary" href="#produtos">EXPLORAR PRODUTOS →</a>
-</div>
-<div class="hero-art">🛴</div>
-</div>
+ <div class="hero-panel">
+  <div>
+   <div class="eyebrow">OFERTAS ESPECIAIS</div>
+   <h1>Seu próximo passeio começa aqui!</h1>
+   <p>Encontre seu patinete elétrico e aproveite nossas ofertas especiais.</p>
+   <a class="primary" href="#produtos" style="text-decoration:none">VER PRODUTOS</a>
+  </div>
+  <div class="hero-art">🛴</div>
+ </div>
 </section>
+
 <section class="benefits">
-<div class="benefit">🔒 <b>Compra segura</b><br>Atendimento direto</div>
-<div class="benefit">💬 <b>Atendimento próximo</b><br>Tire suas dúvidas</div>
-<div class="benefit">🚚 <b>Entrega combinada</b><br>Consulte sua região</div>
-<div class="benefit">⚡ <b>Mobilidade elétrica</b><br>Adultos e crianças</div>
+ <div class="benefit">🔒 <b>Compra segura</b><br>Atendimento direto</div>
+ <div class="benefit">💬 <b>Atendimento próximo</b><br>Fale com nossa equipe</div>
+ <div class="benefit">🚚 <b>Entrega combinada</b><br>Consulte sua região</div>
+ <div class="benefit">⚡ <b>Mobilidade elétrica</b><br>Escolha seu modelo</div>
 </section>
+
 <section id="produtos">
-<div class="section-head"><h2>Produtos em destaque</h2><p>Escolha seu próximo patinete.</p></div>
-<div class="filters">
-<button class="filter active" data-filter="todos">Todos</button>
-<button class="filter" data-filter="infantil">Infantis</button>
-<button class="filter" data-filter="adulto">Adultos</button>
-</div>
-<div class="products" id="productGrid"></div>
+ <div class="section-head">
+  <h2>🛴 Nossos patinetes</h2>
+  <p>Confira os modelos disponíveis na loja.</p>
+ </div>
+ <div class="filters">
+  <button class="filter active" data-filter="todos">Todos</button>
+  <button class="filter" data-filter="adulto">Adultos</button>
+ </div>
+ <div class="products" id="productGrid"></div>
 </section>
+
 <section id="sobre">
-<div class="section-head"><h2>Rei dos Patinetes</h2></div>
-<p>Uma loja independente para você comprar diretamente conosco. Consulte disponibilidade, preço e entrega.</p>
+ <div class="section-head"><h2>Rei dos Patinetes</h2></div>
+ <p>Uma loja independente para você comprar diretamente conosco, com atendimento próximo e entrega combinada.</p>
 </section>
-<section id="avaliacoes">
-<div class="section-head"><h2>Opiniões de clientes</h2></div>
-<p>Avaliações reais de clientes serão publicadas aqui após confirmação das compras.</p>
+
+<section id="entrega">
+ <div class="section-head"><h2>🚚 Entrega</h2></div>
+ <p>Consulte as opções de entrega para sua região. Em São Paulo, podemos verificar a disponibilidade de motoboy. Outras localidades serão combinadas com nossa equipe.</p>
 </section>
 </main>
-<footer style="background:#0b1220;color:white;text-align:center;padding:35px">
-<b>REI DOS PATINETES</b><p>Seu próximo passeio começa aqui! 🛴</p>
+
+<footer>
+ <b>👑 REI DOS PATINETES</b>
+ <p>Seu próximo passeio começa aqui!</p>
+ <p>Atendimento pelo WhatsApp: (11) 98996-8540</p>
 </footer>
-<div id="modalOverlay" style="display:none;position:fixed;inset:0;background:#07101dcc;z-index:50;align-items:center;justify-content:center;padding:15px">
-<div id="modalContent" style="background:white;border-radius:16px;padding:25px;max-width:550px;width:100%;max-height:90vh;overflow:auto"></div>
+
+<div id="modalOverlay">
+ <div id="modalContent"></div>
 </div>
 
 <script>
-</span>
-  
 const products = [
-  {
-    id: 'm1lite',
-    name: 'HONEYWHALE M1 Lite',
-    type: 'adulto',
-    category: 'Patinete elétrico',
-    price: 29900,
-    desc: 'Patinete elétrico HONEYWHALE M1 Lite.',
-    emoji: '🛴'
-  },
-  {
-    id: 'm2pro',
-    name: 'HONEYWHALE M2 Pro',
-    type: 'adulto',
-    category: 'Patinete elétrico',
-    price: 42900,
-    desc: 'Patinete elétrico HONEYWHALE M2 Pro.',
-    emoji: '🛴'
-  },
-  {
-    id: 's09pro',
-    name: 'FOSTON S09 Pro',
-    type: 'adulto',
-    category: 'Patinete elétrico',
-    price: 25900,
-    desc: 'Patinete elétrico FOSTON S09 Pro.',
-    emoji: '🛴'
-  },
-  {
-    id: 'z20pro',
-    name: 'POLARES Z20 Pro',
-    type: 'adulto',
-    category: 'Patinete elétrico',
-    price: 29900,
-    desc: 'Patinete elétrico POLARES Z20 Pro.',
-    emoji: '🛴'
-  },
-  {
-    id: 'm2maxb',
-    name: 'HONEYWHALE M2 MAX-B',
-    type: 'adulto',
-    category: 'Patinete elétrico com assento',
-    price: 69900,
-    desc: 'HONEYWHALE M2 MAX-B com assento.',
-    emoji: '🛴'
-  },
-  {
-    id: 'driftgt4400',
-    name: 'FOSTON Drift GT4400',
-    type: 'adulto',
-    category: 'Triciclo elétrico drift',
-    price: 59900,
-    desc: 'FOSTON Drift GT4400 de três rodas.',
-    emoji: '🏎️'
-  },
-  {
-    id: 'x4pro',
-    name: 'FOSTON X4 Pro',
-    type: 'adulto',
-    category: 'Patinete elétrico',
-    price: 59900,
-    desc: 'Patinete elétrico FOSTON X4 Pro.',
-    emoji: '🛴'
-  }
+ {id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M1 Lite.',emoji:'🛴'},
+ {id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M2 Pro.',emoji:'🛴'},
+ {id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete elétrico',desc:'Modelo FOSTON S09 Pro.',emoji:'🛴'},
+ {id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete elétrico',desc:'Modelo POLARES Z20 Pro.',emoji:'🛴'},
+ {id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',desc:'Modelo M2 MAX-B com assento.',emoji:'🛴'},
+ {id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',desc:'Triciclo drift de três rodas.',emoji:'🏎️'},
+ {id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete elétrico',desc:'Modelo FOSTON X4 Pro.',emoji:'🛴'}
 ];
+
+let cart=[];
+
+function money(value){
+ return (value/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function renderProducts(term=''){
+ const grid=document.getElementById('productGrid');
+ grid.innerHTML='';
+ const list=products.filter(p=>p.name.toLowerCase().includes(term.toLowerCase()));
+ list.forEach(p=>{
+  const el=document.createElement('article');
+  el.className='product';
+  el.innerHTML=`
+   <div class="product-media">
+    <span class="tag">OFERTA</span>
+    <span>${p.emoji}</span>
+   </div>
+   <div class="product-info">
+    <div class="category">${p.category}</div>
+    <h3>${p.name}</h3>
+    <p class="product-desc">${p.desc}</p>
+    <div class="price">${money(p.price)}</div>
+    <div class="product-actions">
+     <button class="details" onclick="details('${p.id}')">DETALHES</button>
+     <button class="buy" onclick="addCart('${p.id}')">COMPRAR</button>
+    </div>
+   </div>`;
+  grid.appendChild(el);
+ });
+ if(!list.length)grid.innerHTML='<p>Nenhum produto encontrado.</p>';
+}
+
+function details(id){
+ const p=products.find(x=>x.id===id);
+ showModal(`
+  <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
+  <h2>${p.name}</h2>
+  <div style="font-size:90px;text-align:center;background:#eee;padding:25px;border-radius:10px">${p.emoji}</div>
+  <p>${p.desc}</p>
+  <h2>${money(p.price)}</h2>
+  <p>Entrega a combinar com nossa equipe.</p>
+  <button class="primary" onclick="addCart('${p.id}');closeModal()">ADICIONAR AO CARRINHO</button>
+ `);
+}
+
+function addCart(id){
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;
+ else cart.push({id,qty:1});
+ updateCart();
+ showModal(`
+  <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
+  <h2>Produto adicionado!</h2>
+  <p>${products.find(x=>x.id===id).name} foi adicionado ao carrinho.</p>
+  <button class="primary" onclick="openCart()">VER CARRINHO</button>
+ `);
+}
+
+function updateCart(){
+ document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+
+function openCart(){
+ let total=0;
+ let rows=cart.map(x=>{
+  const p=products.find(y=>y.id===x.id);
+  total+=p.price*x.qty;
+  return `<div class="cart-row">
+   <div><b>${p.name}</b><br>${money(p.price)} cada</div>
+   <div>
+    <button onclick="changeQty('${p.id}',-1)">−</button>
+    ${x.qty}
+    <button onclick="changeQty('${p.id}',1)">+</button>
+   </div>
+  </div>`;
+ }).join('');
+
+ showModal(`
+  <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
+  <h2>Seu carrinho</h2>
+  ${rows||'<p>Seu carrinho está vazio.</p>'}
+  <h3>Total: ${money(total)}</h3>
+  <button class="primary" onclick="checkoutInfo()" ${cart.length?'':'disabled'}>CONTINUAR</button>
+ `);
+}
+
+function changeQty(id,n){
+ const x=cart.find(y=>y.id===id);
+ if(!x)return;
+ x.qty+=n;
+ if(x.qty<=0)cart=cart.filter(y=>y.id!==id);
+ updateCart();
+ openCart();
+}
+
+function checkoutInfo(){
+ showModal(`
+  <button class="modal-close" onclick="openCart()">← Voltar</button>
+  <h2>Finalizar pedido</h2>
+  <form id="checkoutForm">
+   <label>Nome completo</label>
+   <input class="field" id="customer" required placeholder="Seu nome">
+   <label>Telefone</label>
+   <input class="field" id="phone" required placeholder="Seu WhatsApp">
+   <label>CEP</label>
+   <input class="field" id="cep" required placeholder="00000-000">
+   <p class="notice">O pedido e o pagamento Pix ainda estão em fase de integração. Nenhuma cobrança será feita nesta etapa.</p>
+   <button class="primary" type="submit">ENVIAR PEDIDO</button>
+  </form>
+ `);
+ document.getElementById('checkoutForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const customer=document.getElementById('customer').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const cep=document.getElementById('cep').value.trim();
+  const items=cart.map(x=>{
+   const p=products.find(y=>y.id===x.id);
+   return {id:p.id,name:p.name,price:p.price,quantity:x.qty};
+  });
+  showModal(`
+   <h2>Dados preenchidos!</h2>
+   <p>O checkout ainda não está conectado ao servidor. Nenhum pedido ou pagamento foi registrado.</p>
+   <button class="primary" onclick="closeModal()">FECHAR</button>
+  `);
+ });
+}
+
+function showModal(content){
+ document.getElementById('modalContent').innerHTML=content;
+ document.getElementById('modalOverlay').style.display='flex';
+}
+function closeModal(){
+ document.getElementById('modalOverlay').style.display='none';
+}
+
+document.querySelectorAll('.filter').forEach(b=>{
+ b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  renderProducts();
+ });
+});
+
+document.getElementById('searchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ renderProducts(document.getElementById('searchInput').value);
+ document.getElementById('produtos').scrollIntoView();
+});
+
+renderProducts();
+</script>
+</body>
+</html>

@@ -66,9 +66,9 @@ async function estimateRoadDistanceKm(from, to) {
 }
 
 app.post("/api/shipping/quote", async (req, res) => {
-  const cep = String(req.body?.cep || "").replace(/\\D/g, "");
+  const cep = String(req.body?.cep || "").replace(/\D/g, "");
   const items = req.body?.items;
-  if (!/^\\d{8}$/.test(cep)) {
+  if (!/^\d{8}$/.test(cep)) {
     return res.status(400).json({ error: "Informe um CEP válido com 8 números." });
   }
   if (!Array.isArray(items) || items.length < 1 || items.length > 10) {

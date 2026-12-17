@@ -286,7 +286,7 @@ footer{background:#03070d;border-color:#125174}footer strong{font-family:system-
 <body>
 <div class="topline">🎄 ESPECIAL DE NATAL • OFERTAS PARA ACELERAR SEU FIM DE ANO • 🎁</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 120 72" role="img" aria-label="Símbolo de patinete elétrico"><path d="M15 51h83M25 51a9 9 0 1 0 18 0M83 51a9 9 0 1 0 18 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M35 47 52 15h12l16 32M58 15V8h27M52 15l-8-7M48 28h21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h22M3 29h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
+ <div class="brand"><div class="brand-mark" aria-label="Símbolo vetorial de patinete"><svg viewBox="0 0 120 72" role="img" aria-label="Patinete elétrico em traço técnico"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M18 53H103"/><circle cx="30" cy="53" r="8"/><circle cx="91" cy="53" r="8"/><path d="M38 49 53 18H68L82 49M60 18V8H91M53 18 45 10M49 31H70"/></g><path d="M16 17H34M11 25H27" stroke="currentColor" stroke-width="2" opacity=".7"/></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
@@ -487,3 +487,8 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 renderProducts();
 </script>
 </body></html>
+/* Marca vetorial técnica, sem aparência de emoji */
+.brand-mark{width:76px!important;height:48px!important;min-width:76px;border:0!important;border-radius:0!important;background:transparent!important;color:#00c8ff!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 0 5px #00bfff55)!important;transform:none!important;animation:none!important;display:flex!important;align-items:center;justify-content:center}
+.brand-mark:before,.brand-mark:after{display:none!important;content:none!important}.brand-mark svg{width:100%;height:100%;display:block;overflow:visible}
+.brand-name{color:#e8f8ff!important;-webkit-text-fill-color:#e8f8ff!important;background:none!important;text-shadow:0 0 12px #00bfff35!important;animation:none!important;letter-spacing:1.2px}.brand-name small{color:#9bbbc9!important;-webkit-text-fill-color:#9bbbc9!important}
+@media(max-width:760px){.brand-mark{width:62px!important;height:42px!important;min-width:62px}}

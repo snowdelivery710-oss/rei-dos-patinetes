@@ -369,7 +369,7 @@ nav{border-color:#12384b}nav a{color:#a9c9d8}nav a:hover{color:#43d5ff}
 <body>
 <div class="topline">MOBILIDADE ELÉTRICA • LIBERDADE PARA IR MAIS LONGE</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark brand-monogram" aria-label="Coroa Rei dos Patinetes"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 26l15 13 13-24 13 24 15-13-7 34H19z" fill="url(#crownFill)" stroke="#b8f1ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 66h48" stroke="#27c9ff" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="24" r="4" fill="#e9faff"/><circle cx="40" cy="13" r="4" fill="#e9faff"/><circle cx="68" cy="24" r="4" fill="#e9faff"/><defs><linearGradient id="crownFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f1ff"/><stop offset=".55" stop-color="#27c9ff"/><stop offset="1" stop-color="#087eb5"/></linearGradient></defs></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
+ <a class="brand" href="#" aria-label="Rei dos Patinetes - início"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 17l9 7 8-14 8 14 9-7-5 21H12z" fill="none" stroke="#e5c47f" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 32h20" stroke="#e5c47f" stroke-width="2" stroke-linecap="round"/><path d="M18 27h12" stroke="#27c9ff" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand-name">REI DOS PATINETES<small> MOBILIDADE ELÉTRICA </small></span></a>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
@@ -650,4 +650,32 @@ footer strong{color:#f0dba9;letter-spacing:2px}
  .product-info{padding:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<style id="compact-brand-redesign">
+/* Marca redesenhada: brasão minimalista e cabeçalho sem sobreposição */
+.head{display:grid!important;grid-template-columns:minmax(0,230px) minmax(120px,1fr) auto!important;align-items:center!important;gap:18px!important;padding:13px 0!important}
+.brand{display:flex!important;align-items:center!important;gap:10px!important;flex:initial!important;min-width:0!important;max-width:230px!important;text-decoration:none!important}
+.brand-mark{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;border:1px solid #9e804e!important;border-radius:8px!important;background:linear-gradient(145deg,#1b252d,#0a1118)!important;box-shadow:0 3px 12px #0008!important;filter:none!important}
+.brand-mark svg{display:block!important;width:25px!important;height:25px!important}
+.brand-name{display:block!important;min-width:0!important;white-space:nowrap!important;font-family:Georgia,serif!important;font-size:clamp(11px,1.25vw,15px)!important;line-height:1.1!important;letter-spacing:1.1px!important;color:#f0dfbb!important}
+.brand-name small{display:block!important;margin-top:4px!important;font:700 7px/1.2 Arial,sans-serif!important;letter-spacing:2.1px!important;color:#aab2b8!important}
+.search{min-width:0!important;max-width:none!important;width:100%!important}
+.search input{min-width:0!important;width:100%!important}
+.cart{white-space:nowrap!important;flex:0 0 auto!important;padding:11px 13px!important;font-size:10px!important;letter-spacing:.7px!important}
+@media(max-width:760px){
+ .head{grid-template-columns:minmax(0,1fr) auto!important;gap:11px!important;padding:12px 0!important}
+ .brand{max-width:100%!important;gap:8px!important}
+ .brand-mark{width:30px!important;height:30px!important;flex-basis:30px!important;min-width:30px!important}
+ .brand-mark svg{width:22px!important;height:22px!important}
+ .brand-name{font-size:clamp(10px,3.1vw,13px)!important;letter-spacing:.8px!important}
+ .brand-name small{font-size:6px!important;letter-spacing:1.6px!important}
+ .cart{padding:10px 11px!important;font-size:9px!important}
+ .search{grid-column:1/-1!important;order:initial!important}
+}
+@media(max-width:360px){
+ .head{gap:7px!important}
+ .brand-name{font-size:10px!important;letter-spacing:.4px!important}
+ .brand-mark{width:27px!important;height:27px!important;min-width:27px!important;flex-basis:27px!important}
+ .cart{padding:9px 8px!important;font-size:8px!important}
+}
 </style>

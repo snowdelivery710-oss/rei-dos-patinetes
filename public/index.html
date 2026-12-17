@@ -279,8 +279,8 @@ async function calculateShipping(){
   if(requestId!==shippingRequestId)return;
   if(!response.ok)throw new Error(data.error||'Não foi possível calcular o frete.');
   if(Array.isArray(data.quotes)&&data.quotes.length){
-   options.innerHTML=data.quotes.map(q=>'<div class="shipping-option"><div><strong>'+escapeShippingText(q.company)+' · '+escapeShippingText(q.service)+'</strong><small>'+(q.deliveryTime?escapeShippingText(q.deliveryTime)+' dia(s) úteis':'Prazo não informado')+'</small></div><b>'+money(Math.round(Number(q.price)*100))+'</b></div>').join('');
-   status.textContent='Opções de frete encontradas para o CEP '+cep.replace(/^(\d{5})(\d{3})$/,'$1-$2')+'.'+(data.estimatedPackaging?' Atenção: a embalagem de um dos modelos usa medidas estimadas. Confirme antes do envio.':'');
+   options.innerHTML=data.quotes.map(q=>'<div class="shipping-option"><div><strong>'+escapeShippingText(q.company)+' · '+escapeShippingText(q.service)+'</strong><small>'+(q.deliveryTime?escapeShippingText(q.deliveryTime)+' dia(s) úteis':'Estimativa pela distância')+'</small></div><b>'+money(Math.round(Number(q.price)*100))+'</b></div>').join('');
+   status.textContent='Valor estimado para o CEP '+cep.replace(/^(\d{5})(\d{3})$/,'$1-$2')+'. Distância aproximada: '+String(data.distanceKm||'').replace('.',',')+' km.';
   }else{
    status.textContent='Não foi possível estimar a entrega para esse CEP.';
   }

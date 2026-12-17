@@ -371,20 +371,28 @@ async function createPixOrder(event){
 function renderPixPayment(data){
  if(paymentPoll)clearInterval(paymentPoll);
  showModal('<button onclick="closeModal()">FECHAR</button><div class="pix-panel"><div class="category">PEDIDO #'+data.orderId+'</div><h2>Pagamento via Pix</h2><h3>'+money(Math.round(data.total*100))+'</h3><p>Escaneie o QR Code no aplicativo do seu banco ou copie o código Pix abaixo.</p><img src="'+data.qrImage+'" alt="QR Code Pix"><textarea id="pixCopyPaste" class="pix-code" readonly>'+data.copyPaste+'</textarea><button class="primary" style="width:100%;margin-top:10px" onclick="copyPixCode()">COPIAR CÓDIGO PIX</button><div id="paymentStatus" class="order-status">Aguardando confirmação do pagamento...</div><p class="checkout-note">Esta tela atualiza automaticamente quando o pagamento for confirmado.</p></div>');
- paymentPoll=setInterval(()=>checkOrderStatus(data.orderId),5000);
+ paymentPoll=setInterval(()=>checkOrderStatus(data.orderId,data.shippingMethod||'standard'),5000);
 }
 async function copyPixCode(){
  const field=document.getElementById('pixCopyPaste');if(!field)return;
  try{await navigator.clipboard.writeText(field.value);alert('Código Pix copiado!');}
  catch{field.select();document.execCommand('copy');alert('Código Pix copiado!');}
 }
-async function checkOrderStatus(orderId){
+async function checkOrderStatus(orderId,shippingMethod='standard'){
  try{
   const response=await fetch('/api/orders/'+orderId);if(!response.ok)return;
   const data=await response.json();
   if(data.status==='paid'){
    if(paymentPoll)clearInterval(paymentPoll);paymentPoll=null;
-   const status=document.getElementById('paymentStatus');if(status)status.textContent='PAGAMENTO CONFIRMADO! Seu pedido foi recebido pela loja.';
+   const status=document.getElementById('paymentStatus');
+   if(status){
+    status.textContent='';
+    if(shippingMethod==='motoboy'){
+     status.innerHTML='<strong>PAGAMENTO CONFIRMADO! Seu pedido foi recebido.</strong><p>Agora é só aguardar: em até 2 horas nossos vendedores entrarão em contato para finalizar o pedido e combinar o envio do produto.</p>';
+    }else{
+     status.innerHTML='<strong>PAGAMENTO CONFIRMADO! Seu pedido foi recebido pela loja.</strong><p>A liberação da nota fiscal pode levar até 1 dia, mas normalmente acontece antes. A nota fiscal e os links do grupo do WhatsApp e da comunidade serão enviados para o seu e-mail.</p>';
+    }
+   }
    cart=[];shippingQuote=null;updateCart();
   }else if(data.status==='expired'||data.status==='failed'){
    if(paymentPoll)clearInterval(paymentPoll);paymentPoll=null;

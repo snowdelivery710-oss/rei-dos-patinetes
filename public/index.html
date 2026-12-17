@@ -444,7 +444,7 @@ renderProducts();
  const popup=document.getElementById('christmasIntro');
  if(!popup)return;
  window.closeChristmasIntro=function(){if(popup){popup.style.opacity='0';popup.style.transition='opacity .25s ease';setTimeout(()=>popup.remove(),260);}};
- const timer=setTimeout(()=>window.closeChristmasIntro(),5000);
+ const timer=setTimeout(()=>window.closeChristmasIntro(),10000);
  popup.querySelector('.christmas-close').addEventListener('click',()=>clearTimeout(timer));
  popup.querySelector('.christmas-cta').addEventListener('click',()=>clearTimeout(timer));
 })();

@@ -167,6 +167,21 @@ header{background:#100f0de8;backdrop-filter:blur(16px)}
 @keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.hero-panel{border-radius:20px}.product-info{padding:14px}.cart-product img{width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Identidade com mais presença: brilho dourado e movimento discreto */
+.brand{position:relative;isolation:isolate}
+.brand-mark{position:relative;overflow:visible;animation:brandPulse 3.2s ease-in-out infinite;border-width:1.5px;box-shadow:0 0 0 3px #d6ad5510,0 0 18px #d6ad5540,inset 0 0 12px #d6ad5520;text-shadow:0 0 12px #f0d58b}
+.brand-mark:before{content:"";position:absolute;inset:-5px;border:1px solid #d6ad5555;border-radius:50%;animation:brandOrbit 5s linear infinite}
+.brand-mark:after{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#f0d58b 84%,transparent 94%);mask:radial-gradient(farthest-side,transparent calc(100% - 1px),#000 calc(100% - .5px));animation:brandOrbit 7s linear infinite;opacity:.8}
+.brand-name{background:linear-gradient(100deg,#b88b38 0%,#fff0bd 28%,#d6ad55 52%,#fff2c7 72%,#b88b38 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:brandShine 6s linear infinite}
+.brand-name small{background:none;-webkit-text-fill-color:#aaa}
+@keyframes brandPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 3px #d6ad5510,0 0 15px #d6ad5530}50%{transform:scale(1.07);box-shadow:0 0 0 6px #d6ad550d,0 0 25px #f0d58b80}}
+@keyframes brandOrbit{to{transform:rotate(360deg)}}
+@keyframes brandShine{to{background-position:220% center}}
+.cart-color{color:#c9bda8;font-size:12px}.cart-color strong{color:#f0d58b}
+.product{animation:softRise .65s ease both}
+.product:nth-child(2){animation-delay:.06s}.product:nth-child(3){animation-delay:.12s}.product:nth-child(4){animation-delay:.18s}.product:nth-child(5){animation-delay:.24s}.product:nth-child(6){animation-delay:.30s}
+@media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:before,.brand-mark:after,.brand-name,.product{animation:none!important}}
 </style>
 </head>
 <body>
@@ -361,12 +376,10 @@ function selectGallery(id,index){
  document.querySelectorAll('.gallery-thumb').forEach((b,i)=>b.classList.toggle('active',i===index));
 }
 
-function addCart(id){const f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id:id,qty:1,color:'Sem preferência'});updateCart();openCart()}
+function addCart(id){const f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id:id,qty:1,color:'Preto'});updateCart();openCart()}
 function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
 function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCart();openCart()}
-const productColors={m2pro:['Preto','Vermelho','Azul'],m2maxb:['Preto','Preto-Laranja','Preto-Azul'],s09pro:['Preto','Cinza escuro']};
-function setCartColor(el){const item=cart.find(y=>y.id===el.dataset.id);if(item)item.color=el.value}
-function openCart(){let total=0;let rows='';cart.forEach(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;const colors=productColors[x.id]||[];const opts=colors.length?colors.map(color=>'<option value="'+color+'" '+(x.color===color?'selected':'')+'>'+color+'</option>').join(''):'<option value="Consultar disponibilidade" selected>Consultar cores disponíveis</option>';rows+='<div class="cart-product"><img src="'+p.image+'"><div class="cart-product-info"><b>'+p.name+'</b><p>'+money(p.price)+' cada</p><label>Cor disponível</label><select data-id="'+p.id+'" onchange="setCartColor(this)">'+opts+'</select><p><button data-id="'+p.id+'" onclick="changeQty(this.dataset.id,-1)">−</button> '+x.qty+' <button data-id="'+p.id+'" onclick="changeQty(this.dataset.id,1)">+</button> <button data-id="'+p.id+'" onclick="removeCart(this.dataset.id)">Remover</button></p></div></div>'});showModal('<button onclick="closeModal()">FECHAR</button><h2>Meu carrinho</h2>'+(rows||'<p>Carrinho vazio</p>')+'<h3>Subtotal: '+money(total)+'</h3><p>Motoboy: R$ 50,00 somente Grande São Paulo. Correios: consultar valor pelo WhatsApp antes do pagamento.</p><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>INFORMAR ENTREGA</button>')}
+function openCart(){let total=0;let rows='';cart.forEach(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;rows+='<div class="cart-product"><img src="'+p.image+'"><div class="cart-product-info"><b>'+p.name+'</b><p>'+money(p.price)+' cada</p><p class="cart-color">Cor: <strong>Preto</strong></p><p><button data-id="'+p.id+'" onclick="changeQty(this.dataset.id,-1)">−</button> '+x.qty+' <button data-id="'+p.id+'" onclick="changeQty(this.dataset.id,1)">+</button> <button data-id="'+p.id+'" onclick="removeCart(this.dataset.id)">Remover</button></p></div></div>'});showModal('<button onclick="closeModal()">FECHAR</button><h2>Meu carrinho</h2>'+(rows||'<p>Carrinho vazio</p>')+'<h3>Subtotal: '+money(total)+'</h3><p>Motoboy: R$ 50,00 somente Grande São Paulo. Correios: consultar valor pelo WhatsApp antes do pagamento.</p><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>INFORMAR ENTREGA</button>')}
 function changeQty(id,n){const x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);updateCart();openCart()}
 function showModal(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modalOverlay').style.display='flex'}
 function closeModal(){document.getElementById('modalOverlay').style.display='none'}

@@ -131,6 +131,23 @@ footer{background:var(--ink);color:white;padding:38px 4%;margin-top:65px}footer 
 .customer-community p{color:#30352a!important;margin:9px 0;max-width:900px}
 .customer-community strong{display:block;margin-top:16px;font-size:10px;letter-spacing:1px}
 .customer-community small{display:block;margin-top:8px;font-size:10px;color:#555b49}
+
+/* Abertura especial de Natal */
+#christmasIntro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,8,8,.88);animation:christmasFadeIn .45s ease both}
+#christmasIntro .christmas-card{position:relative;width:min(900px,100%);overflow:hidden;text-align:center;color:#fff8e8;padding:clamp(30px,6vw,68px) 22px;border:2px solid #e9bd59;border-radius:18px;background:radial-gradient(circle at 50% 0%,#a92920 0,#710d12 48%,#26080d 100%);box-shadow:0 0 0 5px #e9bd5930,0 25px 90px #000b}
+#christmasIntro .christmas-card:before{content:"✦  ❄  ✧  ❄  ✦  ❄  ✧  ❄  ✦";position:absolute;top:15px;left:0;width:100%;color:#ffe6a1;font-size:clamp(13px,3vw,22px);letter-spacing:8px;animation:christmasSparkle 2s ease-in-out infinite}
+#christmasIntro .christmas-brand{font:900 clamp(24px,5vw,42px)/1 'Barlow Condensed',Impact,sans-serif;color:#ffd66d;text-transform:uppercase;letter-spacing:2px;text-shadow:0 3px 0 #57100d,0 0 20px #ffcf5c88}
+#christmasIntro h2{font:900 clamp(38px,8vw,76px)/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:25px 0 12px;color:#fff4d5;text-shadow:0 4px 0 #57100d,0 0 25px #ffcf5c66}
+#christmasIntro .christmas-highlight{display:block;color:#ffd35d}
+#christmasIntro p{font-size:clamp(13px,2.5vw,18px);line-height:1.55;margin:14px auto 25px;max-width:560px;color:#fff0dc}
+#christmasIntro .christmas-cta{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(#ffe18a,#d99b2d);color:#35100d;text-decoration:none;border:2px solid #fff0bd;border-radius:999px;padding:15px 30px;font-size:12px;font-weight:900;letter-spacing:1.4px;box-shadow:0 6px 0 #6d2814;cursor:pointer}
+#christmasIntro .christmas-close{position:absolute;right:13px;top:12px;width:38px;height:38px;border:1px solid #fff8;border-radius:50%;background:#21090dcc;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+#christmasIntro .christmas-timer{display:block;margin-top:18px;color:#f4d9a4;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+#christmasIntro .christmas-decor{font-size:clamp(30px,7vw,58px);margin:18px 0 5px;filter:drop-shadow(0 5px 9px #0008)}
+@keyframes christmasFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes christmasSparkle{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){#christmasIntro,#christmasIntro *{animation:none!important}}
+
 </style></head><body><div class="topline">ATITUDE ELÉTRICA • ESCOLHA SEU PRÓXIMO CAMINHO • SAC PELO WHATSAPP</div>
 <header><div class="wrap head"><a class="brand" href="#" aria-label="Rei dos Patinetes - início"><span class="brand-mark">R.</span><span class="brand-name">REI DOS PATINETES<small>ELÉTRICOS • URBANOS • LIVRES</small></span></a><form class="search" id="searchForm"><input id="searchInput" placeholder="Qual modelo você procura?" aria-label="Buscar modelo"></form><button class="cart" onclick="openCart()">SUA SACOLA · <span id="cartCount">0</span></button></div><nav><div class="wrap"><a href="#produtos">Explorar modelos</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">A marca</a><a href="#entrega">Entrega</a><a href="#sac">SAC</a></div></nav></header>
 <main class="wrap">
@@ -410,4 +427,27 @@ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
 document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();renderProducts(document.getElementById('searchInput').value);document.getElementById('produtos').scrollIntoView()});
 document.getElementById('sacForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type="submit"]'),s=document.getElementById('sacStatus');b.disabled=true;b.textContent='ENVIANDO...';s.textContent='';try{const r=await fetch('/api/sac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f).entries()))});const d=await r.json();if(!r.ok)throw new Error(d.error||'Não foi possível enviar.');f.reset();s.textContent='Mensagem enviada com sucesso! Nossa equipe recebeu seu contato.';}catch(err){s.textContent=err.message||'Erro ao enviar. Tente novamente.';}finally{b.disabled=false;b.textContent='ENVIAR MENSAGEM';}});
 renderProducts();
-</script></body></html>
+</script>
+<div id="christmasIntro" role="dialog" aria-modal="true" aria-label="Promoções especiais de Natal">
+ <div class="christmas-card">
+  <button class="christmas-close" type="button" aria-label="Fechar anúncio de Natal" onclick="closeChristmasIntro()">×</button>
+  <div class="christmas-decor" aria-hidden="true">🎄 ✨ 🛴 ✨ 🎁</div>
+  <div class="christmas-brand">REI DOS PATINETES</div>
+  <h2>O NATAL CHEGOU!<span class="christmas-highlight">PROMOÇÕES ESPECIAIS!</span></h2>
+  <p>Seu presente de Natal pode estar aqui. Aproveite nossas ofertas especiais e escolha seu próximo patinete!</p>
+  <a class="christmas-cta" href="#produtos" onclick="closeChristmasIntro()">APROVEITE AGORA</a>
+  <span class="christmas-timer">Esta mensagem fecha automaticamente em 5 segundos</span>
+ </div>
+</div>
+<script>
+(function(){
+ const popup=document.getElementById('christmasIntro');
+ if(!popup)return;
+ window.closeChristmasIntro=function(){if(popup){popup.style.opacity='0';popup.style.transition='opacity .25s ease';setTimeout(()=>popup.remove(),260);}};
+ const timer=setTimeout(()=>window.closeChristmasIntro(),5000);
+ popup.querySelector('.christmas-close').addEventListener('click',()=>clearTimeout(timer));
+ popup.querySelector('.christmas-cta').addEventListener('click',()=>clearTimeout(timer));
+})();
+</script>
+
+</body></html>

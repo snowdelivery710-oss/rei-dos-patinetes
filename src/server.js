@@ -209,18 +209,45 @@ app.post("/api/orders", async (req, res) => {
     );
     const orderId = created.rows[0].id;
     const transactionId = `rei_patinetes_${orderId}`;
-    const gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${process.env.CASHINPAY_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        amount: total,
-        transaction_id: transactionId,
-        description: `Pedido Rei dos Patinetes #${orderId}`,
-        customer: { name, email, phone, ...(document ? { document } : {}) }
-      }),
-      signal: AbortSignal.timeout(30000)
-    });
-    const gateway = await gatewayResponse.json().catch(() => ({}));
+    const cashinHeaders = { Authorization: `Bearer ${process.env.CASHINPAY_API_KEY}`, "Content-Type": "application/json" };
+    const transactionBody = {
+      amount: total,
+      transaction_id: transactionId,
+      description: `Pedido Rei dos Patinetes #${orderId}`,
+      customer: { name, email, phone, ...(document ? { document } : {}) }
+    };
+    let gatewayResponse;
+    let gateway = {};
+    // A CashinPay recomenda retentativas com backoff para falhas transitórias.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        gatewayResponse = await fetch("https://api.cashinpaybr.com/api/v1/transactions", {
+          method: "POST",
+          headers: cashinHeaders,
+          body: JSON.stringify(transactionBody),
+          signal: AbortSignal.timeout(30000)
+        });
+        gateway = await gatewayResponse.json().catch(() => ({}));
+      } catch (requestError) {
+        if (attempt === 2) throw requestError;
+        await new Promise(resolve => setTimeout(resolve, 700 * (2 ** attempt)));
+        continue;
+      }
+      if (gatewayResponse.ok || ![429, 500, 502, 503, 504].includes(gatewayResponse.status)) break;
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 700 * (2 ** attempt)));
+    }
+    // Se a primeira tentativa tiver sido processada apesar de uma resposta perdida,
+    // recupera a cobrança pelo mesmo transaction_id em vez de criar outra.
+    if (gatewayResponse?.status === 409) {
+      const lookupResponse = await fetch(`https://api.cashinpaybr.com/api/v1/transactions/${encodeURIComponent(transactionId)}`, {
+        headers: { Authorization: cashinHeaders.Authorization },
+        signal: AbortSignal.timeout(15000)
+      });
+      if (lookupResponse.ok) {
+        gatewayResponse = lookupResponse;
+        gateway = await lookupResponse.json().catch(() => ({}));
+      }
+    }
     const pix = gateway?.data?.pix;
     if (!gatewayResponse.ok || !pix?.qrcode || !pix?.copy_paste) {
       await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);

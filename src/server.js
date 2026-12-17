@@ -24,7 +24,8 @@ const SHIPPING_PRODUCTS = {
   z20pro: { name: "POLARES Z20 Pro", width: 47, height: 54, length: 113, weight: 15, estimated: true, price: 299 },
   m2maxb: { name: "HONEYWHALE M2 MAX-B", width: 15.5, height: 55, length: 115.5, weight: 19, estimated: false, price: 699 },
   driftgt4400: { name: "FOSTON Drift GT4400", width: 54, height: 23, length: 68, weight: 15, estimated: false, price: 599 },
-  x4pro: { name: "FOSTON X4 Pro", width: 25, height: 60, length: 125, weight: 20, estimated: true, price: 599 }
+  x4pro: { name: "FOSTON X4 Pro", width: 25, height: 60, length: 125, weight: 20, estimated: true, price: 599 },
+  itemteste: { name: "ITEM DE TESTE — TEMPORÁRIO", width: 10, height: 10, length: 10, weight: 1, estimated: true, price: 1 }
 };
 
 app.get("/api/health", async (_req, res) => {

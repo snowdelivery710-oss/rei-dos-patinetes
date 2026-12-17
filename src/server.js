@@ -21,7 +21,12 @@ const SHIPPING_PRODUCTS = {
   m1lite: { name: "HONEYWHALE M1 Lite", width: 19, height: 41, length: 104.4, weight: 16.13, estimated: false, price: 299 },
   m2pro: { name: "HONEYWHALE M2 Pro", width: 53, height: 15.5, length: 110.5, weight: 15, estimated: false, price: 429 },
   s09pro: { name: "FOSTON S09 Pro", width: 50.5, height: 15, length: 108.5, weight: 15, estimated: false, price: 259 },
-  z20pro: { name: "POLARES Z20 Pro", width: 47, height: 54, length: 113, weight: 15, estimated: true, price: 299 },
+  z20pro: { name: "POLARES Z20 Premium", width: 47, height: 54, length: 113, weight: 15, estimated: true, price: 899.99 },
+  e2infantil: { name: "HONEYWHALE E2 Infantil", width: 35, height: 20, length: 85, weight: 7, estimated: true, price: 359.99 },
+  bw386: { name: "IMPORTWAY BW386 Infantil", width: 35, height: 20, length: 85, weight: 5, estimated: true, price: 487.99 },
+  scooter500120: { name: "Scooter Elétrica 500W – 120 kg", width: 50, height: 25, length: 110, weight: 15, estimated: true, price: 999.99 },
+  scooter1000w: { name: "Patinete Elétrico 1000W", width: 55, height: 30, length: 115, weight: 20, estimated: true, price: 999.99 },
+  driftbrabinha: { name: "Triciclo Drift 350W Brabinha", width: 60, height: 70, length: 110, weight: 25, estimated: true, price: 799.99 },
   m2maxb: { name: "HONEYWHALE M2 MAX-B", width: 15.5, height: 55, length: 115.5, weight: 19, estimated: false, price: 699 },
   driftgt4400: { name: "FOSTON Drift GT4400", width: 54, height: 23, length: 68, weight: 15, estimated: false, price: 599 },
   x4pro: { name: "FOSTON X4 Pro", width: 25, height: 60, length: 125, weight: 20, estimated: true, price: 599 },
@@ -111,11 +116,13 @@ app.post("/api/shipping/quote", async (req, res) => {
 
   try {
     const { address, distanceKm, price } = await calculateShipping(cep);
+    const subtotal = items.reduce((sum, item) => sum + SHIPPING_PRODUCTS[item.id].price * Number(item.quantity), 0);
+    const standardPrice = subtotal > 799.99 ? 0 : price;
     const quotes = [{
       method: "standard",
-      company: "Entrega padrão",
-      service: "Frete calculado pelo CEP",
-      price,
+      company: "SEDEX",
+      service: standardPrice === 0 ? "Frete grátis para pedidos acima de R$ 799,99" : "Frete calculado pelo CEP",
+      price: standardPrice,
       deliveryTime: null
     }];
     const motoboyAvailable = address?.uf === "SP";
@@ -187,7 +194,10 @@ app.post("/api/orders", async (req, res) => {
           price: Math.round((40 + calculated.distanceKm * 2) * 100) / 100
         };
       } else {
-        shipping = calculated;
+        shipping = {
+          ...calculated,
+          price: subtotal > 799.99 ? 0 : calculated.price
+        };
       }
     }
     const total = Math.round((subtotal + shipping.price) * 100) / 100;

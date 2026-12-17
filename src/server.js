@@ -111,7 +111,7 @@ app.post("/api/shipping/quote", async (req, res) => {
       const detail = payload?.errors ? Object.values(payload.errors).flat().join(" ") : "";
       const message = quoteResponse.status === 401
         ? "O token de produção da SuperFrete está inválido. Confira se foi gerado no painel de produção."
-        : (payload?.message || payload?.error || detail || "A SuperFrete não conseguiu calcular esse frete.");
+        : (detail || payload?.error || payload?.message || "A SuperFrete não conseguiu calcular esse frete.");
       return res.status(quoteResponse.status === 401 ? 502 : 422).json({ error: message });
     }
 

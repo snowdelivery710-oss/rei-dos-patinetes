@@ -161,7 +161,7 @@ footer{background:var(--ink);color:white;padding:38px 4%;margin-top:65px}footer 
 @media(max-width:620px){.christmas-page-decor:after{top:90px;font-size:13px;opacity:.45}.christmas-side{font-size:17px;width:22px;opacity:.45;top:135px}}
 @media(prefers-reduced-motion:no-preference){.christmas-page-decor:before{animation:christmasGlow 3s ease-in-out infinite alternate}}
 @keyframes christmasGlow{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
-</style></head><body><div class="topline">ATITUDE ELÉTRICA • ESCOLHA SEU PRÓXIMO CAMINHO • SAC PELO WHATSAPP</div>
+</style></head><body><div class="topline">SEDEX GRÁTIS EM PEDIDOS ACIMA DE R$ 799,99 • MOTOboy COM COBRANÇA NORMAL</div>
 <header><div class="wrap head"><a class="brand" href="#" aria-label="Rei dos Patinetes - início"><span class="brand-mark">R.</span><span class="brand-name">REI DOS PATINETES<small>ELÉTRICOS • URBANOS • LIVRES</small></span></a><form class="search" id="searchForm"><input id="searchInput" placeholder="Qual modelo você procura?" aria-label="Buscar modelo"></form><button class="cart" onclick="openCart()">SUA SACOLA · <span id="cartCount">0</span></button></div><nav><div class="wrap"><a href="#produtos">Explorar modelos</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">A marca</a><a href="#entrega">Entrega</a><a href="#sac">SAC</a></div></nav></header>
 <main class="wrap">
 <section class="hero"><div class="hero-panel"><div class="hero-copy"><div class="eyebrow">A cidade é sua. Vá além.</div><h1>MUDE O <em>SEU RITMO.</em></h1><p>Mais liberdade em cada trajeto. Descubra patinetes elétricos para transformar o jeito de viver a cidade.</p><div class="hero-actions"><a class="primary" href="#produtos">Escolher meu patinete ↗</a><a class="secondary-link" href="#como-comprar">Como funciona</a></div><div class="hero-proof"><span>Modelos selecionados</span><span>Atendimento direto</span><span>Entrega rastreável</span></div></div><div class="hero-art"><img src="https://http2.mlstatic.com/D_Q_NP_947528-MLA92354055862_092025-O.webp" alt="Patinete elétrico em destaque"><div class="hero-stamp">VIVA<br>EM<br>MOVIMENTO<br><span>REI DOS PATINETES</span></div></div></div></section>
@@ -212,7 +212,7 @@ const products = [
    {src:'https://down-br.img.susercontent.com/file/br-11134207-81z1k-mi4ito7t260z3f',caption:'Imagem de apresentação do S09 Pro'}
   ]
  },
- {id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete urbano',kind:'scooter',
+ {id:'z20pro',name:'POLARES Z20 Premium',price:89999,category:'Patinete urbano',kind:'scooter',
   image:'https://baixoubonito.com.br/cdn/2026-03/TUxCNTE3NTcyMDk%3D.webp',
   desc:'Modelo dobrável com rodas sólidas, painel digital e conexão Bluetooth.',
   fullDesc:'O POLARES Z20 Pro foi anunciado com motor de até 500 W, modos de condução, rodas sólidas de 8,5 polegadas e freio duplo. Conta ainda com painel digital, Bluetooth e guidão ajustável. A autonomia divulgada é de até 30 km, variando conforme as condições de uso.',
@@ -260,6 +260,62 @@ const products = [
    {src:'https://cdn.awsli.com.br/2416/2416377/produto/272120435/foston-x4-2-qqrn1ggq9t.png',caption:'Detalhe do amortecedor e roda dianteira'}
   ]
  }
+,
+ {id:'e2infantil',name:'HONEYWHALE E2 Infantil',price:35999,category:'Patinete infantil',kind:'scooter',
+  image:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_641793-MLA91083284817_082025-F-1024x1024.webp',
+  desc:'Patinete infantil dobrável com Bluetooth, painel LCD e sistema de freio duplo.',
+  fullDesc:'O Honeywhale E2 é um patinete infantil dobrável com dois modos de condução, alto-falante Bluetooth, painel LCD e iluminação LED. Indicado pelo fabricante para crianças a partir de 7 anos, respeitando os limites de altura e carga.',
+  quickSpecs:[['Motor','110 W / 138 W'],['Velocidade','Até 15 km/h'],['Autonomia','Até 8 km']],
+  highlights:['Dobrável','Bluetooth integrado','Painel LCD','Freio de mão e de pé'],
+  specs:[['Motor','110 W nominal / 138 W máximo'],['Velocidade máxima','Até 15 km/h'],['Autonomia anunciada','Até 8 km'],['Bateria','24 V / 2,5 Ah'],['Carga máxima','65 kg'],['Pneus','Maciços de 6,3 polegadas'],['Freios','Freio de mão e freio traseiro de pé'],['Recursos','Bluetooth, painel LCD e LEDs'],['Indicação do fabricante','A partir de 7 anos']],
+  gallery:[
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_641793-MLA91083284817_082025-F-1024x1024.webp',caption:'Honeywhale E2 – dois modos de condução'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_666726-MLA91082701103_082025-F-1024x1024.webp',caption:'Motor, velocidade e autonomia anunciados'},
+   {src:'https://www.honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_899066-MLA91082721333_082025-F-1024x1024.webp',caption:'Sistema de freio duplo e LEDs'}
+  ]
+ },
+ {id:'bw386',name:'IMPORTWAY BW386 Infantil',price:48799,category:'Patinete infantil',kind:'scooter',
+  image:'https://m.magazineluiza.com.br/a-static/420x420/patinete-eletrico-infantil-led-3-rodas-130w-ate-59kg-preto-importway/mg777/bybw386/7b2a806bdb61e4181f4daf03aabbe0a4.jpeg',
+  desc:'Patinete infantil elétrico de três rodas, com motor de 130 W e LEDs.',
+  fullDesc:'Patinete elétrico infantil Importway BW386, com três rodas e iluminação LED. A ficha disponível confirma motor de 130 W e capacidade anunciada de até 59 kg. Consulte a disponibilidade de cores e a configuração do lote.',
+  quickSpecs:[['Motor','130 W'],['Rodas','3 rodas'],['Carga máxima','Até 59 kg']],
+  highlights:['Três rodas','Iluminação LED','Modelo infantil','Estrutura dobrável anunciada'],
+  specs:[['Marca','Importway'],['Modelo','BW386'],['Motor','130 W'],['Rodas','3 rodas'],['Carga máxima anunciada','Até 59 kg'],['Iluminação','LED']],
+  note:'Outros dados técnicos, como bateria, velocidade, autonomia e tempo de recarga, não foram confirmados na ficha consultada e por isso não são anunciados aqui.',
+  gallery:[{src:'https://m.magazineluiza.com.br/a-static/420x420/patinete-eletrico-infantil-led-3-rodas-130w-ate-59kg-preto-importway/mg777/bybw386/7b2a806bdb61e4181f4daf03aabbe0a4.jpeg',caption:'Importway BW386 – vista do produto'}]
+ },
+ {id:'scooter500120',name:'Scooter Elétrica 500W – 120 kg',price:99999,category:'Patinete urbano',kind:'scooter',
+  image:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',
+  desc:'Scooter elétrica anunciada com motor de 500 W e capacidade de até 120 kg.',
+  fullDesc:'Modelo anunciado como scooter elétrica de 500 W, com capacidade máxima informada de até 120 kg. A página de origem não pôde ser consultada para validar os demais dados; por isso, a loja apresenta somente as informações confirmadas no título do anúncio.',
+  quickSpecs:[['Motor','500 W'],['Carga máxima','Até 120 kg'],['Modelo','Scooter elétrica']],
+  highlights:['Motor anunciado de 500 W','Capacidade anunciada de 120 kg'],
+  specs:[['Motor anunciado','500 W'],['Capacidade máxima anunciada','Até 120 kg']],
+  note:'Foto e ficha técnica complementar aguardam confirmação do fornecedor.',
+  gallery:[{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',caption:'Imagem do produto aguardando confirmação do fornecedor'}]
+ },
+ {id:'scooter1000w',name:'Patinete Elétrico 1000W',price:99999,category:'Patinete urbano',kind:'scooter',
+  image:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',
+  desc:'Patinete elétrico anunciado com motor de 1000 W.',
+  fullDesc:'Produto recebido por link de anúncio da Shopee. A página não forneceu conteúdo verificável suficiente para confirmar bateria, autonomia, velocidade, capacidade de carga ou freios. O anúncio da loja será mantido apenas com a potência indicada até a confirmação do fornecedor.',
+  quickSpecs:[['Motor','1000 W'],['Tipo','Patinete elétrico'],['Ficha','Em confirmação']],
+  highlights:['Motor anunciado de 1000 W'],
+  specs:[['Motor anunciado','1000 W']],
+  note:'Fotos originais e especificações complementares aguardam confirmação do vendedor. Nenhum vídeo ou manual será exibido até termos arquivos que possam ser hospedados na própria loja.',
+  gallery:[{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23171916%22%3EFOTO EM%3C/text%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2230%22 font-weight=%22bold%22 fill=%22%23ff542d%22%3EATUALIZA%C3%87%C3%83O%3C/text%3E%3C/svg%3E',caption:'Imagem aguardando arquivo original do fornecedor'}]
+ },
+ {id:'driftbrabinha',name:'Triciclo Drift 350W Brabinha',price:79999,category:'Triciclo elétrico drift',kind:'trike',
+  image:'https://www.mfeletricos.com/media/e4952f70-f455-4312-83be-fb583b03d634?size=medium',
+  desc:'Triciclo drift com motor 350 W, Bluetooth, três velocidades e amortecedor.',
+  fullDesc:'O Triciclo Drift Brabinha combina motor de 350 W, três níveis de velocidade, Bluetooth e iluminação LED. Conta com manobras em 360°, amortecedor no banco e quadro ajustável. A autonomia anunciada pelo fabricante é de até 10 km.',
+  quickSpecs:[['Motor','350 W'],['Velocidade','Até 32 km/h'],['Autonomia','Até 10 km']],
+  highlights:['Três velocidades','Bluetooth','LEDs coloridos','Amortecedor no banco','Quadro ajustável'],
+  specs:[['Motor','350 W'],['Velocidade máxima anunciada','Até 32 km/h'],['Autonomia anunciada','Até 10 km'],['Bateria','Lítio 36 V'],['Carga máxima','100 kg'],['Recarga aproximada','3 horas'],['Recursos','Bluetooth, LEDs e manobras em 360°'],['Estrutura','Quadro ajustável com amortecedor no banco'],['Dimensões','95 a 110 cm de comprimento × 54 cm de largura × 67 cm de altura']],
+  gallery:[
+   {src:'https://www.mfeletricos.com/media/e4952f70-f455-4312-83be-fb583b03d634?size=medium',caption:'Triciclo Drift Brabinha com amortecedor'},
+   {src:'https://www.mfeletricos.com/media/69fee9ea-7edb-4287-9804-3fe6bebbf85a?size=medium',caption:'Painel e comando do triciclo'}
+  ]
+ },
  ,{id:'itemteste',name:'ITEM DE TESTE — TEMPORÁRIO',price:1000,category:'Produto de teste',kind:'scooter',
   image:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23e9e6de%22/%3E%3Ctext x=%22300%22 y=%22190%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%23171916%22%3EITEM DE TESTE%3C/text%3E%3Ctext x=%22300%22 y=%22240%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2222%22 fill=%22%23ff542d%22%3ER%24 10,00%3C/text%3E%3C/svg%3E',
   desc:'Item temporário para testar o checkout Pix. Não é um patinete.',

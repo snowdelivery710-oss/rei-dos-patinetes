@@ -304,6 +304,10 @@ app.post("/api/orders", async (req, res) => {
         httpStatus: gatewayResponse.status,
         error: gatewayError,
         errorCode: gateway?.error?.code || gateway?.code || null,
+        errorDetail: gateway?.error && typeof gateway.error === "object"
+          ? JSON.stringify(gateway.error).slice(0, 1200)
+          : null,
+        responseMessage: typeof gateway?.message === "string" ? gateway.message.slice(0, 500) : null,
         responseKeys: Object.keys(gateway || {})
       }));
       return res.status(502).json({ error: gatewayError || "Não foi possível gerar o Pix. Tente novamente." });

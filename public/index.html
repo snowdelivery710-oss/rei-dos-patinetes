@@ -266,7 +266,7 @@ async function calculateShipping(){
  const options=document.getElementById('shippingOptions');
  const motoboy=document.getElementById('motoboyOption');
  if(!input||!status||!options)return;
- const cep=input.value.replace(/\\D/g,'');
+ const cep=input.value.replace(/\D/g,'');
  shippingCep=input.value;
  if(cep.length!==8){status.textContent='Digite um CEP válido com 8 números.';options.innerHTML='';motoboy.innerHTML='';return;}
  if(!cart.length){status.textContent='Adicione um produto ao carrinho para calcular o frete.';return;}
@@ -280,7 +280,7 @@ async function calculateShipping(){
   if(!response.ok)throw new Error(data.error||'Não foi possível calcular o frete.');
   if(Array.isArray(data.quotes)&&data.quotes.length){
    options.innerHTML=data.quotes.map(q=>'<div class="shipping-option"><div><strong>'+escapeShippingText(q.company)+' · '+escapeShippingText(q.service)+'</strong><small>'+(q.deliveryTime?escapeShippingText(q.deliveryTime)+' dia(s) úteis':'Prazo não informado')+'</small></div><b>'+money(Math.round(Number(q.price)*100))+'</b></div>').join('');
-   status.textContent='Opções de frete encontradas para o CEP '+cep.replace(/^(\\d{5})(\\d{3})$/,'$1-$2')+'.'+(data.estimatedPackaging?' Atenção: a embalagem de um dos modelos usa medidas estimadas. Confirme antes do envio.':'');
+   status.textContent='Opções de frete encontradas para o CEP '+cep.replace(/^(\d{5})(\d{3})$/,'$1-$2')+'.'+(data.estimatedPackaging?' Atenção: a embalagem de um dos modelos usa medidas estimadas. Confirme antes do envio.':'');
   }else{
    status.textContent='Não encontramos opções de Correios ou Jadlog para esse CEP e carrinho. Confira se essas transportadoras estão habilitadas na sua conta Melhor Envio.';
   }

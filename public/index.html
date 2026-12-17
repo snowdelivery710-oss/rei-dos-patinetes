@@ -3,127 +3,279 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rei dos Patinetes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Rei dos Patinetes | Mobilidade elétrica</title>
 <style>
+:root{--navy:#101827;--blue:#2457d6;--cyan:#39c6d8;--ink:#172033;--muted:#687386;--line:#e8edf4;--bg:#f6f8fb;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#182235}
-header{background:#101d35;color:white;text-align:center;padding:28px 15px}
-header h1{margin:0;font-size:30px}
-header p{color:#dce5f5}
-nav{background:#20385d;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
-main{max-width:1100px;margin:25px auto;padding:0 15px}
-h2{text-align:center;color:#14294a}
-.intro{text-align:center;color:#596579}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:25px}
-.card{background:white;border-radius:14px;padding:18px;box-shadow:0 4px 15px #0001}
-.card h3{color:#18345d}
-.photo{height:150px;background:#e8edf5;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;color:#52647d}
-.card p{line-height:1.5;color:#48566b}
-.spec{font-size:14px;background:#f2f5fa;padding:10px;border-radius:8px}
-.btn{display:block;background:#173d70;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;margin-top:12px;font-weight:bold}
-.btn:hover{background:#245997}
-.video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px}
-.review{background:#f2f5fa;padding:12px;border-radius:8px;font-size:14px}
-footer{background:#101d35;color:white;text-align:center;padding:25px;margin-top:40px}
-.small{font-size:12px;color:#69778b}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+button,input{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,calc(100% - 30px));margin:auto}
+.topline{background:#0b1220;color:#d9e2f0;text-align:center;padding:9px;font-size:12px}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20}
+.head{min-height:75px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:bold;font-size:19px;flex:1}
+.logo{background:linear-gradient(135deg,var(--cyan),var(--blue));padding:12px;border-radius:12px;margin-right:8px}
+.search{flex:1}
+.search input{width:100%;padding:13px;border:1px solid #34445e;background:#1a2940;color:white;border-radius:10px}
+.cart-pill{background:#263956;color:white;border:0;padding:12px;border-radius:10px}
+nav{background:#17243a;color:#dce5f5;padding:13px}
+nav .wrap{display:flex;gap:25px;font-size:13px}
+.hero{padding:30px 0}
+.hero-panel{border-radius:25px;background:radial-gradient(circle at 85% 20%,#3d7ee8,#14243d 60%,#101827);color:white;padding:45px;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:330px}
+.eyebrow{color:#8de4ec;font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(35px,5vw,56px);line-height:1.05;margin:15px 0}
+.hero p{color:#d0dced;line-height:1.7}
+.primary{display:inline-block;background:linear-gradient(110deg,#3c75f0,#2457d6);color:white;padding:14px 20px;border-radius:10px;font-weight:bold;border:0}
+.hero-art{text-align:center;font-size:160px;filter:drop-shadow(0 20px 15px #0006)}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 38px}
+.benefit{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px}
+h2{font-size:28px}
+.section-head{margin:35px 0 18px}
+.section-head p{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{border:1px solid #dce3ed;background:white;border-radius:25px;padding:9px 15px;font-size:12px}
+.filter.active{background:var(--navy);color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.product-media{height:180px;background:linear-gradient(145deg,#eef3f9,#e4ebf4);display:grid;place-items:center;font-size:75px;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:#e5f8f8;color:#087e89;padding:6px;border-radius:6px;font-size:10px}
+.photo-note{position:absolute;bottom:8px;background:#ffffffdd;padding:5px;border-radius:6px;font-size:10px;color:#566276}
+.product-info{padding:15px}
+.category{font-size:10px;color:#8792a4;font-weight:bold}
+.product h3{font-size:16px}
+.rating{color:#d99a20;font-size:12px}
+.product-desc{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px}
+.price{font-size:21px;font-weight:bold;margin:13px 0}
+.product-actions{display:flex;gap:7px}
+.product-actions button{flex:1;padding:10px 5px;border-radius:8px;font-size:11px;font-weight:bold}
+.details{background:white;border:1px solid #dfe5ee}
+.buy{background:var(--blue);border:1px solid var(--blue);color:white}
 </style>
 </head>
 <body>
-
+<div class="topline">REI DOS PATINETES · MOBILIDADE ELÉTRICA</div>
 <header>
-<h1>🛴 REI DOS PATINETES</h1>
-<p>Encontre seu próximo patinete elétrico!</p>
+<div class="wrap head">
+<a class="brand" href="#"><span class="logo">🛴</span>REI DOS PATINETES</a>
+<form class="search" id="searchForm">
+<input id="searchInput" placeholder="O que você está procurando?">
+</form>
+<button class="cart-pill" onclick="openCart()">🛒 Carrinho <span id="cartCount">0</span></button>
+</div>
+<nav><div class="wrap">
+<a href="#produtos">Todos os produtos</a>
+<a href="#produtos">Patinetes adultos</a>
+<a href="#produtos">Patinetes infantis</a>
+<a href="#avaliacoes">Avaliações</a>
+<a href="#sobre">Sobre a loja</a>
+</div></nav>
 </header>
-
-<nav>
-<a href="#produtos">Produtos</a>
-<a href="#sobre">Sobre nós</a>
-<a href="#contato">Contato</a>
-</nav>
-
-<main>
+<main class="wrap">
+<section class="hero">
+<div class="hero-panel">
+<div>
+<div class="eyebrow">SUA PRÓXIMA AVENTURA COMEÇA AQUI</div>
+<h1>Vá mais longe.<br>Vá de patinete.</h1>
+<p>Conheça nossa seleção de patinetes elétricos para adultos e crianças. Escolha seu modelo e compre diretamente conosco.</p>
+<a class="primary" href="#produtos">EXPLORAR PRODUTOS →</a>
+</div>
+<div class="hero-art">🛴</div>
+</div>
+</section>
+<section class="benefits">
+<div class="benefit">🔒 <b>Compra segura</b><br>Atendimento direto</div>
+<div class="benefit">💬 <b>Atendimento próximo</b><br>Tire suas dúvidas</div>
+<div class="benefit">🚚 <b>Entrega combinada</b><br>Consulte sua região</div>
+<div class="benefit">⚡ <b>Mobilidade elétrica</b><br>Adultos e crianças</div>
+</section>
 <section id="produtos">
-<h2>Nossos Produtos</h2>
-<p class="intro">Confira os modelos disponíveis e conheça suas características.</p>
-
-<div class="grid">
-
-<div class="card">
-<div class="photo">HONEYWHALE E2<br>Foto real na página do fabricante</div>
-<h3>HONEYWHALE E2</h3>
-<p>Patinete elétrico infantil com Bluetooth e iluminação LED.</p>
-<div class="spec">
-Motor: até 138 W<br>
-Velocidade: até 15 km/h<br>
-Autonomia anunciada: até 8 km<br>
-Carga máxima: 65 kg
+<div class="section-head"><h2>Produtos em destaque</h2><p>Escolha seu próximo patinete.</p></div>
+<div class="filters">
+<button class="filter active" data-filter="todos">Todos</button>
+<button class="filter" data-filter="infantil">Infantis</button>
+<button class="filter" data-filter="adulto">Adultos</button>
 </div>
-<a class="btn" href="https://www.honeywhale.com.br/produto/e2-patinete-eletrico-infantil-dobravel/" target="_blank">Ver fotos e detalhes</a>
-<a class="btn" href="https://www.youtube.com/watch?v=xkKfOQOXMig" target="_blank">Assistir vídeo</a>
-<p class="small">Avaliações disponíveis na página do fabricante.</p>
-</div>
-
-<div class="card">
-<div class="photo">RUSH KS203<br>Foto real no anúncio</div>
-<h3>RUSH KS203</h3>
-<p>Modelo infantil com motor elétrico e iluminação LED.</p>
-<div class="spec">
-Motor: 200 W<br>
-Velocidade anunciada: até 12 km/h<br>
-Autonomia anunciada: até 12 km<br>
-Carga máxima: 60 kg
-</div>
-<a class="btn" href="https://www.mercadolivre.com.br/patinete-eletrico-rush-ks-203-azul-para-meninos-e-meninas-motor-de-200w-velocidade-maxima-de-12-kmh-bateria-de-25-ah/p/MLB79368468" target="_blank">Ver fotos e detalhes</a>
-<p class="small">Consulte fotos, vídeos e avaliações no anúncio.</p>
-</div>
-
-<div class="card">
-<div class="photo">RMIRA PL05<br>Foto real no anúncio</div>
-<h3>RMIRA PL05</h3>
-<p>Patinete infantil com guidão ajustável e luzes LED.</p>
-<div class="spec">
-Motor: 60 W<br>
-Velocidade anunciada: até 8 km/h<br>
-Autonomia anunciada: 8 a 10 km<br>
-Carga máxima: 60 kg
-</div>
-<a class="btn" href="https://www.mercadolivre.com.br/patinete-eletrico-infantil-rmira-pl05-com-luzes-led-e-guidao-ajustavel-para-criancas/p/MLB72899799" target="_blank">Ver fotos e detalhes</a>
-<p class="small">Consulte fotos, vídeos e avaliações no anúncio.</p>
-</div>
-
-<div class="card">
-<div class="photo">ZAAMEE 500W<br>Foto real no anúncio</div>
-<h3>ZAAMEE 500W</h3>
-<p>Modelo elétrico com três níveis de velocidade.</p>
-<div class="spec">
-Motor anunciado: 500 W<br>
-Velocidades anunciadas: 8, 15 e 20 km/h<br>
-Freios eletrônicos e freio de pé
-</div>
-<a class="btn" href="https://www.mercadolivre.com.br/patinete-eletrico-de-500w-com-3-velocidades-dobravel-em-3s-patinete-zaamee-com-freios-eletronicos-e-freio-a-pedal-velocidade-maxima-de-20-kmh-ipx4-e-leds-coloridos-para-criancas-e-adultos/p/MLB78859830" target="_blank">Ver fotos e detalhes</a>
-<p class="small">Consulte fotos, vídeos e avaliações no anúncio.</p>
-</div>
-
-</div>
+<div class="products" id="productGrid"></div>
 </section>
-
 <section id="sobre">
-<h2>Sobre a Rei dos Patinetes</h2>
-<p class="intro">Nossa loja reúne opções de patinetes elétricos adultos e infantis. Consulte disponibilidade, condições e entrega antes de comprar.</p>
+<div class="section-head"><h2>Rei dos Patinetes</h2></div>
+<p>Uma loja independente para você comprar diretamente conosco. Consulte disponibilidade, preço e entrega.</p>
 </section>
-
-<section id="contato">
-<h2>Atendimento</h2>
-<p class="intro">Entre em contato para consultar disponibilidade e condições de entrega.</p>
+<section id="avaliacoes">
+<div class="section-head"><h2>Opiniões de clientes</h2></div>
+<p>Avaliações reais de clientes serão publicadas aqui após confirmação das compras.</p>
 </section>
 </main>
-
-<footer>
-<strong>REI DOS PATINETES</strong>
-<p>Seu próximo passeio começa aqui! 🛴</p>
+<footer style="background:#0b1220;color:white;text-align:center;padding:35px">
+<b>REI DOS PATINETES</b><p>Seu próximo passeio começa aqui! 🛴</p>
 </footer>
+<div id="modalOverlay" style="display:none;position:fixed;inset:0;background:#07101dcc;z-index:50;align-items:center;justify-content:center;padding:15px">
+<div id="modalContent" style="background:white;border-radius:16px;padding:25px;max-width:550px;width:100%;max-height:90vh;overflow:auto"></div>
+</div>
 
+<script>
+const products=[
+{id:'e2',name:'HONEYWHALE E2',type:'infantil',category:'Patinete infantil',desc:'Modelo infantil. Consulte ficha técnica e disponibilidade.',emoji:'🛴'},
+{id:'ks203',name:'RUSH KS203',type:'infantil',category:'Patinete infantil',desc:'Modelo infantil. Consulte ficha técnica e disponibilidade.',emoji:'🛴'},
+{id:'pl05',name:'RMIRA PL05',type:'infantil',category:'Patinete infantil',desc:'Modelo infantil. Consulte ficha técnica e disponibilidade.',emoji:'🛴'},
+{id:'zaamee500',name:'ZAAMEE 500W',type:'adulto',category:'Patinete elétrico',desc:'Modelo elétrico. Consulte ficha técnica e disponibilidade.',emoji:'🛴'}
+];
+
+let cart=[];
+
+function renderProducts(filter='todos',term=''){
+const grid=document.getElementById('productGrid');
+grid.innerHTML='';
+const list=products.filter(p=>
+(filter==='todos'||p.type===filter)&&
+p.name.toLowerCase().includes(term.toLowerCase())
+);
+
+if(!list.length){
+grid.innerHTML='<p>Nenhum produto encontrado.</p>';
+return;
+}
+
+list.forEach(p=>{
+const el=document.createElement('article');
+el.className='product';
+el.innerHTML=`
+<div class="product-media">
+<span class="tag">${p.type==='infantil'?'INFANTIL':'ELÉTRICO'}</span>
+<span>${p.emoji}</span>
+<span class="photo-note">Foto do produto será adicionada</span>
+</div>
+<div class="product-info">
+<div class="category">${p.category}</div>
+<h3>${p.name}</h3>
+<div class="rating">☆☆☆☆☆ <span>Sem avaliações ainda</span></div>
+<p class="product-desc">${p.desc}</p>
+<div class="price">Consulte o preço</div>
+<div class="product-actions">
+<button class="details" onclick="details('${p.id}')">DETALHES</button>
+<button class="buy" onclick="addCart('${p.id}')">COMPRAR</button>
+</div>
+</div>`;
+grid.appendChild(el);
+});
+}
+
+function details(id){
+const p=products.find(x=>x.id===id);
+showModal(`
+<button onclick="closeModal()" style="float:right">✕ Fechar</button>
+<h2>${p.name}</h2>
+<div style="font-size:85px;text-align:center;background:#edf2f8;padding:25px;border-radius:12px">🛴</div>
+<p>${p.desc}</p>
+<p><b>Preço:</b> Consulte a loja</p>
+<p><b>Disponibilidade:</b> Consulte nossa equipe.</p>
+<p>Fotos e vídeos serão adicionados após confirmação das mídias oficiais.</p>
+<p>Avaliações reais serão exibidas após compras confirmadas.</p>
+<button class="primary" onclick="addCart('${p.id}');closeModal()">ADICIONAR AO CARRINHO</button>
+`);
+}
+
+function addCart(id){
+const p=products.find(x=>x.id===id);
+const found=cart.find(x=>x.id===id);
+if(found)found.qty++;
+else cart.push({id,qty:1});
+updateCart();
+showModal(`
+<button onclick="closeModal()" style="float:right">✕ Fechar</button>
+<h2>Produto adicionado!</h2>
+<p>${p.name} foi adicionado ao carrinho.</p>
+<button class="primary" onclick="openCart()">VER CARRINHO</button>
+`);
+}
+
+function updateCart(){
+document.getElementById('cartCount').textContent=
+cart.reduce((s,x)=>s+x.qty,0);
+}
+
+function openCart(){
+let rows=cart.map(x=>{
+const p=products.find(y=>y.id===x.id);
+return `
+<div style="display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:12px 0">
+<b>${p.name}</b>
+<span>
+<button onclick="changeQty('${p.id}',-1)">−</button>
+${x.qty}
+<button onclick="changeQty('${p.id}',1)">+</button>
+</span>
+</div>`;
+}).join('');
+
+showModal(`
+<button onclick="closeModal()" style="float:right">✕ Fechar</button>
+<h2>Seu carrinho</h2>
+${rows||'<p>Seu carrinho está vazio.</p>'}
+<p style="background:#fff5dc;padding:12px;border-radius:8px">
+Esta versão ainda não registra pedidos nem recebe pagamentos. O checkout e o Pix serão ativados na integração do sistema.
+</p>
+<button class="primary" onclick="checkoutInfo()" ${cart.length?'':'disabled'}>CONTINUAR</button>
+`);
+}
+
+function changeQty(id,n){
+const x=cart.find(y=>y.id===id);
+if(!x)return;
+x.qty+=n;
+if(x.qty<=0)cart=cart.filter(y=>y.id!==id);
+updateCart();
+openCart();
+}
+
+function checkoutInfo(){
+showModal(`
+<button onclick="closeModal()" style="float:right">✕ Fechar</button>
+<h2>Finalizar pedido</h2>
+<p>O sistema de pedidos será ativado na próxima etapa.</p>
+<label>Nome completo</label>
+<input placeholder="Seu nome" style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<label>Telefone</label>
+<input placeholder="Seu telefone" style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<label>CEP</label>
+<input placeholder="Seu CEP" style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<p>Pagamento Pix ainda não está ativo.</p>
+`);
+}
+
+function showModal(content){
+const overlay=document.getElementById('modalOverlay');
+document.getElementById('modalContent').innerHTML=content;
+overlay.style.display='flex';
+}
+
+function closeModal(){
+document.getElementById('modalOverlay').style.display='none';
+}
+
+document.querySelectorAll('.filter').forEach(button=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+renderProducts(button.dataset.filter);
+});
+});
+
+document.getElementById('searchForm').addEventListener('submit',e=>{
+e.preventDefault();
+renderProducts('todos',document.getElementById('searchInput').value);
+document.getElementById('produtos').scrollIntoView();
+});
+
+renderProducts();
+</script>
+</body>
+</html>
+renderProducts();
+</script>
 </body>
 </html>

@@ -134,12 +134,12 @@ app.post("/api/orders", async (req, res) => {
   if (!pool) return res.status(503).json({ error: "Banco de dados ainda não configurado." });
   if (!process.env.CASHINPAY_API_KEY) return res.status(503).json({ error: "Pagamento Pix ainda não configurado pela loja." });
   const { customer = {}, cep: rawCep, items } = req.body || {};
-  const cep = String(rawCep || "").replace(/\\D/g, "");
+  const cep = String(rawCep || "").replace(/\D/g, "");
   const name = String(customer.name || "").trim();
   const email = String(customer.email || "").trim();
-  const phone = String(customer.phone || "").replace(/\\D/g, "");
-  const document = String(customer.document || "").replace(/\\D/g, "");
-  if (name.length < 3 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || phone.length < 10 || !/^\\d{8}$/.test(cep)) {
+  const phone = String(customer.phone || "").replace(/\D/g, "");
+  const document = String(customer.document || "").replace(/\D/g, "");
+  if (name.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length < 10 || !/^\d{8}$/.test(cep)) {
     return res.status(400).json({ error: "Confira nome, e-mail, telefone e CEP." });
   }
   if (document && document.length !== 11) return res.status(400).json({ error: "CPF inválido. Informe 11 números ou deixe em branco." });

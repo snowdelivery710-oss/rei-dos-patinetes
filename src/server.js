@@ -57,23 +57,55 @@ async function lookupCep(cep) {
 }
 
 async function geocodeRegion(address) {
+  const city = String(address.localidade || "").trim();
+  const state = String(address.uf || "").trim();
+  if (!city || !state) throw new Error("O CEP não retornou cidade e estado.");
+
+  // Tenta primeiro o Nominatim; se estiver indisponível ou não localizar,
+  // usa o serviço de geocodificação do Open-Meteo como alternativa.
   const candidates = [
-    [address.logradouro, address.bairro, address.localidade, address.uf, "Brasil"].filter(Boolean).join(", "),
-    [address.bairro, address.localidade, address.uf, "Brasil"].filter(Boolean).join(", "),
-    [address.localidade, address.uf, "Brasil"].filter(Boolean).join(", ")
+    [address.logradouro, address.bairro, city, state, "Brasil"].filter(Boolean).join(", "),
+    [address.bairro, city, state, "Brasil"].filter(Boolean).join(", "),
+    [city, state, "Brasil"].join(", ")
   ];
   for (const query of [...new Set(candidates)]) {
-    const url = new URL("https://nominatim.openstreetmap.org/search");
-    url.search = new URLSearchParams({ q: query, format: "jsonv2", limit: "1" }).toString();
-    const response = await fetch(url, {
-      headers: { "User-Agent": "ReiDosPatinetes/1.0 (snowdelivery710@gmail.com)", "Accept": "application/json" }
-    });
-    if (!response.ok) continue;
-    const results = await response.json();
-    if (Array.isArray(results) && results.length) {
-      return { lat: Number(results[0].lat), lon: Number(results[0].lon) };
+    try {
+      const url = new URL("https://nominatim.openstreetmap.org/search");
+      url.search = new URLSearchParams({ q: query, format: "jsonv2", limit: "1" }).toString();
+      const response = await fetch(url, {
+        headers: { "User-Agent": "ReiDosPatinetes/1.0", "Accept": "application/json" },
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) continue;
+      const results = await response.json();
+      if (Array.isArray(results) && results.length) {
+        const lat = Number(results[0].lat);
+        const lon = Number(results[0].lon);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) return { lat, lon };
+      }
+    } catch (_) {
+      // Continua para o próximo serviço de localização.
     }
   }
+
+  try {
+    const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    url.search = new URLSearchParams({ name: city, count: "10", language: "pt", format: "json" }).toString();
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (response.ok) {
+      const data = await response.json();
+      const match = (data.results || []).find(item =>
+        String(item.country_code || "").toUpperCase() === "BR" &&
+        String(item.admin1 || "").toUpperCase() === state
+      );
+      if (match && Number.isFinite(Number(match.latitude)) && Number.isFinite(Number(match.longitude))) {
+        return { lat: Number(match.latitude), lon: Number(match.longitude) };
+      }
+    }
+  } catch (_) {
+    // A mensagem final abaixo será exibida se os dois serviços falharem.
+  }
+
   throw new Error("Não conseguimos localizar a cidade desse CEP para estimar a entrega.");
 }
 

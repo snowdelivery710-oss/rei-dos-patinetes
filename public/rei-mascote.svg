@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+<defs>
+ <linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff6565"/><stop offset="1" stop-color="#9d1427"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a1"/><stop offset="1" stop-color="#c88b18"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#65eaff"/><stop offset="1" stop-color="#0879b7"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="330" cy="395" rx="240" ry="19" fill="#00bfff" opacity=".17"/>
+<!-- scooter -->
+<g fill="none" stroke="url(#blue)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+ <path d="M112 350h348l-43-139h40l67 139"/><circle cx="160" cy="350" r="37"/><circle cx="492" cy="350" r="37"/>
+ <path d="M415 211l-36-27h-28"/>
+</g>
+<!-- Santa body -->
+<path d="M190 250q22-61 95-72 83-7 122 66l33 105q-94 51-225 4l-25-103z" fill="url(#red)" stroke="#ffb0b2" stroke-width="7"/>
+<path d="M205 258q-35 28-52 72l35 18q40-29 57-66" fill="url(#red)" stroke="#f7f7f7" stroke-width="20" stroke-linecap="round"/>
+<path d="M377 246q46 9 77 46l-23 25q-43-13-75-42" fill="url(#red)" stroke="#f7f7f7" stroke-width="20" stroke-linecap="round"/>
+<!-- head -->
+<ellipse cx="306" cy="151" rx="80" ry="86" fill="#e9b894"/>
+<path d="M230 139q8-91 92-94 65 5 72 83-74-36-164 11" fill="#f8f8f8"/>
+<path d="M239 163q7 103 69 113 68-8 72-113-65 41-141 0" fill="#fff" stroke="#dceaf0" stroke-width="5"/>
+<path d="M250 150q23-23 47 0m20 0q25-23 49 0" stroke="#151d29" stroke-width="13" stroke-linecap="round"/>
+<path d="M287 184q18 13 37 0" fill="none" stroke="#9f4c43" stroke-width="6" stroke-linecap="round"/>
+<!-- crown -->
+<path d="M237 75l-12-48 44 24 37-40 37 40 44-24-13 48z" fill="url(#gold)" stroke="#fff0a1" stroke-width="7" stroke-linejoin="round"/>
+<path d="M241 78q67 25 140 0" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+<circle cx="306" cy="13" r="7" fill="#fff4b2"/>
+<!-- beard -->
+<path d="M251 196q-6 49 54 71 61-17 64-71-28 23-59 5-29 19-59-5" fill="#fff" stroke="#dceaf0" stroke-width="4"/>
+<!-- boots -->
+<path d="M251 337l-18 36 54 8 23-38m42-2 22 39 53-11-28-39" fill="#111a28" stroke="#dceaf0" stroke-width="9" stroke-linejoin="round"/>
+<path d="M276 282h76" stroke="#f5c94d" stroke-width="12" stroke-linecap="round"/>
+<circle cx="414" cy="211" r="9" fill="#fff" filter="url(#glow)"/>
+</svg>

@@ -288,8 +288,12 @@ footer{background:#03070d;border-color:#125174}footer strong{font-family:system-
 #modalContent *{box-sizing:border-box!important}
 #modalContent .detail-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:18px!important;align-items:start!important;clear:both!important}
 #modalContent .detail-gallery,#modalContent .detail-copy{min-width:0!important;width:100%!important;max-width:100%!important}
-#modalContent .detail-image-stage{display:grid!important;place-items:center!important;width:100%!important;height:300px!important;max-height:38vh!important;min-height:160px!important;overflow:hidden!important;margin:0!important;padding:8px!important}
-#modalContent .detail-image-stage img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+#modalContent .detail-image-stage{display:grid!important;place-items:center!important;width:100%!important;height:clamp(240px,42vh,420px)!important;max-height:52vh!important;min-height:190px!important;overflow:hidden!important;margin:0!important;padding:10px!important;cursor:zoom-in!important;background:#f5f1e8!important}
+#modalContent .detail-image-stage img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;cursor:zoom-in!important}
+#photoLightbox{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.94);cursor:zoom-out}
+#photoLightbox.open{display:flex}
+#photoLightbox img{display:block;max-width: min(96vw,1400px);max-height:94dvh;width:auto;height:auto;object-fit:contain;background:#f5f1e8;border-radius:8px;box-shadow:0 12px 50px #0009}
+#photoLightbox button{position:absolute;top:12px;right:12px;border:1px solid #aaa;background:#171717;color:white;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
 #modalContent .gallery-thumbs{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
 #modalContent .gallery-thumb{flex:0 0 56px!important;width:56px!important;height:52px!important;max-width:56px!important;overflow:hidden!important}
 #modalContent .gallery-thumb img{width:100%!important;height:100%!important;object-fit:contain!important}
@@ -299,7 +303,7 @@ footer{background:#03070d;border-color:#125174}footer strong{font-family:system-
  #modalOverlay{align-items:flex-start!important;padding:8px!important}
  #modalContent{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;padding:12px!important}
  #modalContent .detail-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
- #modalContent .detail-image-stage{height: min(54vw,230px)!important;max-height:230px!important;min-height:150px!important}
+ #modalContent .detail-image-stage{height: min(62vw,290px)!important;max-height:290px!important;min-height:190px!important}
  #modalContent .spec-table{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
@@ -501,7 +505,9 @@ function updateCart(){document.getElementById('cartCount').textContent=cart.redu
 function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCart();openCart()}
 function openCart(){let total=0;let rows='';cart.forEach(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;rows+='<div class="cart-product"><img src="'+p.image+'"><div class="cart-product-info"><b>'+p.name+'</b><p>'+money(p.price)+' cada</p><p class="cart-color">Cor: <strong>Preto</strong></p><p><button data-id="'+p.id+'" onclick="changeQty(this.dataset.id,-1)">−</button> '+x.qty+' <button data-id="'+p.id+'" onclick="changeQty(this.dataset.id,1)">+</button> <button data-id="'+p.id+'" onclick="removeCart(this.dataset.id)">Remover</button></p></div></div>'});showModal('<button onclick="closeModal()">FECHAR</button><h2>Meu carrinho</h2>'+(rows||'<p>Carrinho vazio</p>')+'<h3>Subtotal: '+money(total)+'</h3><p>Motoboy: R$ 50,00 somente Grande São Paulo. Correios: consultar valor pelo WhatsApp antes do pagamento.</p><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>INFORMAR ENTREGA</button>')}
 function changeQty(id,n){const x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);updateCart();openCart()}
-function showModal(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modalOverlay').style.display='flex'}
+function showModal(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modalOverlay').style.display='flex';const stage=document.querySelector('#modalContent .detail-image-stage');if(stage){stage.addEventListener('click',()=>openPhotoLightbox(document.getElementById('detailMainImage')?.src));}}
+function openPhotoLightbox(src){if(!src)return;let box=document.getElementById('photoLightbox');if(!box){box=document.createElement('div');box.id='photoLightbox';box.innerHTML='<button type="button" aria-label="Fechar">×</button><img alt="Foto ampliada">';box.addEventListener('click',e=>{if(e.target===box||e.target.tagName==='BUTTON')box.classList.remove('open')});document.body.appendChild(box);}box.querySelector('img').src=src;box.classList.add('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('photoLightbox')?.classList.remove('open')});
 function closeModal(){document.getElementById('modalOverlay').style.display='none'}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;renderProducts(document.getElementById('searchInput').value)}));
 document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();renderProducts(document.getElementById('searchInput').value);document.getElementById('produtos').scrollIntoView()});

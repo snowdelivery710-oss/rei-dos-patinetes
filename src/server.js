@@ -104,7 +104,7 @@ app.post("/api/shipping/quote", async (req, res) => {
       const message = quoteResponse.status === 401 || quoteResponse.status === 403
         ? "O token do Melhor Envio está inválido ou sem permissão de cotação. Confira a autorização shipping-calculate."
         : (payload?.message || payload?.error || "O Melhor Envio não conseguiu calcular esse frete.");
-      return res.status(quoteResponse.status === 401 || quoteResponse.status === 403 ? 502 : 422, { error: message });
+      return res.status(quoteResponse.status === 401 || quoteResponse.status === 403 ? 502 : 422).json({ error: message });
     }
 
     const rawQuotes = Array.isArray(payload) ? payload : (payload?.data || payload?.quotes || []);

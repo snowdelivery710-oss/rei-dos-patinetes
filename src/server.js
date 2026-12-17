@@ -229,6 +229,20 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
+const sacSubmissionTimes = new Map();
+app.post("/api/sac", async (req, res) => {
+ const ip=String(req.ip||req.socket.remoteAddress||"unknown"),now=Date.now();
+ if(now-(sacSubmissionTimes.get(ip)||0)<60000)return res.status(429).json({error:"Aguarde um minuto antes de enviar outra mensagem."});
+ const name=String(req.body?.name||"").trim(),email=String(req.body?.email||"").trim(),subject=String(req.body?.subject||"").trim(),message=String(req.body?.message||"").trim();
+ if(String(req.body?.website||"").trim())return res.json({ok:true});
+ if(name.length<2||name.length>100||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||email.length>254||subject.length<3||subject.length>120||message.length<10||message.length>4000)return res.status(400).json({error:"Confira os campos: nome, e-mail, assunto e mensagem."});
+ if(!process.env.RESEND_API_KEY)return res.status(503).json({error:"O atendimento por e-mail está sendo configurado. Tente novamente em breve."});
+ try{
+  const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:"Rei dos Patinetes <onboarding@resend.dev>",to:["astolfogomes0@gmail.com"],reply_to:email,subject:"SAC - "+subject,text:"Nova mensagem pelo SAC do site\\n\\nNome: "+name+"\\nE-mail: "+email+"\\nAssunto: "+subject+"\\n\\nMensagem:\\n"+message}),signal:AbortSignal.timeout(15000)});
+  if(!r.ok){const d=await r.json().catch(()=>({}));console.error("SAC email delivery failed:",d?.message||r.status);return res.status(502).json({error:"Não foi possível enviar agora. Tente novamente mais tarde."});}
+  sacSubmissionTimes.set(ip,now);return res.json({ok:true});
+ }catch(e){console.error("SAC email error:",e.message);return res.status(502).json({error:"Falha ao enviar a mensagem. Tente novamente mais tarde."});}
+});
 app.get("/api/orders/:id", async (req, res) => {
   if (!pool) return res.status(503).json({ error: "Banco de dados indisponível." });
   if (!/^\\d+$/.test(req.params.id)) return res.status(400).json({ error: "Pedido inválido." });

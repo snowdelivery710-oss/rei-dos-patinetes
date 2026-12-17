@@ -315,7 +315,7 @@ function openCheckout(){
 async function createPixOrder(event){
  event.preventDefault();
  const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),error=document.getElementById('checkoutError');
- const customer={name:form.name.value.trim(),email:form.email.value.trim(),phone:form.phone.value,document:form.document.value};
+ const customer={name:form.elements.namedItem('name').value.trim(),email:form.elements.namedItem('email').value.trim(),phone:form.elements.namedItem('phone').value,document:form.elements.namedItem('document').value};
  const cep=shippingQuote?.cep||shippingCep.replace(/\D/g,'');
  button.disabled=true;button.textContent='GERANDO PIX...';error.textContent='';
  try{

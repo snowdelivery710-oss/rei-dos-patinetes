@@ -148,6 +148,19 @@ footer{background:var(--ink);color:white;padding:38px 4%;margin-top:65px}footer 
 @keyframes christmasSparkle{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){#christmasIntro,#christmasIntro *{animation:none!important}}
 
+
+/* Enfeites natalinos discretos em toda a página */
+.christmas-page-decor{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
+.christmas-page-decor:before{content:"";position:absolute;top:0;left:0;width:100%;height:15px;background:
+ radial-gradient(circle at 12px 11px,#f5d66b 0 3px,transparent 4px) 0 0/42px 15px repeat-x,
+ radial-gradient(circle at 32px 10px,#d83a32 0 3px,transparent 4px) 0 0/42px 15px repeat-x,
+ linear-gradient(90deg,#176b43,#176b43);opacity:.9;clip-path:polygon(0 0,100% 0,100% 25%,90% 80%,80% 25%,70% 80%,60% 25%,50% 80%,40% 25%,30% 80%,20% 25%,10% 80%,0 25%)}
+.christmas-page-decor:after{content:"✦      ❄                         ✧                 ❄       ✦";position:absolute;top:75px;left:12px;right:12px;color:#c49b35;font-size:17px;letter-spacing:2px;text-shadow:0 1px 0 #fff;opacity:.72;white-space:pre-wrap}
+.christmas-side{position:absolute;top:115px;font-size:25px;line-height:2.8;opacity:.7;filter:drop-shadow(0 2px 2px #0002);width:34px;text-align:center}
+.christmas-side.left{left:5px}.christmas-side.right{right:5px}
+@media(max-width:620px){.christmas-page-decor:after{top:90px;font-size:13px;opacity:.45}.christmas-side{font-size:17px;width:22px;opacity:.45;top:135px}}
+@media(prefers-reduced-motion:no-preference){.christmas-page-decor:before{animation:christmasGlow 3s ease-in-out infinite alternate}}
+@keyframes christmasGlow{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
 </style></head><body><div class="topline">ATITUDE ELÉTRICA • ESCOLHA SEU PRÓXIMO CAMINHO • SAC PELO WHATSAPP</div>
 <header><div class="wrap head"><a class="brand" href="#" aria-label="Rei dos Patinetes - início"><span class="brand-mark">R.</span><span class="brand-name">REI DOS PATINETES<small>ELÉTRICOS • URBANOS • LIVRES</small></span></a><form class="search" id="searchForm"><input id="searchInput" placeholder="Qual modelo você procura?" aria-label="Buscar modelo"></form><button class="cart" onclick="openCart()">SUA SACOLA · <span id="cartCount">0</span></button></div><nav><div class="wrap"><a href="#produtos">Explorar modelos</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">A marca</a><a href="#entrega">Entrega</a><a href="#sac">SAC</a></div></nav></header>
 <main class="wrap">
@@ -428,6 +441,7 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 document.getElementById('sacForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type="submit"]'),s=document.getElementById('sacStatus');b.disabled=true;b.textContent='ENVIANDO...';s.textContent='';try{const r=await fetch('/api/sac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f).entries()))});const d=await r.json();if(!r.ok)throw new Error(d.error||'Não foi possível enviar.');f.reset();s.textContent='Mensagem enviada com sucesso! Nossa equipe recebeu seu contato.';}catch(err){s.textContent=err.message||'Erro ao enviar. Tente novamente.';}finally{b.disabled=false;b.textContent='ENVIAR MENSAGEM';}});
 renderProducts();
 </script>
+<div class="christmas-page-decor" aria-hidden="true"><span class="christmas-side left">🎄<br>🎁<br>❄<br>🔔<br>🎄</span><span class="christmas-side right">❄<br>🔔<br>🎄<br>🎁<br>❄</span></div>
 <div id="christmasIntro" role="dialog" aria-modal="true" aria-label="Promoções especiais de Natal">
  <div class="christmas-card">
   <button class="christmas-close" type="button" aria-label="Fechar anúncio de Natal" onclick="closeChristmasIntro()">×</button>
@@ -436,7 +450,7 @@ renderProducts();
   <h2>O NATAL CHEGOU!<span class="christmas-highlight">PROMOÇÕES ESPECIAIS!</span></h2>
   <p>Seu presente de Natal pode estar aqui. Aproveite nossas ofertas especiais e escolha seu próximo patinete!</p>
   <a class="christmas-cta" href="#produtos" onclick="closeChristmasIntro()">APROVEITE AGORA</a>
-  <span class="christmas-timer">Esta mensagem fecha automaticamente em 5 segundos</span>
+  <span class="christmas-timer">Esta mensagem fecha automaticamente em 10 segundos</span>
  </div>
 </div>
 <script>

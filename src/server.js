@@ -442,6 +442,17 @@ async function checkCashinPayConnection() {
       errorCode: data?.error?.code || null,
       errorMessage: data?.error?.message || null
     }));
+    const feesResponse = await fetch("https://api.cashinpaybr.com/api/v1/fees?type=deposit", {
+      headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+      signal: AbortSignal.timeout(15000)
+    });
+    const feesData = await feesResponse.json().catch(() => ({}));
+    console.log("CashinPay deposit-fees diagnostic:", JSON.stringify({
+      httpStatus: feesResponse.status,
+      success: feesData?.success === true,
+      errorCode: feesData?.error?.code || null,
+      errorMessage: feesData?.error?.message || null
+    }));
   } catch (error) {
     console.error("CashinPay balance diagnostic network failure:", JSON.stringify({
       name: error?.name || "RequestError",

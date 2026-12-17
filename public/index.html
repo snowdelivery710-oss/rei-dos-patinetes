@@ -1,318 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>Rei dos Patinetes</title>
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Rei dos Patinetes — mobilidade elétrica com ofertas especiais.">
+<title>Rei dos Patinetes | Mobilidade elétrica</title>
 <style>
-:root {
-  --black:#111;
-  --gold:#d6ad45;
-  --white:#fff;
-  --bg:#f5f5f5;
-  --gray:#777;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
-button,input{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1150px,94%);margin:auto}
-.topline{background:#000;color:#e4c36c;text-align:center;padding:10px;font-size:12px;font-weight:bold}
-header{background:#111;color:white;position:sticky;top:0;z-index:10}
-.head{display:flex;align-items:center;gap:12px;padding:16px 0}
-.brand{font-weight:bold;font-size:19px;color:#e4c36c;flex:1}
-.search input{padding:11px;border-radius:8px;border:1px solid #555;background:#222;color:white;width:100%}
-.search{flex:1}
-.cart{background:#d6ad45;color:#111;border:0;padding:12px;border-radius:8px;font-weight:bold}
-nav{background:#242424;color:white;padding:12px}
-nav .wrap{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-nav a{color:white;text-decoration:none}
-.hero{margin:25px 0}
-.hero-panel{background:linear-gradient(120deg,#080808,#29231a);color:white;border:1px solid #b58b2e;border-radius:18px;padding:35px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:15px}
-.hero h1{font-size:clamp(30px,5vw,52px);margin:12px 0;color:#e4c36c}
-.hero p{line-height:1.6;color:#eee}
-.hero-art{text-align:center;font-size:130px}
-.eyebrow{color:#e4c36c;font-weight:bold;letter-spacing:2px;font-size:12px}
-.primary{background:linear-gradient(110deg,#f1d27b,#bd8c25);border:0;color:#111;padding:13px 18px;border-radius:8px;font-weight:bold}
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 35px}
-.benefit{background:white;border:1px solid #e5e5e5;padding:16px;border-radius:10px;font-size:13px}
-h2{font-size:27px}
-.section-head{margin:35px 0 18px}
-.section-head p{color:var(--gray)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filter{border:1px solid #ccc;background:white;padding:9px 15px;border-radius:20px}
-.filter.active{background:#111;color:#e4c36c;border-color:#111}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.product{background:white;border:1px solid #e5e5e5;border-radius:13px;overflow:hidden}
-.product-media{height:190px;background:linear-gradient(145deg,#eee,#ddd);display:grid;place-items:center;font-size:85px;position:relative}
-.tag{position:absolute;top:12px;left:12px;background:#111;color:#e4c36c;padding:7px;border-radius:5px;font-size:10px}
-.product-info{padding:16px}
-.category{font-size:11px;color:#888;font-weight:bold}
-.product h3{font-size:17px;min-height:38px}
-.product-desc{font-size:12px;color:#666;line-height:1.5;min-height:36px}
-.price{font-size:23px;font-weight:bold;color:#171717;margin:15px 0}
-.product-actions{display:flex;gap:8px}
-.product-actions button{flex:1;padding:11px 5px;border-radius:7px;font-size:11px;font-weight:bold}
-.details{background:white;border:1px solid #222;color:#222}
-.buy{background:#111;color:#e4c36c;border:1px solid #111}
-footer{background:#090909;color:white;text-align:center;padding:30px;margin-top:45px}
-#modalOverlay{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:14px}
-#modalContent{background:white;border-radius:14px;padding:22px;max-width:550px;width:100%;max-height:90vh;overflow:auto}
-.modal-close{float:right;border:0;background:#eee;padding:8px;border-radius:6px}
-.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:12px 0;align-items:center}
-.cart-row button{padding:5px 10px}
-input.field{display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:7px}
-.notice{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
-@media(max-width:750px){
- .head{flex-wrap:wrap}
- .brand{min-width:60%}
- .search{order:3;flex-basis:100%}
- .hero-panel{grid-template-columns:1fr;padding:25px}
- .hero-art{font-size:85px}
- .benefits{grid-template-columns:repeat(2,1fr)}
- .products{grid-template-columns:repeat(2,1fr);gap:10px}
- .product-media{height:140px;font-size:65px}
- .product-info{padding:11px}
- .product h3{font-size:14px}
- .price{font-size:18px}
-}
-@media(max-width:390px){.products{grid-template-columns:1fr}}
+:root{--black:#080808;--panel:#111;--gold:#d6ad55;--gold2:#f0d58b;--cream:#f5f1e8;--muted:#aaa;--line:#292929;--red:#a62929}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b0b0b;color:#f7f4ed;font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1160px,92%);margin:auto}
+.topline{background:linear-gradient(90deg,#711b1b,#a52b2b,#711b1b);color:#fff;text-align:center;padding:10px 12px;font-size:11px;letter-spacing:1.5px;font-weight:800}
+header{background:#080808;border-bottom:1px solid #29231a;position:sticky;top:0;z-index:20}.head{display:flex;align-items:center;gap:18px;padding:17px 0}.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:220px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:22px}.brand-name{font-family:Georgia,serif;font-size:18px;letter-spacing:1px;color:var(--gold2);font-weight:bold}.brand-name small{display:block;font:9px Arial,sans-serif;letter-spacing:3px;color:#aaa;margin-top:3px}
+.search{flex:1;max-width:360px}.search input{width:100%;background:#151515;border:1px solid #38332a;border-radius:5px;padding:12px 14px;color:#fff;outline:none}.search input:focus{border-color:var(--gold)}.cart{border:1px solid var(--gold);background:var(--gold);color:#111;padding:12px 16px;border-radius:4px;font-weight:800;font-size:12px;letter-spacing:.5px;cursor:pointer}
+nav{border-top:1px solid #1c1c1c;padding:11px 0}nav .wrap{display:flex;gap:28px}nav a{color:#c8c3b8;text-decoration:none;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}nav a:hover{color:var(--gold)}
+.hero{padding:30px 0 10px}.hero-panel{min-height:350px;border:1px solid #554323;border-radius:8px;background:radial-gradient(ellipse at 78% 50%,#332817 0%,#17130d 35%,#0e0e0e 75%);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:45px 6%;overflow:hidden;position:relative}.hero-panel:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff0b;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:bold}.hero h1{font:clamp(34px,5vw,58px)/1.05 Georgia,serif;color:#f3dfad;margin:17px 0}.hero p{color:#c7c0b2;line-height:1.7;max-width:480px;font-size:14px}.primary{display:inline-block;background:linear-gradient(110deg,#f0d58b,#b88b38);border:0;color:#111;padding:14px 21px;border-radius:3px;font-size:11px;letter-spacing:1px;font-weight:900;text-decoration:none;cursor:pointer}.hero-art{display:grid;place-items:center;min-width:0}.hero-art svg{width:min(100%,420px);height:auto;filter:drop-shadow(0 20px 22px #000)}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 48px}.benefit{background:#111;border:1px solid #29251e;border-radius:5px;padding:17px 15px}.benefit b{display:block;color:#e6ce91;font-size:12px;margin-bottom:6px;letter-spacing:.3px}.benefit span{color:#aaa;font-size:11px;line-height:1.5}
+.section-head{margin:42px 0 20px}.section-head .eyebrow{margin-bottom:10px}.section-head h2{font:32px Georgia,serif;color:#f0dca9;margin:0}.section-head p{color:#aaa;font-size:13px;margin:9px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid #51452e;background:transparent;color:#cfc7b7;padding:9px 16px;border-radius:3px;font-size:11px;cursor:pointer}.filter.active,.filter:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{background:#111;border:1px solid #29251e;border-radius:6px;overflow:hidden;transition:transform .2s,border-color .2s}.product:hover{transform:translateY(-3px);border-color:#8c6b32}.product-media{height:210px;background:radial-gradient(ellipse at center,#28241d,#141414 70%);display:grid;place-items:center;position:relative;border-bottom:1px solid #29251e}.product-media svg{width:90%;height:170px}.tag{position:absolute;top:13px;left:13px;background:#8e2424;color:#fff;padding:7px 9px;border-radius:2px;font-size:9px;letter-spacing:1px;font-weight:bold}.product-info{padding:17px}.category{font-size:9px;color:var(--gold);font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}.product h3{font:19px Georgia,serif;color:#f4ead4;margin:10px 0;min-height:42px}.product-desc{font-size:11px;color:#aaa;line-height:1.5;min-height:32px}.price{font:26px Georgia,serif;color:var(--gold2);margin:17px 0}.product-actions{display:flex;gap:8px}.product-actions button{flex:1;padding:12px 5px;border-radius:3px;font-size:10px;letter-spacing:.7px;font-weight:bold;cursor:pointer}.details{background:transparent;border:1px solid #65512e;color:#e5d4ad}.buy{background:var(--gold);border:1px solid var(--gold);color:#111}
+.info-panel{border-top:1px solid #29251e;margin-top:52px;padding-top:12px}.info-panel p{color:#b6b0a5;line-height:1.8;font-size:13px;max-width:850px}footer{border-top:1px solid #3c3020;background:#070707;text-align:center;padding:32px 15px;margin-top:55px;color:#aaa;font-size:12px}footer strong{font:20px Georgia,serif;color:var(--gold2)}footer p{line-height:1.7}
+#modalOverlay{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:14px}#modalContent{background:#111;border:1px solid #806334;color:#f5eee0;border-radius:6px;padding:22px;max-width:550px;width:100%;max-height:90vh;overflow:auto}.modal-close{float:right;border:1px solid #444;background:#222;color:#ddd;padding:8px;border-radius:3px;cursor:pointer}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:12px 0;align-items:center;font-size:12px}.cart-row button{padding:5px 10px;background:#222;color:#fff;border:1px solid #555}.field{display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #494236;border-radius:3px;background:#191919;color:#fff}.notice{background:#292216;border-left:3px solid var(--gold);padding:12px;font-size:12px;line-height:1.6;color:#e4d6b8}
+@media(max-width:760px){.head{flex-wrap:wrap;gap:12px}.brand{min-width:55%}.search{order:3;flex-basis:100%;max-width:none}.hero-panel{grid-template-columns:1fr;padding:30px 7%;text-align:center}.hero p{margin:0 auto 20px}.hero-art svg{max-width:300px}.benefits{grid-template-columns:repeat(2,1fr);margin-bottom:35px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-media{height:155px}.product-media svg{height:130px}.product-info{padding:12px}.product h3{font-size:16px}.price{font-size:21px}.product-actions{flex-direction:column}nav .wrap{gap:16px;justify-content:center}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.product-media{height:190px}.product-media svg{height:160px}.brand-name{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="topline">🎄 NATAL DE OFERTAS — A LOJA TODA EM PROMOÇÃO!</div>
-<header>
- <div class="wrap head">
-  <div class="brand">👑 REI DOS PATINETES</div>
-  <form class="search" id="searchForm">
-   <input id="searchInput" placeholder="Buscar patinete...">
-  </form>
-  <button class="cart" onclick="openCart()">🛒 Carrinho (<span id="cartCount">0</span>)</button>
- </div>
- <nav><div class="wrap">
-  <a href="#produtos">Todos os produtos</a>
-  <a href="#sobre">Sobre a loja</a>
-  <a href="#entrega">Entrega</a>
- </div></nav>
-</header>
-
+<div class="topline">NATAL DE OFERTAS — A LOJA TODA EM PROMOÇÃO!</div>
+<header><div class="wrap head">
+ <div class="brand"><div class="brand-mark">R</div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
+ <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
+ <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
+</div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
 <main class="wrap">
-<section class="hero">
- <div class="hero-panel">
-  <div>
-   <div class="eyebrow">OFERTAS ESPECIAIS</div>
-   <h1>Seu próximo passeio começa aqui!</h1>
-   <p>Encontre seu patinete elétrico e aproveite nossas ofertas especiais.</p>
-   <a class="primary" href="#produtos" style="text-decoration:none">VER PRODUTOS</a>
-  </div>
-  <div class="hero-art">🛴</div>
- </div>
-</section>
-
+<section class="hero"><div class="hero-panel"><div><div class="eyebrow">EXCLUSIVIDADE • OFERTAS ESPECIAIS</div><h1>Liberdade para ir mais longe.</h1><p>Descubra uma nova forma de se movimentar. Escolha seu modelo e fale com nossa equipe para combinar a entrega.</p><a class="primary" href="#produtos">CONHECER MODELOS</a></div><div class="hero-art" id="heroArt"></div></div></section>
 <section class="benefits">
- <div class="benefit">🔒 <b>Compra segura</b><br>Atendimento direto</div>
- <div class="benefit">💬 <b>Atendimento próximo</b><br>Fale com nossa equipe</div>
- <div class="benefit">🚚 <b>Entrega combinada</b><br>Consulte sua região</div>
- <div class="benefit">⚡ <b>Mobilidade elétrica</b><br>Escolha seu modelo</div>
+ <div class="benefit"><b>ATENDIMENTO DIRETO</b><span>Converse com nossa equipe pelo WhatsApp.</span></div>
+ <div class="benefit"><b>ENTREGA COMBINADA</b><span>Consulte as opções disponíveis para sua região.</span></div>
+ <div class="benefit"><b>ESCOLHA SEU MODELO</b><span>Opções para diferentes estilos de mobilidade.</span></div>
+ <div class="benefit"><b>COMPRA COM ATENÇÃO</b><span>Suporte para tirar suas dúvidas antes de comprar.</span></div>
 </section>
-
-<section id="produtos">
- <div class="section-head">
-  <h2>🛴 Nossos patinetes</h2>
-  <p>Confira os modelos disponíveis na loja.</p>
- </div>
- <div class="filters">
-  <button class="filter active" data-filter="todos">Todos</button>
-  <button class="filter" data-filter="adulto">Adultos</button>
- </div>
- <div class="products" id="productGrid"></div>
-</section>
-
-<section id="sobre">
- <div class="section-head"><h2>Rei dos Patinetes</h2></div>
- <p>Uma loja independente para você comprar diretamente conosco, com atendimento próximo e entrega combinada.</p>
-</section>
-
-<section id="entrega">
- <div class="section-head"><h2>🚚 Entrega</h2></div>
- <p>Consulte as opções de entrega para sua região. Em São Paulo, podemos verificar a disponibilidade de motoboy. Outras localidades serão combinadas com nossa equipe.</p>
-</section>
+<section id="produtos"><div class="section-head"><div class="eyebrow">NOSSA SELEÇÃO</div><h2>Modelos em destaque</h2><p>Confira os modelos disponíveis na loja.</p></div>
+<div class="filters"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="patinete">Patinetes</button><button class="filter" data-filter="triciclo">Triciclo</button></div><div class="products" id="productGrid"></div></section>
+<section id="sobre" class="info-panel"><div class="section-head"><div class="eyebrow">QUEM SOMOS</div><h2>Rei dos Patinetes</h2></div><p>Uma loja independente de mobilidade elétrica, com atendimento próximo para ajudar você a escolher seu modelo. Entre em contato para esclarecer dúvidas e combinar os detalhes do pedido.</p></section>
+<section id="entrega" class="info-panel"><div class="section-head"><div class="eyebrow">LOGÍSTICA</div><h2>Entrega a combinar</h2></div><p>Em São Paulo, podemos verificar a disponibilidade de entrega por motoboy. Para outras localidades, a forma de envio será combinada diretamente com nossa equipe. O cliente paga até R$ 50,00 de frete; se o custo ultrapassar esse valor, a loja cobre a diferença. A disponibilidade e o valor final precisam ser confirmados antes do fechamento do pedido.</p></section>
 </main>
-
-<footer>
- <b>👑 REI DOS PATINETES</b>
- <p>Seu próximo passeio começa aqui!</p>
- <p>Atendimento pelo WhatsApp: (11) 98996-8540</p>
-</footer>
-
-<div id="modalOverlay">
- <div id="modalContent"></div>
-</div>
-
+<footer><strong>REI DOS PATINETES</strong><p>Mobilidade elétrica com atendimento direto.<br>WhatsApp: (11) 98996-8540</p></footer>
+<div id="modalOverlay"><div id="modalContent"></div></div>
 <script>
-const products = [
- {id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M1 Lite.',emoji:'🛴'},
- {id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M2 Pro.',emoji:'🛴'},
- {id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete elétrico',desc:'Modelo FOSTON S09 Pro.',emoji:'🛴'},
- {id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete elétrico',desc:'Modelo POLARES Z20 Pro.',emoji:'🛴'},
- {id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',desc:'Modelo M2 MAX-B com assento.',emoji:'🛴'},
- {id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',desc:'Triciclo drift de três rodas.',emoji:'🏎️'},
- {id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete elétrico',desc:'Modelo FOSTON X4 Pro.',emoji:'🛴'}
+const products=[
+{id:'m1lite',name:'HONEYWHALE M1 Lite',price:29900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M1 Lite.',kind:'scooter'},
+{id:'m2pro',name:'HONEYWHALE M2 Pro',price:42900,category:'Patinete elétrico',desc:'Modelo HONEYWHALE M2 Pro.',kind:'scooter'},
+{id:'s09pro',name:'FOSTON S09 Pro',price:25900,category:'Patinete elétrico',desc:'Modelo FOSTON S09 Pro.',kind:'scooter'},
+{id:'z20pro',name:'POLARES Z20 Pro',price:29900,category:'Patinete elétrico',desc:'Modelo POLARES Z20 Pro.',kind:'scooter'},
+{id:'m2maxb',name:'HONEYWHALE M2 MAX-B',price:69900,category:'Patinete com assento',desc:'Modelo M2 MAX-B com assento.',kind:'seat'},
+{id:'driftgt4400',name:'FOSTON Drift GT4400',price:59900,category:'Triciclo elétrico drift',desc:'Triciclo drift de três rodas.',kind:'trike'},
+{id:'x4pro',name:'FOSTON X4 Pro',price:59900,category:'Patinete elétrico',desc:'Modelo FOSTON X4 Pro.',kind:'scooter'}
 ];
-
-let cart=[];
-
-function money(value){
- return (value/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let cart=[],activeFilter='todos';
+function money(v){return (v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function vehicleArt(kind='scooter'){
+ const wheel=(x,y,r=13)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#090909" stroke="#b98d3e" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#d8b66d"/>';
+ let body='';
+ if(kind==='trike'){body=wheel(105,151,15)+wheel(230,151,15)+wheel(169,151,15)+'<path d="M105 145 L132 116 L194 116 L230 145 M132 116 L145 96 L194 96 L210 116" fill="none" stroke="#d6ad55" stroke-width="8" stroke-linejoin="round"/><path d="M145 96 L139 70 L164 70" fill="none" stroke="#eee" stroke-width="6"/><path d="M125 116 L111 95 M190 116 L204 95" stroke="#d6ad55" stroke-width="7"/>'}
+ else{body=wheel(90,151)+wheel(225,151)+'<path d="M90 145 L119 140 L183 140 L225 145" stroke="#d6ad55" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M119 140 L145 76 L157 76 L183 140" stroke="#d6ad55" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M145 76 L145 52 L178 52" stroke="#eee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M178 52 L184 42" stroke="#d6ad55" stroke-width="5"/>'+(kind==='seat'?'<path d="M128 88 L174 88 L180 98 L126 98 Z" fill="#d6ad55"/><path d="M150 98 L150 126" stroke="#d6ad55" stroke-width="5"/>':'')}
+ return '<svg viewBox="0 0 320 190" role="img" aria-label="Ilustração do veículo" xmlns="http://www.w3.org/2000/svg"><ellipse cx="160" cy="166" rx="115" ry="9" fill="#000" opacity=".5"/>'+body+'</svg>';
 }
-
+document.getElementById('heroArt').innerHTML=vehicleArt('scooter');
 function renderProducts(term=''){
- const grid=document.getElementById('productGrid');
- grid.innerHTML='';
- const list=products.filter(p=>p.name.toLowerCase().includes(term.toLowerCase()));
- list.forEach(p=>{
-  const el=document.createElement('article');
-  el.className='product';
-  el.innerHTML=`
-   <div class="product-media">
-    <span class="tag">OFERTA</span>
-    <span>${p.emoji}</span>
-   </div>
-   <div class="product-info">
-    <div class="category">${p.category}</div>
-    <h3>${p.name}</h3>
-    <p class="product-desc">${p.desc}</p>
-    <div class="price">${money(p.price)}</div>
-    <div class="product-actions">
-     <button class="details" onclick="details('${p.id}')">DETALHES</button>
-     <button class="buy" onclick="addCart('${p.id}')">COMPRAR</button>
-    </div>
-   </div>`;
-  grid.appendChild(el);
- });
+ const grid=document.getElementById('productGrid');grid.innerHTML='';
+ const list=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(term.toLowerCase())&&(activeFilter==='todos'||(activeFilter==='triciclo'?p.kind==='trike':p.kind!=='trike')));
+ list.forEach(p=>{const el=document.createElement('article');el.className='product';el.innerHTML='<div class="product-media"><span class="tag">OFERTA</span>'+vehicleArt(p.kind)+'</div><div class="product-info"><div class="category">'+p.category+'</div><h3>'+p.name+'</h3><p class="product-desc">'+p.desc+'</p><div class="price">'+money(p.price)+'</div><div class="product-actions"><button class="details" onclick="details(\''+p.id+'\')">DETALHES</button><button class="buy" onclick="addCart(\''+p.id+'\')">COMPRAR</button></div></div>';grid.appendChild(el)});
  if(!list.length)grid.innerHTML='<p>Nenhum produto encontrado.</p>';
 }
-
-function details(id){
- const p=products.find(x=>x.id===id);
- showModal(`
-  <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
-  <h2>${p.name}</h2>
-  <div style="font-size:90px;text-align:center;background:#eee;padding:25px;border-radius:10px">${p.emoji}</div>
-  <p>${p.desc}</p>
-  <h2>${money(p.price)}</h2>
-  <p>Entrega a combinar com nossa equipe.</p>
-  <button class="primary" onclick="addCart('${p.id}');closeModal()">ADICIONAR AO CARRINHO</button>
- `);
-}
-
-function addCart(id){
- const found=cart.find(x=>x.id===id);
- if(found)found.qty++;
- else cart.push({id,qty:1});
- updateCart();
- showModal(`
-  <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
-  <h2>Produto adicionado!</h2>
-  <p>${products.find(x=>x.id===id).name} foi adicionado ao carrinho.</p>
-  <button class="primary" onclick="openCart()">VER CARRINHO</button>
- `);
-}
-
-function updateCart(){
- document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
-}
-
-function openCart(){
- let total=0;
- let rows=cart.map(x=>{
-  const p=products.find(y=>y.id===x.id);
-  total+=p.price*x.qty;
-  return `<div class="cart-row">
-   <div><b>${p.name}</b><br>${money(p.price)} cada</div>
-   <div>
-    <button onclick="changeQty('${p.id}',-1)">−</button>
-    ${x.qty}
-    <button onclick="changeQty('${p.id}',1)">+</button>
-   </div>
-  </div>`;
- }).join('');
-
- showModal(`
-  <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
-  <h2>Seu carrinho</h2>
-  ${rows||'<p>Seu carrinho está vazio.</p>'}
-  <h3>Total: ${money(total)}</h3>
-  <button class="primary" onclick="checkoutInfo()" ${cart.length?'':'disabled'}>CONTINUAR</button>
- `);
-}
-
-function changeQty(id,n){
- const x=cart.find(y=>y.id===id);
- if(!x)return;
- x.qty+=n;
- if(x.qty<=0)cart=cart.filter(y=>y.id!==id);
- updateCart();
- openCart();
-}
-
-function checkoutInfo(){
- showModal(`
-  <button class="modal-close" onclick="openCart()">← Voltar</button>
-  <h2>Finalizar pedido</h2>
-  <form id="checkoutForm">
-   <label>Nome completo</label>
-   <input class="field" id="customer" required placeholder="Seu nome">
-   <label>Telefone</label>
-   <input class="field" id="phone" required placeholder="Seu WhatsApp">
-   <label>CEP</label>
-   <input class="field" id="cep" required placeholder="00000-000">
-   <p class="notice">O pedido e o pagamento Pix ainda estão em fase de integração. Nenhuma cobrança será feita nesta etapa.</p>
-   <button class="primary" type="submit">ENVIAR PEDIDO</button>
-  </form>
- `);
- document.getElementById('checkoutForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const customer=document.getElementById('customer').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  const cep=document.getElementById('cep').value.trim();
-  const items=cart.map(x=>{
-   const p=products.find(y=>y.id===x.id);
-   return {id:p.id,name:p.name,price:p.price,quantity:x.qty};
-  });
-  showModal(`
-   <h2>Dados preenchidos!</h2>
-   <p>O checkout ainda não está conectado ao servidor. Nenhum pedido ou pagamento foi registrado.</p>
-   <button class="primary" onclick="closeModal()">FECHAR</button>
-  `);
- });
-}
-
-function showModal(content){
- document.getElementById('modalContent').innerHTML=content;
- document.getElementById('modalOverlay').style.display='flex';
-}
-function closeModal(){
- document.getElementById('modalOverlay').style.display='none';
-}
-
-document.querySelectorAll('.filter').forEach(b=>{
- b.addEventListener('click',()=>{
-  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  renderProducts();
- });
-});
-
-document.getElementById('searchForm').addEventListener('submit',e=>{
- e.preventDefault();
- renderProducts(document.getElementById('searchInput').value);
- document.getElementById('produtos').scrollIntoView();
-});
-
+function details(id){const p=products.find(x=>x.id===id);showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>'+p.name+'</h2>'+vehicleArt(p.kind)+'<p>'+p.desc+'</p><h2 style="color:#e8cc87">'+money(p.price)+'</h2><p>Entrega a combinar com nossa equipe.</p><button class="primary" onclick="addCart(\''+p.id+'\');closeModal()">ADICIONAR AO CARRINHO</button>')}
+function addCart(id){const f=cart.find(x=>x.id===id);if(f)f.qty++;else cart.push({id,qty:1});updateCart();showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Produto adicionado</h2><p>'+products.find(x=>x.id===id).name+' foi adicionado ao carrinho.</p><button class="primary" onclick="openCart()">VER CARRINHO</button>')}
+function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function openCart(){let total=0;const rows=cart.map(x=>{const p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return '<div class="cart-row"><div><b>'+p.name+'</b><br>'+money(p.price)+' cada</div><div><button onclick="changeQty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="changeQty(\''+p.id+'\',1)">+</button></div></div>'}).join('');showModal('<button class="modal-close" onclick="closeModal()">FECHAR</button><h2>Seu carrinho</h2>'+(rows||'<p>Seu carrinho está vazio.</p>')+'<h3>Total: '+money(total)+'</h3><button class="primary" onclick="checkoutInfo()" '+(cart.length?'':'disabled')+'>CONTINUAR</button>')}
+function changeQty(id,n){const x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);updateCart();openCart()}
+function checkoutInfo(){showModal('<button class="modal-close" onclick="openCart()">VOLTAR</button><h2>Finalizar pedido</h2><form id="checkoutForm"><label>Nome completo</label><input class="field" id="customer" required placeholder="Seu nome"><label>WhatsApp</label><input class="field" id="phone" required placeholder="Seu telefone"><label>CEP</label><input class="field" id="cep" required placeholder="00000-000"><p class="notice">O pagamento Pix ainda não está integrado. Nenhuma cobrança será feita nesta etapa. A entrega será confirmada com nossa equipe.</p><button class="primary" type="submit">CONTINUAR PELO WHATSAPP</button></form>');document.getElementById('checkoutForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),cep=document.getElementById('cep').value.trim();const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return x.qty+'x '+p.name+' — '+money(p.price*x.qty)});const msg='Olá! Quero confirmar meu pedido na Rei dos Patinetes.\nNome: '+name+'\nTelefone: '+phone+'\nCEP: '+cep+'\n\n'+lines.join('\n')+'\nTotal: '+money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))+'\n\nGostaria de combinar a entrega e confirmar os dados.';window.open('https://wa.me/5511989968540?text='+encodeURIComponent(msg),'_blank');showModal('<h2>WhatsApp aberto</h2><p>Envie a mensagem para confirmar seu pedido. O pagamento Pix ainda não está integrado e nenhum pagamento foi realizado.</p><button class="primary" onclick="closeModal()">FECHAR</button>')})}
+function showModal(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modalOverlay').style.display='flex'}
+function closeModal(){document.getElementById('modalOverlay').style.display='none'}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;renderProducts(document.getElementById('searchInput').value)}));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();renderProducts(document.getElementById('searchInput').value);document.getElementById('produtos').scrollIntoView()});
 renderProducts();
 </script>
-</body>
-</html>
+</body></html>

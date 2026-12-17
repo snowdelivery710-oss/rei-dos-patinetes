@@ -369,7 +369,7 @@ nav{border-color:#12384b}nav a{color:#a9c9d8}nav a:hover{color:#43d5ff}
 <body>
 <div class="topline">MOBILIDADE ELÉTRICA • LIBERDADE PARA IR MAIS LONGE</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark brand-monogram" aria-label="Rei dos Patinetes"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 55h43l-8-25h10l10 25M19 55a7 7 0 1 0 14 0m27 0a7 7 0 1 0 14 0M32 55l9-25h7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20l8-12 9 8 9-8 8 12-17-4z" fill="#ffd45e" stroke="#fff0a6" stroke-width="1.5"/><path d="M28 24q12 9 25 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
+ <div class="brand"><div class="brand-mark brand-monogram" aria-label="Coroa Rei dos Patinetes"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 26l15 13 13-24 13 24 15-13-7 34H19z" fill="url(#crownFill)" stroke="#b8f1ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 66h48" stroke="#27c9ff" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="24" r="4" fill="#e9faff"/><circle cx="40" cy="13" r="4" fill="#e9faff"/><circle cx="68" cy="24" r="4" fill="#e9faff"/><defs><linearGradient id="crownFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f1ff"/><stop offset=".55" stop-color="#27c9ff"/><stop offset="1" stop-color="#087eb5"/></linearGradient></defs></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>
@@ -383,9 +383,12 @@ nav{border-color:#12384b}nav a{color:#a9c9d8}nav a:hover{color:#43d5ff}
    <div class="hero-actions"><a class="primary" href="#produtos">EXPLORAR PATINETES</a><a class="secondary-link" href="#como-comprar">COMO COMPRAR</a></div>
    <div class="hero-proof"><span>✓ Modelos com fotos e detalhes</span><span>✓ Atendimento direto</span><span>✓ Entrega combinada</span></div>
   </div>
-  <div class="hero-aside mascot-scene" role="img" aria-label="Mascote Rei dos Patinetes">
-   <img src="/rei-mascote.svg" alt="Papai Noel com coroa pilotando patinete elétrico" class="mascot-image">
-   <div class="mascot-caption"><b>REI DOS PATINETES</b><span>O espírito da mobilidade elétrica.</span></div>
+  <div class="hero-aside brand-hero" aria-label="Identidade Rei dos Patinetes">
+   <div class="brand-crown" aria-hidden="true"><svg viewBox="0 0 160 130"><path d="M15 38l34 30 31-54 31 54 34-30-16 72H31z" fill="url(#heroCrown)" stroke="#b8f1ff" stroke-width="4" stroke-linejoin="round"/><path d="M31 119h98" stroke="#27c9ff" stroke-width="8" stroke-linecap="round"/><circle cx="15" cy="34" r="7" fill="#e9faff"/><circle cx="80" cy="10" r="7" fill="#e9faff"/><circle cx="145" cy="34" r="7" fill="#e9faff"/><defs><linearGradient id="heroCrown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f1ff"/><stop offset=".55" stop-color="#27c9ff"/><stop offset="1" stop-color="#087eb5"/></linearGradient></defs></svg></div>
+   <div class="brand-hero-title">REI DOS PATINETES</div>
+   <div class="brand-hero-subtitle">MOBILIDADE ELÉTRICA</div>
+   <div class="brand-hero-line"></div>
+   <p>Tecnologia para ir mais longe.</p>
   </div>
  </div>
 </section>
@@ -569,3 +572,16 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 renderProducts();
 </script>
 </body></html>
+<style>
+/* Logo em coroa e hero sem mascote */
+.brand-mark{border-radius:12px!important;border:1px solid #27c9ff!important;background:linear-gradient(145deg,#0c3042,#07131e)!important;box-shadow:0 0 20px #14c9ff55!important}
+.brand-mark svg{width:42px!important;height:42px!important}
+.brand-hero{min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px!important;border-color:#1a91bd!important;background:radial-gradient(ellipse at 50% 35%,#104767 0%,#0a2232 52%,#07131d 100%)!important}
+.brand-crown{width:min(62%,190px);filter:drop-shadow(0 0 18px #16bfff77);margin-bottom:16px}
+.brand-crown svg{display:block;width:100%;height:auto}
+.brand-hero-title{font-size:clamp(17px,2vw,24px);font-weight:900;letter-spacing:2px;color:#e9faff;text-shadow:0 0 18px #20bfff55}
+.brand-hero-subtitle{font-size:9px;font-weight:800;letter-spacing:4px;color:#55dfff;margin-top:8px}
+.brand-hero-line{width:74px;height:2px;background:linear-gradient(90deg,transparent,#27c9ff,transparent);margin:17px auto 5px}
+.brand-hero p{margin:0;color:#b7ddeb;font-size:12px}
+@media(max-width:760px){.brand-hero{min-height:230px}.brand-crown{width:145px}}
+</style>

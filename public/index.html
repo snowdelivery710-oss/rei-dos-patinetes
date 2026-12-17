@@ -266,12 +266,27 @@ footer{background:#03070d;border-color:#125174}footer strong{font-family:system-
 @media(max-width:760px){.brand-name{font-size:16px}.brand-mark{width:48px;height:36px}}
 @media(prefers-reduced-motion:no-preference){.topline{background-size:200% 100%;animation:neonSweep 8s linear infinite}@keyframes neonSweep{to{background-position:200% 0}}}
 
+
+/* Ajuste final do logotipo e retorno das fotos claras dos produtos */
+.brand-mark{width:76px;height:48px;display:flex;align-items:center;justify-content:center;color:#00c8ff;filter:drop-shadow(0 0 8px #00bfff66)}
+.brand-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.brand-name{white-space:nowrap;font-size:clamp(14px,1.6vw,19px);letter-spacing:.1px}
+.brand-name small{font-size:9px;letter-spacing:2px}
+.product-media{background:linear-gradient(145deg,#faf7f0 0%,#e9e1d2 58%,#dcd1bd 100%);border-bottom:1px solid #c7b99d}
+.product-media img{width:88%;height:88%;max-width:280px;max-height:190px;object-fit:contain;mix-blend-mode:darken;filter:none;padding:4px}
+.detail-image-stage{background:linear-gradient(145deg,#f7f2e8 0%,#e9deca 100%);border-color:#d8c9ac}
+.detail-image-stage img,.gallery-thumb img{mix-blend-mode:multiply;filter:none}
+.hero-art{background:linear-gradient(145deg,#f7f2e8 0%,#e9deca 100%);border-color:#d8c9ac}
+.hero-art img{mix-blend-mode:darken;filter:none}
+@media(max-width:760px){.brand-mark{width:58px;height:40px}.brand-name{font-size:14px}.brand-name small{font-size:8px;letter-spacing:1.5px}}
+@media(max-width:390px){.brand{min-width:0}.brand-mark{width:48px;height:34px}.brand-name{font-size:12px}}
+
 </style>
 </head>
 <body>
 <div class="topline">🎄 ESPECIAL DE NATAL • OFERTAS PARA ACELERAR SEU FIM DE ANO • 🎁</div>
 <header><div class="wrap head">
- <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 48" role="img"><path d="M9 34h42M16 34l8-20h9l9 20M28 14h18l5 5M11 34a6 6 0 1 0 12 0M43 34a6 6 0 1 0 12 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 8h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div><div class="brand-name">REI DOS PATINETES<small>⚡ MOBILIDADE ELÉTRICA</small></div></div>
+ <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 120 72" role="img" aria-label="Símbolo de patinete elétrico"><path d="M15 51h83M25 51a9 9 0 1 0 18 0M83 51a9 9 0 1 0 18 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M35 47 52 15h12l16 32M58 15V8h27M52 15l-8-7M48 28h21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h22M3 29h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg></div><div class="brand-name">REI DOS PATINETES<small>MOBILIDADE ELÉTRICA</small></div></div>
  <form class="search" id="searchForm"><input id="searchInput" placeholder="Buscar modelo..." aria-label="Buscar modelo"></form>
  <button class="cart" onclick="openCart()">CARRINHO (<span id="cartCount">0</span>)</button>
 </div><nav><div class="wrap"><a href="#produtos">Produtos</a><a href="#sobre">A loja</a><a href="#entrega">Entrega</a></div></nav></header>

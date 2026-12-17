@@ -424,8 +424,37 @@ async function initializeDatabase() {
   await pool.query("CREATE INDEX IF NOT EXISTS orders_status_created_idx ON orders(status, created_at DESC)");
 }
 
+async function checkCashinPayConnection() {
+  const key = process.env.CASHINPAY_API_KEY;
+  if (!key) {
+    console.error("CashinPay diagnostic: API key is not configured.");
+    return;
+  }
+  try {
+    const response = await fetch("https://api.cashinpaybr.com/api/v1/balance", {
+      headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+      signal: AbortSignal.timeout(15000)
+    });
+    const data = await response.json().catch(() => ({}));
+    console.log("CashinPay balance diagnostic:", JSON.stringify({
+      httpStatus: response.status,
+      success: data?.success === true,
+      errorCode: data?.error?.code || null,
+      errorMessage: data?.error?.message || null
+    }));
+  } catch (error) {
+    console.error("CashinPay balance diagnostic network failure:", JSON.stringify({
+      name: error?.name || "RequestError",
+      message: String(error?.message || "Falha de comunicação").slice(0, 200)
+    }));
+  }
+}
+
 initializeDatabase().then(() => {
-  app.listen(PORT, "0.0.0.0", () => console.log(`Rei dos Patinetes listening on ${PORT}`));
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Rei dos Patinetes listening on ${PORT}`);
+    checkCashinPayConnection();
+  });
 }).catch(error => {
   console.error("Database initialization failed:", error);
   process.exit(1);

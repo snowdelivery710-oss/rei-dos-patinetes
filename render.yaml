@@ -14,6 +14,10 @@ services:
         fromDatabase:
           name: rei-dos-patinetes-db
           property: connectionString
+      - key: MELHORENVIO_TOKEN
+        sync: false
+      - key: MELHORENVIO_USER_AGENT_EMAIL
+        sync: false
 
 databases:
   - name: rei-dos-patinetes-db

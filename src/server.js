@@ -209,7 +209,7 @@ app.post("/api/orders", async (req, res) => {
   if (name.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length < 10 || !/^\d{8}$/.test(cep)) {
     return res.status(400).json({ error: "Confira nome, e-mail, telefone e CEP." });
   }
-  if (document.length !== 11) return res.status(400).json({ error: "Informe um CPF válido com 11 números para gerar o Pix." });
+  if (document && document.length !== 11) return res.status(400).json({ error: "CPF inválido. Informe 11 números ou deixe em branco." });
   if (!Array.isArray(items) || !items.length || items.length > 10) return res.status(400).json({ error: "Carrinho inválido." });
   let subtotal = 0;
   const cleanItems = [];

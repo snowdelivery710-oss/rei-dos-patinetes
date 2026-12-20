@@ -42,7 +42,7 @@ app.get("/api/health", async (_req, res) => {
 });
 
 app.get("/api/config", (_req, res) => {
-  res.json({ storeName: "Rei dos Patinetes", pixEnabled: false });
+  res.json({ storeName: "Rei dos Patinetes", pixEnabled: Boolean(pool && process.env.ICEBANK_API_KEY) });
 });
 
 async function lookupCep(cep) {
@@ -191,9 +191,125 @@ app.post("/api/shipping/quote", async (req, res) => {
   }
 });
 
-// Pagamento temporariamente desativado durante a troca do provedor Pix.
-app.post("/api/orders", (_req, res) => {
-  return res.status(503).json({ error: "O pagamento Pix está em atualização. Tente novamente em breve." });
+const ICEBANK_API_URL = "https://icepagamentos.com/api/v1";
+
+async function icebankRequest(endpoint, options = {}) {
+  if (!process.env.ICEBANK_API_KEY) throw new Error("Pix não configurado no servidor.");
+  const response = await fetch(ICEBANK_API_URL + endpoint, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${process.env.ICEBANK_API_KEY}`,
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    },
+    signal: AbortSignal.timeout(15000)
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || body?.success === false) {
+    console.error("IceBank API:", response.status, body?.message || body?.error || "Falha");
+    throw new Error(body?.message || body?.error || "A IceBank recusou a solicitação Pix.");
+  }
+  return body?.data ?? body;
+}
+
+const roundMoney = value => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+
+app.post("/api/orders", async (req, res) => {
+  if (!pool) return res.status(503).json({ error: "Banco de dados indisponível." });
+  if (!process.env.ICEBANK_API_KEY) return res.status(503).json({ error: "Pix ainda não configurado." });
+
+  const customer = req.body?.customer || {};
+  const name = String(customer.name || "").trim();
+  const email = String(customer.email || "").trim();
+  const phone = String(customer.phone || "").replace(/\D/g, "");
+  const document = String(customer.document || "").replace(/\D/g, "");
+  const cep = String(req.body?.cep || "").replace(/\D/g, "");
+  const shippingMethod = String(req.body?.shippingMethod || "standard");
+  const items = req.body?.items;
+
+  if (name.length < 3 || name.length > 120 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      phone.length < 10 || phone.length > 13 || !/^\d{8}$/.test(cep)) {
+    return res.status(400).json({ error: "Confira nome, e-mail, telefone e CEP." });
+  }
+  if (document && document.length !== 11) return res.status(400).json({ error: "CPF inválido. Informe 11 números ou deixe em branco." });
+  if (!Array.isArray(items) || !items.length || items.length > 10) return res.status(400).json({ error: "Carrinho inválido." });
+  if (!["standard", "motoboy"].includes(shippingMethod)) return res.status(400).json({ error: "Forma de entrega inválida." });
+
+  let subtotal = 0;
+  const cleanItems = [];
+  for (const item of items) {
+    const product = SHIPPING_PRODUCTS[item?.id];
+    const quantity = Number(item?.quantity);
+    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      return res.status(400).json({ error: "Produto ou quantidade inválida." });
+    }
+    subtotal += product.price * quantity;
+    cleanItems.push({ id: item.id, name: product.name, quantity, unitPrice: product.price });
+  }
+
+  try {
+    let shipping;
+    if (items.every(item => item?.id === "itemteste")) {
+      if (shippingMethod === "motoboy") return res.status(400).json({ error: "Motoboy não está disponível para o item de teste." });
+      shipping = { price: 0, distanceKm: 0 };
+    } else {
+      const calculated = await calculateShipping(cep);
+      if (shippingMethod === "motoboy") {
+        if (calculated.address?.uf !== "SP") return res.status(400).json({ error: "Motoboy disponível somente em São Paulo." });
+        shipping = { ...calculated, price: roundMoney(40 + calculated.distanceKm * 2) };
+      } else {
+        shipping = { ...calculated, price: subtotal > 799.99 ? 0 : calculated.price };
+      }
+    }
+
+    const total = roundMoney(subtotal + shipping.price);
+    if (total < 5 || total > 10000) return res.status(400).json({ error: "O total deve ficar entre R$ 5,00 e R$ 10.000,00." });
+
+    const created = await pool.query(
+      `INSERT INTO orders (customer, phone, cep, items, subtotal, shipping_amount, total, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,'creating') RETURNING id`,
+      [name, phone, cep, JSON.stringify(cleanItems), subtotal, shipping.price, total]
+    );
+    const orderId = String(created.rows[0].id);
+    const externalId = `pedido_${orderId}`;
+
+    try {
+      const pix = await icebankRequest("/pix/create", {
+        method: "POST",
+        body: JSON.stringify({
+          amount: total,
+          external_id: externalId,
+          description: `Pedido Rei dos Patinetes #${orderId}`,
+          payer: { name, document: document || undefined, email, phone }
+        })
+      });
+
+      const transactionId = String(pix?.id || "");
+      const copyPaste = String(pix?.copy_paste || pix?.qr_code || "");
+      let qrImage = typeof pix?.qr_code_base64 === "string" ? pix.qr_code_base64 : "";
+      if (qrImage && !qrImage.startsWith("data:image/")) qrImage = `data:image/png;base64,${qrImage}`;
+      if (!qrImage && pix?.qr_code) qrImage = await QRCode.toDataURL(String(pix.qr_code), { errorCorrectionLevel: "M", margin: 2, width: 280 });
+      if (!transactionId || !copyPaste || !qrImage) throw new Error("A IceBank não retornou todos os dados do QR Code.");
+
+      await pool.query(
+        "UPDATE orders SET status='pending', gateway_transaction_id=$1, pix_payload=$2 WHERE id=$3",
+        [transactionId, copyPaste, orderId]
+      );
+      return res.status(201).json({
+        orderId, status: "pending", subtotal, shipping: shipping.price,
+        shippingMethod, distanceKm: Math.round((shipping.distanceKm || 0) * 10) / 10,
+        total, qrImage, copyPaste
+      });
+    } catch (gatewayError) {
+      await pool.query("UPDATE orders SET status='failed' WHERE id=$1", [orderId]);
+      throw gatewayError;
+    }
+  } catch (error) {
+    console.error("IceBank Pix creation failed:", error.message);
+    return res.status(502).json({ error: error.message || "Não foi possível gerar o Pix." });
+  }
 });
 
 const sacSubmissionTimes = new Map();
@@ -214,9 +330,35 @@ app.get("/api/orders/:id", async (req, res) => {
   if (!pool) return res.status(503).json({ error: "Banco de dados indisponível." });
   if (!/^\\d+$/.test(req.params.id)) return res.status(400).json({ error: "Pedido inválido." });
   try {
-    const result = await pool.query("SELECT id,status,total,created_at,paid_at FROM orders WHERE id=$1", [req.params.id]);
+    let result = await pool.query("SELECT id,status,total,created_at,paid_at,gateway_transaction_id FROM orders WHERE id=$1", [req.params.id]);
     if (!result.rowCount) return res.status(404).json({ error: "Pedido não encontrado." });
-    res.json(result.rows[0]);
+    const order = result.rows[0];
+
+    // O status pago é confirmado consultando a API da IceBank no servidor.
+    if (order.status === "pending" && order.gateway_transaction_id && process.env.ICEBANK_API_KEY) {
+      try {
+        const params = new URLSearchParams({ transaction_id: order.gateway_transaction_id });
+        const pix = await icebankRequest(`/pix/status?${params.toString()}`);
+        const validId = String(pix?.id || "") === String(order.gateway_transaction_id);
+        const validExternalId = String(pix?.external_id || "") === `pedido_${order.id}`;
+        const validAmount = Number.isFinite(Number(pix?.amount)) && roundMoney(pix.amount) === roundMoney(order.total);
+
+        if (pix?.status === "completed" && validId && validExternalId && validAmount) {
+          await pool.query(
+            "UPDATE orders SET status='paid', paid_at=COALESCE($1::timestamptz,NOW()) WHERE id=$2 AND status='pending'",
+            [pix.paid_at || null, order.id]
+          );
+        } else if (pix?.status === "expired" && validId && validExternalId && validAmount) {
+          await pool.query("UPDATE orders SET status='expired' WHERE id=$1 AND status='pending'", [order.id]);
+        } else if (pix?.status === "failed" && validId && validExternalId && validAmount) {
+          await pool.query("UPDATE orders SET status='failed' WHERE id=$1 AND status='pending'", [order.id]);
+        }
+        result = await pool.query("SELECT id,status,total,created_at,paid_at FROM orders WHERE id=$1", [req.params.id]);
+      } catch (gatewayError) {
+        console.error("IceBank Pix status check failed:", gatewayError.message);
+      }
+    }
+    return res.json(result.rows[0]);
   } catch {
     res.status(500).json({ error: "Não foi possível consultar o pedido." });
   }
